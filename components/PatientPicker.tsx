@@ -38,7 +38,7 @@ export default function PatientPicker({ showLink = true }: { showLink?: boolean 
           <Text style={s.h2}>{patients.length ? "Vincular outro paciente" : "Vincule um paciente"}</Text>
           <Text style={s.muted}>Peça o código de 6 caracteres que aparece na aba "Eu" do app do paciente.</Text>
           <View style={s.row}>
-            <TextInput style={[s.input, { flex: 1, letterSpacing: 4, fontWeight: "700" }]} value={code} autoCapitalize="characters"
+            <TextInput style={[s.input, { flex: 1, minWidth: 0, letterSpacing: 4, fontWeight: "700" }]} value={code} autoCapitalize="characters"
               onChangeText={(t) => setCode(t.toUpperCase())} maxLength={6} placeholder="ABC123" />
             <Pressable style={[s.button, { paddingHorizontal: 22 }]} onPress={link} disabled={busy}>
               <Text style={s.buttonText}>{busy ? "..." : "Vincular"}</Text>
