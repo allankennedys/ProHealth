@@ -13,5 +13,8 @@ export default function Index() {
     );
   }
   if (!session) return <Redirect href="/(auth)/login" />;
+  if (profile && !profile.role_confirmed) return <Redirect href={"/escolher-perfil" as never} />;
+  if (profile && profile.aceitou_termos === false) return <Redirect href={"/aceitar-termos" as never} />;
+  if (profile?.role === "admin") return <Redirect href={"/admin" as never} />;
   return <Redirect href={profile?.role === "familiar" ? "/(familiar)" : "/(idoso)"} />;
 }

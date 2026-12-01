@@ -1,9 +1,10 @@
 import BigButton from "@/components/BigButton";
+import { validarGlicemia } from "@/lib/domain/medicao";
+import { useRegistroMedicao } from "@/lib/viewmodels/registro";
 import { CONTEXT_LABEL, glucoseStatus, STATUS_BG, STATUS_COLOR, type GlucoseContext } from "@/lib/health";
 import { useSession } from "@/lib/session";
 import { s } from "@/lib/styles";
 import { notify } from "@/lib/ui";
-import { supabase } from "@/supabase";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -20,17 +21,17 @@ export default function Glicemia() {
   const { profile } = useSession();
   const [value, setValue] = useState("");
   const [context, setContext] = useState<GlucoseContext | null>(null);
-  const [saving, setSaving] = useState(false);
+  const { salvando: saving, glicemia } = useRegistroMedicao();
   const [done, setDone] = useState<number | null>(null);
+  const [pendente, setPendente] = useState(false);
 
   async function save() {
-    const v = parseFloat(value.replace(",", "."));
-    if (isNaN(v) || v < 20 || v > 800) return notify("Valor inválido", "Digite a glicemia em mg/dL (ex.: 110).");
+    const { valor: v, erro: invalido } = validarGlicemia(value);
+    if (invalido || v === undefined) return notify("Valor inválido", invalido);
     if (!context) return notify("Quando você mediu?", "Toque em uma das opções: jejum, após refeição ou antes de dormir.");
-    setSaving(true);
-    const { error } = await supabase.from("glucose_logs").insert([{ user_id: profile!.id, glucose_mgdl: v, context }]);
-    setSaving(false);
-    if (error) return notify("Não foi possível salvar", error.message);
+    const r = await glicemia(profile!.id, v, context);
+    if (r.erro) return notify("Não foi possível salvar", r.erro);
+    setPendente(r.pendente);
     setDone(v);
   }
 
@@ -39,10 +40,11 @@ export default function Glicemia() {
     return (
       <View style={[s.screen, { justifyContent: "center", padding: 28, gap: 20, backgroundColor: STATUS_BG[st] }]}>
         <MaterialCommunityIcons name="check-circle" size={110} color={STATUS_COLOR[st]} style={{ alignSelf: "center" }} />
-        <Text style={{ fontSize: 32, fontWeight: "800", textAlign: "center" }}>Registro salvo com sucesso! Parabéns!</Text>
+        <Text style={{ fontSize: 32, fontWeight: "800", textAlign: "center" }}>{pendente ? "Registro guardado no aparelho" : "Registro salvo com sucesso! Parabéns!"}</Text>
         <Text style={{ fontSize: 26, textAlign: "center", color: STATUS_COLOR[st], fontWeight: "800" }}>
-          {done} mg/dL — {st === "ok" ? "dentro do normal" : "fora do normal. Seu familiar foi avisado."}
+          {done} mg/dL, {st === "ok" ? "dentro do normal" : "fora do normal. Seu familiar será avisado."}
         </Text>
+        {pendente && <Text style={{ fontSize: 18, textAlign: "center" }}>Sem internet agora. O registro será enviado quando a conexão voltar.</Text>}
         <BigButton label="Voltar" bg="#1FB9C9" onPress={() => router.back()} />
       </View>
     );
@@ -73,7 +75,7 @@ export default function Glicemia() {
       </View>
 
       <BigButton icon="content-save" label={saving ? "Salvando..." : "Salvar"} bg="#2E9E5B" disabled={saving} onPress={save} />
-      <Pressable onPress={() => router.back()} style={{ padding: 18 }}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} style={{ padding: 18 }}>
         <Text style={{ fontSize: 20, textAlign: "center", color: "#666" }}>Cancelar</Text>
       </Pressable>
     </ScrollView>

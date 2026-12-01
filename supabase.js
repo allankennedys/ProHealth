@@ -1,16 +1,20 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient } from '@supabase/supabase-js';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createClient } from "@supabase/supabase-js";
+import { criarFetch } from "./lib/rede";
 
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const chave = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
-export const supabase = createClient(
-  "https://vedrbhldjowxpilucyfo.supabase.co",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZlZHJiaGxkam93eHBpbHVjeWZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MzAzNTEsImV4cCI6MjA3OTQwNjM1MX0.t57rR61RYdNkxvqBIBng4D76YJsD5JVX8rCfFkTX6YI",  {
-    auth: {
-      storage: AsyncStorage,  
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: false,
-    },
-  }
-);
+if (!url || !chave) {
+  throw new Error("Defina EXPO_PUBLIC_SUPABASE_URL e EXPO_PUBLIC_SUPABASE_ANON_KEY no ambiente");
+}
 
+export const supabase = createClient(url, chave, {
+  global: { fetch: criarFetch((...args) => fetch(...args)) },
+  auth: {
+    storage: AsyncStorage,
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: false,
+  },
+});

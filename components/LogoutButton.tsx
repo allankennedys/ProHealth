@@ -1,9 +1,10 @@
 // components/LogoutButton.tsx
-import { supabase } from "@/supabase";
+import { useRepos } from "@/lib/di";
 import { router } from "expo-router";
 import { Alert, StyleSheet, Text, TouchableOpacity } from "react-native";
 
 export default function LogoutButton() {
+  const { auth } = useRepos();
   const handleLogout = async () => {
     Alert.alert(
       "Sair",
@@ -14,11 +15,7 @@ export default function LogoutButton() {
           text: "Sair",
           style: "destructive",
           onPress: async () => {
-            const { error } = await supabase.auth.signOut();
-            if (error) {
-              console.error("Erro ao sair:", error.message);
-              // Mesmo com erro, redireciona para login por segurança
-            }
+            await auth.sair();
             router.replace("/login");
           },
         },
@@ -27,7 +24,7 @@ export default function LogoutButton() {
   };
 
   return (
-    <TouchableOpacity onPress={handleLogout} style={styles.button}>
+    <TouchableOpacity accessibilityRole="button" onPress={handleLogout} style={styles.button}>
       <Text style={styles.buttonText}>Sair</Text>
     </TouchableOpacity>
   );
@@ -35,7 +32,7 @@ export default function LogoutButton() {
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: "#ff4d4d", // vermelho suave
+    backgroundColor: "#B00020",
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,

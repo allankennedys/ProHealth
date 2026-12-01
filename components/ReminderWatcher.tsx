@@ -1,4 +1,4 @@
-import { supabase } from "@/supabase";
+import { useRepos } from "@/lib/di";
 import { useSession } from "@/lib/session";
 import {
   onRemindersChanged, playBeep, requestWebNotificationPermission, showWebNotification, syncNativeReminders, type Reminder,
@@ -13,6 +13,7 @@ import { Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native
  */
 export default function ReminderWatcher() {
   const { session, profile } = useSession();
+  const { medicamentos } = useRepos();
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [active, setActive] = useState<Reminder | null>(null);
   const firedRef = useRef<Set<string>>(new Set());
@@ -20,23 +21,24 @@ export default function ReminderWatcher() {
   const load = useCallback(async () => {
     if (!session) return;
     const list: Reminder[] = [];
-    const { data } = await supabase
-      .from("medicamentos")
-      .select("nome, dosagem, lembretes(id, horario)")
-      .eq("usuario", session.user.id);
-    (data ?? []).forEach((m: any) =>
-      (m.lembretes ?? []).forEach((l: any) =>
-        list.push({
-          key: `med:${l.id}`, time: String(l.horario).slice(0, 5),
-          title: "Hora do remédio 💊", body: `${m.nome}${m.dosagem ? ` — ${m.dosagem}` : ""}`,
-        })));
+    try {
+      const { itens } = await medicamentos.listar(session.user.id);
+      itens.forEach((m) =>
+        m.lembretes.forEach((l) =>
+          list.push({
+            key: `med:${l.id}`, time: String(l.horario).slice(0, 5),
+            title: "Hora do remédio", body: `${m.nome}${m.dosagem ? `, ${m.dosagem}` : ""}`,
+          })));
+    } catch {
+      setReminders([]);
+    }
     (profile?.horarios_glicemia ?? []).forEach((t) =>
-      list.push({ key: `gli:${t}`, time: t, title: "Hora de medir a glicemia 🩸", body: "Abra o ProHealth e registre sua glicemia." }));
+      list.push({ key: `gli:${t}`, time: t, title: "Hora de medir a glicemia", body: "Abra o ProHealth e registre sua glicemia." }));
     (profile?.horarios_pressao ?? []).forEach((t) =>
-      list.push({ key: `pa:${t}`, time: t, title: "Hora de medir a pressão ❤️", body: "Abra o ProHealth e registre sua pressão." }));
+      list.push({ key: `pa:${t}`, time: t, title: "Hora de medir a pressão", body: "Abra o ProHealth e registre sua pressão." }));
     setReminders(list);
     syncNativeReminders(list).catch((e) => console.warn("reminders:", e));
-  }, [session, profile?.horarios_glicemia, profile?.horarios_pressao]);
+  }, [session, medicamentos, profile?.horarios_glicemia, profile?.horarios_pressao]);
 
   useEffect(() => { load(); }, [load]);
   useEffect(() => onRemindersChanged(load), [load]);
@@ -73,7 +75,7 @@ export default function ReminderWatcher() {
           <Text style={styles.title}>{active?.title}</Text>
           <Text style={styles.body}>{active?.body}</Text>
           <Text style={styles.time}>{active?.time}</Text>
-          <Pressable style={styles.button} onPress={() => setActive(null)} accessibilityRole="button">
+          <Pressable accessibilityRole="button" style={styles.button} onPress={() => setActive(null)}>
             <Text style={styles.buttonText}>OK, entendi</Text>
           </Pressable>
         </View>

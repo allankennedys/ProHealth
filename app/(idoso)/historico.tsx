@@ -1,5 +1,5 @@
 import TrendChart from "@/components/TrendChart";
-import { usePatientLogs } from "@/lib/data";
+import { useMedicoes } from "@/lib/viewmodels/medicoes";
 import {
   CONTEXT_LABEL, fmtDateTime, glucoseStatus, pressureStatus, STATUS_BG, STATUS_COLOR, STATUS_LABEL, type Status,
 } from "@/lib/health";
@@ -25,7 +25,7 @@ function Row({ title, detail, when, status }: { title: string; detail: string; w
 export default function Historico() {
   const { profile } = useSession();
   const [tab, setTab] = useState<"glicemia" | "pressao">("glicemia");
-  const { glucose, pressure, loading, reload } = usePatientLogs(profile?.id, 30);
+  const { glucose, pressure, loading, reload } = useMedicoes(profile?.id, 30);
   useFocusEffect(useCallback(() => { reload(); }, [reload]));
 
   const chrono = <T,>(a: T[]) => [...a].reverse();
@@ -35,7 +35,7 @@ export default function Historico() {
       <Text style={{ fontSize: 30, fontWeight: "800" }}>Meu histórico</Text>
       <View style={{ flexDirection: "row", gap: 10 }}>
         {(["glicemia", "pressao"] as const).map((t) => (
-          <Pressable key={t} onPress={() => setTab(t)} style={[s.chip, { flex: 1, alignItems: "center", paddingVertical: 16 }, tab === t && s.chipActive]}>
+          <Pressable accessibilityRole="button" key={t} onPress={() => setTab(t)} style={[s.chip, { flex: 1, alignItems: "center", paddingVertical: 16 }, tab === t && s.chipActive]}>
             <Text style={{ fontSize: 20, fontWeight: "800", color: tab === t ? "#fff" : "#333" }}>{t === "glicemia" ? "Glicemia" : "Pressão"}</Text>
           </Pressable>
         ))}
@@ -46,7 +46,7 @@ export default function Historico() {
       {!loading && tab === "glicemia" && (
         <>
           <View style={s.card}>
-            <Text style={s.muted}>Últimos 30 dias — faixa verde = normal</Text>
+            <Text style={s.muted}>Últimos 30 dias, faixa verde = normal</Text>
             <TrendChart series={[{ values: chrono(glucose).map((x) => x.glucose_mgdl), color: "#D63031" }]}
               min={profile!.glucose_min} max={profile!.glucose_max} />
           </View>

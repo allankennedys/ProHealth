@@ -51,6 +51,18 @@ npx expo export --platform web
 
 A cada alteração enviada para a branch `main`, o site é atualizado sozinho pelo GitHub.
 
+## Qualidade e documentação
+
+```bash
+npm run typecheck && npx expo lint && npm test
+```
+
+- `docs/adr-001-stack.md`: decisão tecnológica (Trilha B)
+- `docs/manutencao.md`: estrutura, arquitetura, testes e release
+- `docs/guia-do-usuario.md`: guia do usuário final
+- `docs/seguranca-checklist.md`: segurança e acessibilidade
+- `docs/capacidade-e-carga.md`: plano de capacidade e teste de carga
+
 ## Servidor
 
 Os dados ficam no Supabase. A pasta `supabase/` tem a estrutura do banco e a função que confere as medições atrasadas. O passo a passo está em `supabase/README.md`.

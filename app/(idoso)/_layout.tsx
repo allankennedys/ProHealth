@@ -10,7 +10,9 @@ export default function IdosoLayout() {
   if (profile?.role === "familiar") return <Redirect href="/(familiar)" />;
 
   const icon = (name: keyof typeof MaterialCommunityIcons.glyphMap) =>
-    ({ color }: { color: string }) => <MaterialCommunityIcons name={name} size={32} color={color} />;
+    function TabIcon({ color }: { color: string }) {
+      return <MaterialCommunityIcons name={name} size={32} color={color} />;
+    };
 
   return (
     <>

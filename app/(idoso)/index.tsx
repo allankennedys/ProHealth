@@ -1,5 +1,5 @@
 import BigButton from "@/components/BigButton";
-import { usePatientLogs } from "@/lib/data";
+import { useMedicoes } from "@/lib/viewmodels/medicoes";
 import {
   fmtDateTime, glucoseStatus, pressureStatus, STATUS_BG, STATUS_COLOR, STATUS_LABEL, type Status,
 } from "@/lib/health";
@@ -29,7 +29,7 @@ function LastReading({ title, value, unit, when, status }: { title: string; valu
 export default function IdosoHome() {
   const router = useRouter();
   const { profile } = useSession();
-  const { glucose, pressure, reload } = usePatientLogs(profile?.id, 7);
+  const { glucose, pressure, reload } = useMedicoes(profile?.id, 7);
   useFocusEffect(useCallback(() => { reload(); }, [reload]));
 
   const g = glucose[0];

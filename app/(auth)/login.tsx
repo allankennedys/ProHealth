@@ -1,6 +1,7 @@
+import { googleLoginAvailable, signInWithGoogle } from "@/lib/google-auth";
 import { isValidPin, pinToPassword } from "@/lib/health";
 import { s } from "@/lib/styles";
-import { supabase } from "@/supabase";
+import { useRepos } from "@/lib/di";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
@@ -9,11 +10,13 @@ import { Image, Pressable, ScrollView, Text, TextInput, View } from "react-nativ
 const LAST_EMAIL = "prohealth:last-email";
 
 export default function Login() {
+  const { auth } = useRepos();
   const [mode, setMode] = useState<"pin" | "senha">("pin");
   const [email, setEmail] = useState("");
   const [secret, setSecret] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [needsConfirm, setNeedsConfirm] = useState(false);
 
   useEffect(() => {
     AsyncStorage.getItem(LAST_EMAIL).then((v) => v && setEmail(v));
@@ -26,18 +29,35 @@ export default function Login() {
     if (mode === "senha" && !secret) return setErrorMsg("Digite sua senha.");
 
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password: mode === "pin" ? pinToPassword(secret) : secret,
-    });
+    const r = await auth.entrar(email.trim(), mode === "pin" ? pinToPassword(secret) : secret);
     setLoading(false);
 
-    if (error) {
+    if (r.erro) {
+      if (r.codigo === "email_not_confirmed") {
+        setNeedsConfirm(true);
+        setErrorMsg("Seu e-mail ainda não foi confirmado. Abra a mensagem que enviamos e toque no link.");
+        return;
+      }
+      setNeedsConfirm(false);
       setErrorMsg(mode === "pin" ? "E-mail ou PIN incorretos." : "E-mail ou senha incorretos.");
       return;
     }
     await AsyncStorage.setItem(LAST_EMAIL, email.trim());
     router.replace("/");
+  }
+
+  async function resendConfirmation() {
+    const r = await auth.reenviarConfirmacao(email.trim());
+    setErrorMsg(r.erro ? "Não foi possível reenviar agora. Tente em alguns minutos." : "E-mail de confirmação reenviado.");
+  }
+
+  async function handleGoogle() {
+    setErrorMsg("");
+    setLoading(true);
+    const r = await signInWithGoogle(auth);
+    setLoading(false);
+    if (r.erro) return setErrorMsg(r.erro);
+    if (!r.cancelado) router.replace("/");
   }
 
   const big = mode === "pin";
@@ -49,7 +69,7 @@ export default function Login() {
 
         <View style={{ flexDirection: "row", gap: 8, justifyContent: "center", marginBottom: 20 }}>
           {(["pin", "senha"] as const).map((m) => (
-            <Pressable key={m} onPress={() => { setMode(m); setSecret(""); setErrorMsg(""); }}
+            <Pressable accessibilityRole="button" key={m} onPress={() => { setMode(m); setSecret(""); setErrorMsg(""); }}
               style={[s.chip, mode === m && s.chipActive]}>
               <Text style={{ color: mode === m ? "#fff" : "#333", fontWeight: "700" }}>
                 {m === "pin" ? "Entrar com PIN" : "Entrar com senha"}
@@ -59,10 +79,11 @@ export default function Login() {
         </View>
 
         <Text style={s.label}>E-mail</Text>
-        <TextInput style={s.input} keyboardType="email-address" autoCapitalize="none" value={email} onChangeText={setEmail} />
+        <TextInput style={s.input} accessibilityLabel="E-mail" keyboardType="email-address" autoCapitalize="none" value={email} onChangeText={setEmail} />
 
         <Text style={s.label}>{big ? "PIN (4 números)" : "Senha"}</Text>
         <TextInput
+          accessibilityLabel={big ? "PIN de 4 números" : "Senha"}
           style={[s.input, big && { fontSize: 32, letterSpacing: 18, textAlign: "center" }]}
           value={secret}
           onChangeText={(t) => setSecret(big ? t.replace(/\D/g, "").slice(0, 4) : t)}
@@ -74,16 +95,29 @@ export default function Login() {
 
         {errorMsg !== "" && <Text style={{ color: "#D63031", marginTop: 12, fontSize: 16 }}>{errorMsg}</Text>}
 
-        <Pressable style={[s.button, { marginTop: 28, paddingVertical: 20 }]} disabled={loading} onPress={handleLogin}>
+        {needsConfirm && (
+          <Pressable accessibilityRole="button" onPress={resendConfirmation}>
+            <Text style={{ color: "#1FB9C9", marginTop: 8, fontSize: 16, fontWeight: "700" }}>Reenviar e-mail de confirmação</Text>
+          </Pressable>
+        )}
+
+        <Pressable accessibilityRole="button" style={[s.button, { marginTop: 28, paddingVertical: 20 }]} disabled={loading} onPress={handleLogin}>
           <Text style={[s.buttonText, { fontSize: 22 }]}>{loading ? "Entrando..." : "Entrar"}</Text>
         </Pressable>
 
+        {googleLoginAvailable && (
+          <Pressable accessibilityRole="button" accessibilityLabel="Entrar com Google" disabled={loading} onPress={handleGoogle}
+            style={[s.buttonGhost, { marginTop: 14, paddingVertical: 16 }]}>
+            <Text style={{ textAlign: "center", fontWeight: "700", fontSize: 18, color: "#333" }}>Entrar com Google</Text>
+          </Pressable>
+        )}
+
         {!big && (
-          <Pressable onPress={() => router.push("/(auth)/forgot")}>
+          <Pressable accessibilityRole="button" onPress={() => router.push("/(auth)/forgot")}>
             <Text style={{ color: "#1FB9C9", textAlign: "center", marginTop: 18, fontSize: 15 }}>Esqueci minha senha</Text>
           </Pressable>
         )}
-        <Pressable onPress={() => router.push("/(auth)/register")}>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/(auth)/register")}>
           <Text style={{ color: "#1FB9C9", textAlign: "center", marginTop: 16, fontSize: 17 }}>Criar nova conta</Text>
         </Pressable>
       </View>

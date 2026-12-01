@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { Platform, StyleSheet, Text, TextInput, View } from "react-native";
+import { Platform, StyleSheet, TextInput, View } from "react-native";
 
 /** Campo de horário HH:MM. Web: <input type="time"> nativo; mobile: TextInput numérico com máscara. */
 export default function TimeField({

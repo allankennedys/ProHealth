@@ -1,0 +1,310 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>ProHealth: Cola da Pré-banca</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:19cm;margin:24px auto;line-height:1.45;font-size:11pt;color:#1a1a1a;padding:0 12px}
+h1{font-size:22pt;color:#17A7C5}h2{font-size:16pt;border-bottom:2px solid #17A7C5;padding-bottom:3px;margin-top:28px;page-break-after:avoid}
+h3{font-size:13pt;margin-top:20px;page-break-after:avoid}h4{font-size:11pt}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:9.5pt}td,th{border:1px solid #999;padding:4px 6px;vertical-align:top}th{background:#e8f4f8}
+blockquote{border-left:4px solid #17A7C5;background:#f3fafc;margin:10px 0;padding:6px 12px}
+pre{background:#f4f4f4;padding:8px;font-size:9pt;overflow:auto}code{background:#f0f0f0;padding:0 3px;border-radius:3px;font-size:9.5pt}
+hr{border:0;border-top:1px solid #ccc;margin:18px 0}p{margin:6px 0}li{margin:3px 0}@media print{h2{page-break-before:auto}}</style></head><body><h1>ProHealth: Cola da Pré-banca</h1>
+<p>Material de estudo para a apresentação. Está em 5 partes: (0) avisos que você precisa resolver antes de apresentar, (1) o projeto em resumo, (2) fala slide a slide, (3) glossário, (4) perguntas que a banca pode fazer, com respostas.</p>
+<blockquote>Numeração usada aqui = deck atual de 21 slides: 1 Capa · 2 Introdução · 3 Justificativa · 4 Referencial Teórico · 5 Objetivo geral · 6 Objetivos específicos · 7 Usabilidade, Tecnologias e Segurança · 8 Metodologia · 9 a 14 Diagramas · 15 a 17 Telas do Sistema · 18 Engenharia de Requisitos e Modelagem · 19 Desenvolvimento Incremental e Verificação · 20 e 21 Referências.</blockquote>
+<hr>
+<h2>0. Avisos: resolver ANTES de apresentar</h2>
+<h3>0.1 Anotações do apresentador de OUTRO projeto</h3>
+<p>Os slides <b>8 a 14, 18 e 19</b> têm nas anotações do apresentador um texto copiado de outro trabalho: <i>"O projeto foi organizado em quatro camadas: borda, rede, serviços e aplicação... comunicação MQTT... simulador de sinais EMG e ESP32... latência, uptime, perda de pacotes"</i>. Nada disso tem a ver com o ProHealth. <b>Apague essas anotações</b>, senão você corre o risco de ler isso em voz alta ou de a banca ver no modo apresentador. (Os slides 15 a 17, criados agora, estão com as anotações limpas.)</p>
+<h3>0.2 Frase sobrando no slide 3</h3>
+<p>No slide 3 há a frase <i>"Justifica-se, portanto, o desenvolvimento de um protótipo acessível, inteligente e conectado, ampliando o alcance da <b>reabilitação</b>."</i> Isso também veio de outro trabalho (reabilitação). Troque por algo do ProHealth, por exemplo: <i>"Justifica-se, portanto, o desenvolvimento de um protótipo acessível e conectado, que apoie o acompanhamento domiciliar de glicemia e pressão arterial em idosos."</i> O rodapé "1.7.2013" e o "‹#›" que aparecem no texto exportado também parecem restos do modelo; confira se aparecem na tela.</p>
+<h3>0.3 O que está implementado × o que está só planejado (seja honesto na banca)</h3>
+<p>Conferi o código do repositório. O estado real é este:</p>
+<table><tr><th>Item</th><th>Situação real hoje</th></tr><tr><td>Aplicação web publicada</td><td><b>Existe e funciona</b>: <a href="https://allankennedys.github.io/ProHealth/">https://allankennedys.github.io/ProHealth/</a></td></tr><tr><td>Tecnologia do front</td><td><b>React Native + Expo (TypeScript)</b>, exportado para web com <i>react-native-web</i>. Um código só serve para web e celular.</td></tr><tr><td>Supabase (Auth, PostgreSQL, RLS, Realtime)</td><td><b>Implementado</b> (migrações em <code>supabase/migrations/</code>)</td></tr><tr><td>Alertas fora da faixa (triggers no banco)</td><td><b>Implementado</b></td></tr><tr><td>Alerta de medição atrasada (<code>pg_cron</code> + Edge Function <code>process-alerts</code>, a cada 5 min, 60 min de tolerância)</td><td><b>Implementado</b></td></tr><tr><td>Painel em tempo real (Supabase Realtime)</td><td><b>Implementado</b></td></tr><tr><td>Relatório em PDF (<code>expo-print</code>)</td><td><b>Implementado</b></td></tr><tr><td>Metas, vínculo por código, remédios e lembretes</td><td><b>Implementado</b></td></tr><tr><td><b>PWA de verdade</b> (manifest, service worker, instalação na tela inicial)</td><td><b>Não encontrei no código.</b> Não há <code>manifest.json</code> nem service worker.</td></tr><tr><td><b>Web Push (VAPID)</b></td><td><b>Não implementado.</b> A função <code>process-alerts</code> hoje envia push pelo <b>Expo Push</b>, que só serve para o app nativo. Na web, o lembrete só toca com a aba aberta.</td></tr><tr><td>Tabela <code>push_subscriptions</code></td><td>Está no diagrama ER, mas <b>não existe nas migrações</b>; o banco ainda tem a coluna <code>expo_push_token</code>.</td></tr><tr><td>SMS</td><td>Não integrado (README já diz isso).</td></tr><tr><td>Testes CT01 a CT14</td><td><b>Planejados</b>, não executados.</td></tr><tr><td>Avaliação com idosos/cuidadores</td><td><b>Não feita</b> (só inferência de necessidades).</td></tr></table>
+<p><b>Como falar isso sem se prejudicar:</b> os slides e diagramas descrevem a <i>arquitetura-alvo</i> (PWA + Web Push). A frase segura é:</p>
+<blockquote>"O protótipo já está publicado como aplicação web e roda no navegador. A camada PWA propriamente dita (manifest, service worker e Web Push) é a evolução prevista: os diagramas já a modelam, e hoje o envio de push do protótipo ainda usa o serviço do Expo, que atende o app nativo. Na web, o canal que funciona agora é o painel em tempo real."</blockquote>
+<p><b>Nunca diga</b> "já instala na tela inicial", "já recebe notificação no navegador" ou "já testamos com idosos". Se algum professor perguntar algo desses itens, responda com o quadro acima.</p>
+<p>Se der tempo antes da banca, o ideal é implementar o mínimo (manifest + service worker simples) e então poder afirmar "instalável". Posso ajudar nisso.</p>
+<hr>
+<h2>1. O projeto em resumo</h2>
+<h3>1.1 Em 30 segundos</h3>
+<p>O <b>ProHealth</b> é uma aplicação web para acompanhar <b>glicemia e pressão arterial de pessoas idosas em casa</b>. O idoso registra as medições (com botões grandes e linguagem simples); o <b>familiar/cuidador</b> vinculado acompanha tudo em um painel em tempo real, define as metas de saúde, recebe <b>alertas</b> quando um valor sai da faixa ou quando o idoso esquece de medir, e gera um <b>relatório em PDF</b> para levar ao médico. Os dados de saúde são protegidos por controle de acesso no servidor (RLS) e pela LGPD.</p>
+<h3>1.2 Em 2 minutos</h3>
+<ul>
+<li><b>Problema:</b> idosos com diabetes e hipertensão anotam medições em cadernos e mensagens. Fica fragmentado, difícil de compartilhar com a família e de levar organizado à consulta.</li>
+<li><b>Pergunta de pesquisa:</b> como desenvolver uma aplicação web simplificada que organize registros de glicemia e pressão e permita o acompanhamento por cuidadores autorizados, considerando usabilidade, acessibilidade e proteção de dados de saúde?</li>
+<li><b>Solução:</b> dois perfis (paciente e familiar/cuidador) ligados por um <b>código de vínculo de 6 caracteres</b>. O paciente registra; o familiar acompanha.</li>
+<li><b>Diferencial:</b> simplicidade para o idoso (entra só com e-mail + PIN de 4 números), vínculo explícito e autorizado, alertas automáticos, controle de acesso no banco e foco em acessibilidade (WCAG 2.2).</li>
+<li><b>Limite declarado:</b> é <b>apoio informacional</b>. Não diagnostica, não prescreve, não substitui atendimento profissional. Os limites iniciais (glicemia 70 a 140; sistólica 90 a 140; diastólica 60 a 90) são parâmetros do software, não metas clínicas universais. Quem define as metas reais é o familiar, conforme orientação médica.</li>
+</ul>
+<h3>1.3 O que o sistema faz (resumo funcional)</h3>
+<p><b>Paciente (idoso):</b> registra glicemia (em jejum, pós-refeição ou antes de dormir) e pressão (sistólica/diastólica); vê histórico e gráficos dos últimos 30 dias com cores (verde = normal, amarelo = atenção, vermelho = fora da faixa); cadastra remédios e horários de lembrete; define seus horários de medição; vê seu código de vínculo; liga para o contato de emergência.</p>
+<p><b>Familiar/cuidador:</b> vincula-se ao paciente digitando o código (pode acompanhar vários pacientes); vê painel com últimas medições, gráfico de 14 dias e alertas em tempo real; define as metas do paciente; gerencia os remédios; gera relatório em PDF (7, 30 ou 90 dias).</p>
+<p><b>Automático (servidor):</b> ao gravar uma medição, um <i>trigger</i> compara com as metas e cria alerta se estiver fora; a cada 5 minutos, uma função confere se alguém passou 60 minutos do horário combinado sem medir e cria o alerta de atraso, sem duplicar (chave única).</p>
+<h3>1.4 Como o status de cor é calculado</h3>
+<p>Dentro da faixa [mín, máx] → <b>verde</b>. Fora, mas por no máximo <b>10% da amplitude da faixa</b> (máx − mín) → <b>amarelo (atenção)</b>. Mais do que isso → <b>vermelho (fora da faixa)</b>. Na pressão vale o pior entre sistólica e diastólica. Exemplo: faixa de glicemia 70 a 140 (amplitude 70); 10% = 7; então 141 a 147 é amarelo e acima de 147 é vermelho.</p>
+<h3>1.5 Arquitetura em uma frase</h3>
+<p><b>Cliente</b> (React Native/Expo exportado para web) ⇄ <b>Supabase</b> (Auth + PostgreSQL com RLS + Realtime) ⇄ <b>Edge Function</b> <code>process-alerts</code> agendada pelo <code>pg_cron</code>. O navegador fala direto com o Supabase por HTTPS; quem protege os dados é o banco (RLS), não o front.</p>
+<pre>Idoso/Familiar (navegador)
+        │ HTTPS
+        ▼
+ Supabase ── Auth (login/JWT)
+        ├─ PostgreSQL + RLS (dados e permissões)
+        │     └─ triggers: alerta fora da faixa
+        ├─ Realtime (painel atualiza sozinho)
+        └─ Edge Function process-alerts ◄── pg_cron (a cada 5 min)
+                 └─ cria alerta de atraso + envia notificação</pre>
+<h3>1.6 Banco de dados (tabelas)</h3>
+<table><tr><th>Tabela</th><th>Para que serve</th></tr><tr><td><code>auth.users</code></td><td>contas (gerenciada pelo Supabase Auth; senha nunca em texto claro)</td></tr><tr><td><code>profiles</code></td><td>perfil: nome, papel (<code>idoso</code>/<code>familiar</code>), nascimento, telefone, contato de emergência, metas (glicose, sistólica, diastólica), horários de medição, <code>codigo_vinculo</code></td></tr><tr><td><code>care_links</code></td><td>vínculo familiar ↔ idoso (par único, apaga em cascata)</td></tr><tr><td><code>glucose_logs</code></td><td>glicemia: valor (mg/dL), contexto, <code>measured_at</code> (com fuso)</td></tr><tr><td><code>blood_pressure_logs</code></td><td>pressão: sistólica, diastólica, <code>measured_at</code></td></tr><tr><td><code>medicamentos</code> / <code>lembretes</code></td><td>remédios do paciente e seus horários</td></tr><tr><td><code>alertas</code></td><td>tipo, mensagem, <code>chave</code> única (anti-duplicação), <code>lido</code>, <code>enviado_push</code></td></tr><tr><td><code>push_subscriptions</code></td><td><b>só no diagrama</b> (planejada para o Web Push; ainda não criada)</td></tr></table>
+<hr>
+<h2>2. Fala slide a slide</h2>
+<p>Cada slide tem: <b>Fala</b> (leia com suas palavras, não decorado), <b>Pontos-chave</b> e <b>Cuidado/Pergunta provável</b>. Tempos sugeridos somam cerca de 15 a 18 minutos; ajuste ao tempo da banca.</p>
+<h3>Slide 1: Capa (≈ 20 s)</h3>
+<p><b>Fala:</b> "Bom dia/boa tarde, professores. Somos Allan Kennedy e Felipe, orientados pelo professor Gean Paulo Trabuco Lima. Vamos apresentar o ProHealth: uma aplicação web simplificada para o monitoramento de glicemia e hipertensão em idosos, com suporte a cuidadores."</p>
+<p><b>Pontos-chave:</b> tema completo em mente; dizer "aplicação web", pois é o canal do título.</p>
+<h3>Slide 2: Introdução (≈ 1 min)</h3>
+<p><b>Fala:</b> "O contexto é o acompanhamento domiciliar de glicemia e pressão arterial de idosos, que depende muito da rede de apoio e dos familiares. O desafio é que essas medições costumam ficar em cadernos e mensagens de celular, soltas, difíceis de compartilhar de forma estruturada. Isso nos levou à pergunta de pesquisa: como desenvolver uma aplicação web simplificada que organize os registros de glicemia e pressão e permita o acompanhamento por cuidadores autorizados, considerando usabilidade, acessibilidade e proteção de dados de saúde?"</p>
+<p><b>Pontos-chave:</b> 3 palavras da pergunta = <b>usabilidade, acessibilidade, proteção de dados</b>; "cuidadores <b>autorizados</b>" (vínculo).</p>
+<p><b>Pergunta provável:</b> "Por que idosos?" → população idosa crescendo (slide 4) e alta prevalência de diabetes e hipertensão.</p>
+<h3>Slide 3: Justificativa (≈ 1 min)</h3>
+<p><b>Fala:</b> "Temos três justificativas. A <b>social</b>: idosos e familiares precisam organizar e compartilhar informações de saúde compreensíveis no cuidado diário. A <b>técnica</b>: é difícil conciliar uma interface simples para o público idoso, registros clínicos consistentes e um controle de acesso rígido aos dados. E a <b>acadêmica</b>: aplicamos conceitos de Engenharia de Software num domínio sensível, a saúde digital, o mHealth."</p>
+<p><b>Pontos-chave:</b> social / técnica / acadêmica. Explique <b>mHealth</b> (seção 3 deste documento) em uma frase: "saúde apoiada por tecnologias móveis".</p>
+<p><b>Cuidado:</b> corrija a frase final sobre "reabilitação" (aviso 0.2).</p>
+<h3>Slide 4: Referencial Teórico (≈ 1 min 30 s)</h3>
+<p><b>Fala:</b> "Três pilares. Primeiro, <b>envelhecimento e doenças crônicas</b>: segundo o IBGE, a população idosa cresceu 56% entre 2010 e 2022, e no Vigitel a prevalência é de 31,4% para diabetes e 60,2% para hipertensão entre 65 anos ou mais. Segundo, <b>glicemia e pressão no acompanhamento domiciliar</b>: distinguimos metas clínicas individualizadas, parâmetros do software e diagnóstico médico. O sistema registra glicemia por contexto, que são jejum, pós-refeição e antes de dormir, e a pressão com seus componentes sistólico e diastólico, seguindo as diretrizes da Sociedade Brasileira de Diabetes e a Diretriz Brasileira de Hipertensão. Terceiro, <b>cuidado compartilhado e saúde digital</b>: o cuidador apoia a rotina sem tirar a autonomia do idoso, e o mHealth entra como apoio informacional, conforme Ministério da Saúde e OMS."</p>
+<p><b>Pontos-chave:</b> números (56%, 31,4%, 60,2%) com fonte (IBGE 2023; Vigitel 2025; Moura et al. 2025). <b>Confira os números nas fontes antes da banca</b> (não consegui verificar daqui).</p>
+<p><b>Pergunta provável:</b> "Quem define a meta de glicemia/pressão no sistema?" → o familiar, seguindo orientação médica; os valores padrão são só ponto de partida (RF26, RN10).</p>
+<h3>Slide 5: Objetivo geral (≈ 30 s)</h3>
+<p><b>Fala:</b> "Nosso objetivo geral é desenvolver a aplicação web ProHealth para o registro e o acompanhamento de glicemia e pressão arterial de pessoas idosas, com suporte a cuidadores autorizados e foco em usabilidade, acessibilidade e proteção de dados pessoais."</p>
+<p><b>Pontos-chave:</b> verbo <b>desenvolver</b>; os mesmos 3 focos da pergunta de pesquisa.</p>
+<h3>Slide 6: Objetivos específicos (≈ 1 min)</h3>
+<p><b>Fala:</b> "Para alcançá-lo, definimos quatro objetivos específicos: identificar as necessidades dos perfis de paciente e cuidador; elicitar e organizar requisitos funcionais, não funcionais e regras de negócio; projetar interfaces compreensíveis e acessíveis, na abordagem de aplicação web progressiva; e implementar os módulos de registros, vínculos, lembretes, alertas e relatórios em PDF."</p>
+<p><b>Pontos-chave:</b> os quatro verbos: <b>identificar, elicitar, projetar, implementar</b>. Cada um aparece depois: necessidades (slide 2/4), requisitos (18), interfaces (15 a 17), módulos (diagramas e telas).</p>
+<p><b>Cuidado:</b> "PWA" aqui é a abordagem de projeto (ver aviso 0.3).</p>
+<h3>Slide 7: Usabilidade, Tecnologias e Segurança (≈ 2 min). <b>Slide denso, estude bem</b></h3>
+<p><b>Fala:</b> "Aqui estão as bases técnicas. Em <b>usabilidade e acessibilidade</b>, seguimos o Projeto Centrado no Ser Humano, da ISO 9241-210, e consideramos as barreiras do envelhecimento descritas por Wildenbos e colegas. Adotamos diretrizes da <b>WCAG 2.2</b>: contraste mínimo de 4,5 para 1, ampliação de texto em até 200%, alvos de toque de no mínimo 24 por 24 pixels e navegação por teclado. Na <b>arquitetura</b>, usamos o padrão cliente-servidor com abordagem RESTful. As tecnologias são HTML semântico, CSS3 com Flexbox e design responsivo, TypeScript, e o Supabase, que nos dá PostgreSQL, autenticação e segurança em nível de linha. O front é feito em React Native, que exportamos para a web. Em <b>segurança e privacidade</b>, dados de saúde são dados pessoais sensíveis pela LGPD, então aplicamos o <b>Row Level Security</b>, que garante no próprio banco que o cuidador só acesse pacientes vinculados."</p>
+<p><b>Pontos-chave:</b> ver glossário: WCAG, ISO 9241-210, MOLD-US, RESTful, Flexbox, responsivo, RLS, LGPD. Um exemplo concreto de RLS vale ouro: "<code>care_links</code> + função <code>is_caregiver_of(paciente)</code>; a política só libera a linha se existir vínculo."</p>
+<p><b>Perguntas prováveis:</b> "RLS, o que é?" "Por que React Native para web?" "O sistema é mesmo WCAG 2.2?" → declare que os critérios são <b>requisitos</b> e que a <b>inspeção item a item</b> (CT14) é parte da verificação, não afirme conformidade total.</p>
+<h3>Slide 8: Metodologia (≈ 1 min)</h3>
+<p><b>Fala:</b> "A pesquisa é <b>aplicada</b>, de caráter <b>exploratório e descritivo</b>, orientada ao desenvolvimento de software, e o artefato é o próprio ProHealth. Fizemos levantamento bibliográfico e documental: diretrizes de saúde, normas, especificações do W3C e da ISO, e análise documental dos diagramas do sistema. A Engenharia de Software segue o SWEBOK v4.0 e o Sommerville."</p>
+<p><b>Pontos-chave:</b> aplicada = gera solução prática; exploratória = conhece o problema; descritiva = descreve resultados/indicadores. <b>Sem coleta de dados com pessoas</b> (usamos dados fictícios).</p>
+<p><b>Cuidado:</b> anotações do slide têm texto de outro projeto (0.1).</p>
+<h3>Slide 9: Diagrama de Casos de Uso (usuários) (≈ 1 min)</h3>
+<p><b>Fala:</b> "Este diagrama mostra o que cada perfil faz. O ator abstrato <b>Usuário</b> reúne o que os dois perfis fazem: cadastrar conta, autenticar-se, recuperar acesso, editar perfil, configurar privacidade, gerenciar remédios e lembretes, e agora ativar notificações no navegador (UC24). O <b>Paciente</b> registra glicemia e pressão, consulta histórico e gráficos, recebe lembretes, aciona o contato de emergência e consulta o código de vínculo. O <b>Familiar/Cuidador</b> vincula-se ao paciente por código, seleciona qual paciente acompanhar, acompanha o painel, define metas, gera relatório em PDF e visualiza alertas. Cadastrar conta <i>inclui</i> aceitar os termos de uso."</p>
+<p><b>Pontos-chave:</b> <b>generalização</b> (Paciente e Familiar especializam Usuário); <b>«include»</b> (UC01 → UC07, obrigatório); 24 casos de uso no total (UC01 a UC24, contando os do diagrama 2).</p>
+<p><b>Pergunta provável:</b> "Qual a diferença entre include e extend?" → include é obrigatório (sempre acontece); extend é opcional/condicional (ex.: gerar alerta só <i>se</i> estiver fora da meta).</p>
+<h3>Slide 10: Casos de Uso dos Alertas (≈ 1 min)</h3>
+<p><b>Fala:</b> "Aqui detalhamos o subsistema de alertas. Há quatro atores: o Paciente, o Familiar, o <b>Agendador</b>, que é a rotina <code>pg_cron</code>, e o <b>serviço de push do navegador</b>. Quando o paciente registra glicemia ou pressão, pode ser gerado um alerta se o valor estiver fora da meta. O agendador dispara a detecção de medição atrasada. O sistema então envia a notificação ao familiar, e o familiar visualiza os alertas e os marca como lidos. O UC24 permite ao familiar ativar as notificações no navegador."</p>
+<p><b>Pontos-chave:</b> UC21 Gerar alerta, UC22 Detectar medição atrasada, UC23 Enviar notificação, UC19 Visualizar alertas, UC20 Marcar como lido, UC24 Ativar notificações. Atores <b>não humanos</b> (agendador e serviço de push) também aparecem em casos de uso.</p>
+<p><b>Cuidado:</b> o envio por Web Push é a arquitetura prevista (aviso 0.3).</p>
+<h3>Slide 11: Diagrama de Classes (≈ 1 min 30 s)</h3>
+<p><b>Fala:</b> "O diagrama de classes mostra a estrutura estática. A classe abstrata <b>Usuario</b> é especializada em <b>Paciente</b> e <b>Familiar</b>. Um paciente tem metas de saúde, registra <b>medições</b>, que são abstratas e se especializam em <b>MedicaoGlicemia</b> e <b>MedicaoPressao</b>, possui medicamentos com seus lembretes, e gera alertas. O familiar e o paciente se relacionam por <b>VinculoCuidado</b>, uma classe associativa única para cada par. Cada usuário pode ter várias <b>InscricaoPush</b>, uma por navegador. O <b>ServicoAlertas</b> detecta atrasos e envia as notificações."</p>
+<p><b>Pontos-chave:</b> <b>herança/generalização</b> (seta com triângulo vazado); <b>composição</b> (losango preenchido: MetasSaude e Lembrete só existem enquanto o dono existe); <b>classe associativa</b> (VinculoCuidado); <b>cardinalidades</b> (1, 0..*); <b>enumerações</b> (ContextoGlicemia, StatusMedicao, TipoAlerta).</p>
+<p><b>Pergunta provável:</b> "Por que Medicao é abstrata?" → nunca se cria uma "medição genérica", só de glicemia ou de pressão, e ambas compartilham <code>medidoEm</code> e <code>classificar()</code>.</p>
+<h3>Slide 12: DER, Diagrama Entidade-Relacionamento (≈ 1 min 30 s)</h3>
+<p><b>Fala:</b> "O DER é o modelo do banco no PostgreSQL. O centro é <b>profiles</b>, ligada a <code>auth.users</code> do Supabase. <b>care_links</b> guarda o vínculo, com restrição de unicidade para o par familiar e idoso. <b>glucose_logs</b> e <b>blood_pressure_logs</b> guardam as medições, sempre com o horário e o <b>fuso horário</b>. <b>medicamentos</b> e <b>lembretes</b> guardam os remédios e seus horários. <b>alertas</b> tem uma <b>chave única</b> que impede duplicação. Todas as relações com o usuário usam exclusão em <b>cascata</b>, então ao excluir a conta, os dados vão junto, atendendo ao direito do titular da LGPD. A tabela <code>push_subscriptions</code> guarda uma inscrição por navegador."</p>
+<p><b>Pontos-chave:</b> <b>PK/FK</b>, <b>UNIQUE</b> (par de vínculo, código de vínculo, chave de alerta), <b>CHECK</b> (contexto da glicemia e papel), <b>ON DELETE CASCADE</b>, <b>timestamptz</b>, <b>RLS ligado nas tabelas</b>.</p>
+<p><b>História boa para contar:</b> o horário das medições aparecia 3 horas adiantado porque a coluna era <code>timestamp</code> sem fuso e o app lia como hora local; corrigimos com migração para <code>timestamptz</code>. Mostra rigor com dados.</p>
+<p><b>Cuidado:</b> <code>push_subscriptions</code> ainda não existe no banco (aviso 0.3).</p>
+<h3>Slide 13: Diagrama de Fluxo de Acesso (≈ 1 min)</h3>
+<p><b>Fala:</b> "Este fluxo mostra o caminho do usuário ao abrir o sistema pelo endereço no navegador. A interface carrega, e o sistema verifica se há sessão ativa. Se não houver, o usuário faz login, ou se cadastra, aceitando os termos de uso. Depois de autenticado, o sistema carrega o perfil e <b>direciona pelo papel</b>: o paciente vai para sua área, com botões grandes, e o familiar vai para o painel. Um usuário nunca acessa a área do outro perfil."</p>
+<p><b>Pontos-chave:</b> <b>RF07</b> (direcionar por perfil e bloquear a outra área); sessão persistente (o PIN só é pedido ao reentrar); recuperação de senha por link no e-mail.</p>
+<p><b>Pergunta provável:</b> "Como funciona o login do idoso?" → e-mail + <b>PIN de 4 dígitos</b>. O Supabase exige senha de pelo menos 6 caracteres, então o app completa o PIN com um sufixo fixo. A segurança conta com o limite de tentativas do Supabase Auth e com a sessão persistente. Assuma que é um <b>compromisso entre usabilidade e segurança</b>, e que o modo "senha" também existe.</p>
+<h3>Slide 14: Diagrama de Fluxo de Monitoramento e Alertas (≈ 1 min 30 s)</h3>
+<p><b>Fala:</b> "Este fluxo tem quatro raias: Paciente, Banco de dados, a função <code>process-alerts</code> e Familiar. Quando o paciente registra uma medição, o banco a grava e um gatilho compara o valor com as metas. Se estiver fora da faixa, insere um alerta, e o Realtime o publica: o painel do familiar, se estiver aberto, mostra na hora. Em paralelo, a cada 5 minutos o agendador aciona a função, que confere se passou 60 minutos do horário combinado sem medição e, se sim, insere um alerta de atraso com chave única, para não duplicar. A função então busca os alertas ainda não enviados, obtém as inscrições dos familiares vinculados e envia a notificação assinada com VAPID; o service worker exibe e, ao tocar, o familiar abre o painel de alertas."</p>
+<p><b>Pontos-chave:</b> <b>trigger</b> (reage a INSERT), <b>Realtime</b> (WebSocket), <b>pg_cron</b> (agendador), <b>Edge Function</b>, <b>idempotência</b> (chave única; rodar duas vezes não duplica), <b>60 min de tolerância</b>, <b>5 min de intervalo</b>.</p>
+<p><b>Perguntas prováveis:</b> "E se a notificação falhar?" → o alerta já está gravado e aparece no painel; falha de envio não impede registro nem alerta (RNF20). "Garante que o familiar recebeu?" → <b>não</b>: o serviço de push aceita a mensagem, mas não garante entrega nem leitura (RFC 8030); por isso o painel é o canal principal.</p>
+<p><b>Cuidado:</b> o trecho de service worker/VAPID é a arquitetura-alvo (aviso 0.3).</p>
+<h3>Slide 15: Telas do Sistema: Acesso (≈ 40 s)</h3>
+<p><b>Fala:</b> "Agora as telas, capturadas com dados fictícios. Na <b>tela de login</b>, o idoso pode entrar com e-mail e PIN de 4 números ou com senha. No <b>cadastro</b>, o usuário escolhe se é paciente ou familiar, informa seus dados e o contato de emergência, que pode preencher depois, e aceita os termos. Na <b>recuperação de senha</b>, informa o e-mail e recebe um link de redefinição."</p>
+<p><b>Dica:</b> se a banca pedir, mostre o sistema ao vivo (conta fictícia).</p>
+<h3>Slide 16: Telas do Sistema: Módulo do Idoso (≈ 1 min)</h3>
+<p><b>Fala:</b> "O módulo do idoso foi pensado para ser simples. No <b>Início</b>, três botões grandes e coloridos: medir glicemia, medir pressão e meus remédios, com os últimos registros abaixo e um botão para ligar ao contato de emergência. O <b>Histórico</b> mostra um gráfico dos últimos 30 dias, com a faixa normal em verde, e cartões coloridos: verde é normal, amarelo é atenção e vermelho é fora da faixa, sempre com texto, não só cor. Em <b>Remédios</b>, o idoso vê e cadastra os medicamentos e seus horários de lembrete."</p>
+<p><b>Pontos-chave:</b> letras e botões grandes (RNF04, RNF08), <b>cor + texto</b> (RNF06, acessibilidade), poucos passos (RNF07).</p>
+<h3>Slide 17: Telas do Sistema: Módulo do Familiar (≈ 1 min)</h3>
+<p><b>Fala:</b> "O familiar tem o <b>Painel</b> do paciente selecionado, com nome e idade, um campo para vincular outro paciente por código, o aviso de alertas novos, as últimas medições coloridas pelo status, o gráfico dos últimos 14 dias e a lista de alertas. Em <b>Metas</b>, define os limites mínimo e máximo de glicemia e de pressão, conforme orientação médica. E em <b>Relatório</b>, escolhe 7, 30 ou 90 dias e exporta o PDF para levar à consulta."</p>
+<p><b>Pontos-chave:</b> o familiar <b>lê</b> as medições (RF19), mas <b>não as cria nem altera</b>; só altera metas e remédios.</p>
+<h3>Slide 18: Engenharia de Requisitos e Modelagem (≈ 2 min). <b>Seus termos principais</b></h3>
+<p><b>Fala:</b> "Em <b>requisitos</b>, organizamos os <b>funcionais</b>, o que o sistema faz, e os <b>não funcionais</b>, as propriedades como segurança, usabilidade e desempenho, com base na <b>ISO/IEC 25010</b>, que define características de qualidade, e na <b>ISO/IEC/IEEE 29148</b>, que orienta como escrever requisitos verificáveis e rastreáveis. Priorizamos pela técnica <b>MoSCoW</b>: Essencial, Importante e Desejável. Os <b>atores</b> são o Paciente, que realiza medições e gerencia o código de vínculo; o Familiar/Cuidador, que acompanha em tempo real e vê alertas; e os serviços de segundo plano, o <code>pg_cron</code> e o Web Push. Entre as <b>regras de negócio</b>: o perfil é definido no cadastro, o acesso é restrito por vínculo, os alertas são automáticos e parametrizados por metas configuráveis, e a exclusão da conta é em cascata."</p>
+<p><b>Números para decorar:</b> <b>36 requisitos funcionais (RF01 a RF36)</b>, <b>28 não funcionais (RNF01 a RNF28)</b>, <b>10 regras de negócio (RN01 a RN10)</b>, 23 casos de uso rastreados a requisitos (mais o UC24, ainda sem RF próprio).</p>
+<p><b>Termos:</b> ver glossário (RF, RNF, regra de negócio, elicitação, MoSCoW, ISO 25010, ISO 29148, ator, rastreabilidade). Atores: <i>primário</i> = quem tem objetivo (Paciente, Familiar); <i>de apoio/secundário</i> = serviços (pg_cron, Web Push).</p>
+<p><b>Exemplos de cada tipo (tenha prontos):</b></p>
+<ul>
+<li>RF: "O sistema deve gerar automaticamente um alerta quando uma medição estiver fora das metas do paciente" (RF27).</li>
+<li>RNF: "O controle de acesso deve ser aplicado no servidor (RLS), não apenas ocultando botões" (RNF10).</li>
+<li>Regra de negócio: "O vínculo entre familiar e paciente é único para cada par" (RN03).</li>
+</ul>
+<p><b>Perguntas prováveis:</b> "Como levantaram os requisitos?" → análise documental dos diagramas, discussão da equipe e a literatura; <b>não houve elicitação direta com idosos</b>, então são necessidades <i>inferidas</i>, a validar. Assuma isso. "O que é rastreabilidade?" → ligar cada caso de uso aos requisitos que ele realiza (tabela da seção 3.3.5), para saber o que cada requisito sustenta.</p>
+<p><b>Cuidado:</b> as anotações deste slide têm texto de outro projeto (0.1).</p>
+<h3>Slide 19: Desenvolvimento Incremental e Verificação (≈ 2 min). <b>Seus termos principais</b></h3>
+<p><b>Fala:</b> "O desenvolvimento foi <b>iterativo e incremental</b>, por módulos: primeiro acesso e perfil, depois medições e histórico, depois vínculos e, por fim, lembretes, alertas e relatórios. Cada incremento entrega algo utilizável e é refinado. Adotamos o modelo de <b>aplicação web progressiva</b>: acesso direto por URL, com suporte à instalação, sem passar por loja de aplicativos. Para a <b>verificação</b>, definimos quatro frentes. <b>Testes funcionais</b>: validação de formulários, limites de medição, histórico em ordem cronológica e idempotência dos alertas. <b>Testes de segurança</b>: validar as políticas RLS no PostgreSQL, garantindo que o cuidador só acesse pacientes vinculados, testando por interface e por requisição direta à API. <b>Inspeção de usabilidade e acessibilidade</b>: contraste, foco de teclado, rótulos e alvos de clique, conforme a WCAG 2.2. E os <b>aspectos éticos</b>: usamos apenas dados fictícios nos testes."</p>
+<p><b>Termos:</b> prototipação, desenvolvimento incremental (Sommerville), PWA, teste funcional, teste de segurança, RLS, idempotência, inspeção de usabilidade, dados fictícios.</p>
+<p><b>Os casos de teste (CT01 a CT14)</b>, se pedirem exemplos: CT03 (alerta só fora da faixa), CT05 (rodar o agendador duas vezes → um único alerta), CT07 (cuidador não vinculado tenta ler outro paciente → acesso negado pela interface <i>e</i> pela API), CT08 (encerrar vínculo → acesso cessa), CT12 (PDF só do paciente e período escolhidos), CT14 (WCAG item a item). <b>Status:</b> planejados. Se você executar antes da banca, registre o resultado de cada um com print.</p>
+<p><b>Perguntas prováveis:</b> "Já testaram?" → diga a verdade (ver 0.3). "Incremental × cascata?" → cascata faz tudo em sequência e entrega no fim; incremental entrega partes funcionais e aprende a cada ciclo. "Por que dados fictícios?" → dados de saúde são sensíveis (LGPD) e não houve participantes humanos.</p>
+<h3>Slides 20 e 21: Referências (≈ 20 s)</h3>
+<p><b>Fala:</b> "Estas são as referências que sustentam o trabalho: diretrizes da SBD e de hipertensão, a LGPD, IBGE, Vigitel, normas ISO, WCAG 2.2, SWEBOK e Sommerville, além de estudos de eficácia de aplicativos de monitoramento. Agradecemos a atenção e ficamos à disposição para perguntas."</p>
+<p><b>Dica:</b> esteja pronto para explicar <b>uma</b> referência qualquer (ex.: TASMINH4/McManus 2018: automonitoramento da pressão, com ou sem telemonitoramento, ajudou no ajuste de medicação; Hou et al. 2016: apps de celular reduziram a HbA1c no autocuidado do diabetes). <b>Releia o resumo dessas duas antes da banca</b>, pois são as que sustentam a ideia de que monitorar por app ajuda.</p>
+<p><b>Cuidado:</b> os slides 20 e 21 foram escritos no TCC com data de acesso "20 nov. 2026"; mantenha coerência.</p>
+<hr>
+<h2>3. Glossário (domine estes termos)</h2>
+<h3>Saúde</h3>
+<ul>
+<li><b>mHealth (saúde móvel):</b> uso de tecnologias móveis (celular, apps, sensores) para apoiar a saúde. Para a OMS, faz parte da <b>saúde digital</b>. No projeto é <i>apoio informacional</i>: organiza e mostra dados, não diagnostica.</li>
+<li><b>Saúde digital (eHealth):</b> conceito mais amplo: tecnologias de informação e comunicação aplicadas à saúde, inclusive telemonitoramento e prontuário eletrônico.</li>
+<li><b>Telemonitoramento:</b> acompanhar à distância dados de saúde de um paciente (aqui: o familiar acompanha o idoso de longe).</li>
+<li><b>Glicemia:</b> concentração de glicose no sangue, medida em <b>mg/dL</b>. Contextos: <b>jejum</b>, <b>pós-refeição</b>, <b>antes de dormir</b>. Referência padrão do software: 70 a 140 mg/dL.</li>
+<li><b>Pressão arterial (PA):</b> força do sangue nas artérias, em <b>mmHg</b>. <b>Sistólica</b> (a "máxima", quando o coração contrai) e <b>diastólica</b> (a "mínima", quando relaxa). Padrão do software: sistólica 90 a 140, diastólica 60 a 90. Exemplo "120/80".</li>
+<li><b>Diabetes mellitus:</b> doença crônica de glicose elevada. <b>Hipertensão arterial (HAS):</b> pressão persistentemente elevada. Ambas são <b>doenças crônicas não transmissíveis</b> frequentes em idosos.</li>
+<li><b>Hipoglicemia / hiperglicemia:</b> glicose muito baixa / muito alta. No sistema: alertas <code>glicemia_baixa</code> e <code>glicemia_alta</code>.</li>
+<li><b>Meta clínica individualizada × parâmetro do software × diagnóstico:</b> meta = valor-alvo definido pelo médico para <i>aquela</i> pessoa; parâmetro do software = valor inicial configurável (70 a 140...); diagnóstico = ato médico. O sistema só trabalha com os dois primeiros e <b>nunca diagnostica</b>.</li>
+<li><b>SBD:</b> Sociedade Brasileira de Diabetes (diretriz 2026). <b>Diretriz Brasileira de Hipertensão 2025:</b> referência da cardiologia. <b>Vigitel:</b> inquérito telefônico anual do Ministério da Saúde sobre fatores de risco de doenças crônicas.</li>
+<li><b>Autonomia do idoso:</b> o cuidador apoia sem substituir a pessoa; por isso é o <b>paciente</b> quem registra as próprias medições.</li>
+</ul>
+<h3>Web e tecnologias</h3>
+<ul>
+<li><b>Aplicação web:</b> roda no navegador, acessada por URL, sem instalar.</li>
+<li><b>PWA (Progressive Web App):</b> aplicação web com recursos de "app": <b>instalar na tela inicial</b>, abrir em janela própria, <b>notificações</b> e uso parcial offline. Três pilares: <b>manifest</b>, <b>service worker</b> e <b>HTTPS</b>.</li>
+<li><b>Web App Manifest:</b> arquivo JSON com nome, ícones, cores, URL inicial e modo de exibição; permite ao navegador oferecer a instalação.</li>
+<li><b>Service Worker:</b> script que roda em segundo plano, intercepta requisições, controla cache e <b>recebe eventos de push mesmo com a página fechada</b>.</li>
+<li><b>Push API / Web Push:</b> padrão em que o servidor envia mensagens ao navegador inscrito, via serviço de push do fabricante do navegador (RFC 8030). Entrega <b>não é garantida</b>.</li>
+<li><b>Notifications API:</b> exibe o aviso ao usuário; exige <b>permissão explícita</b>.</li>
+<li><b>VAPID (RFC 8292):</b> identificação voluntária do servidor de aplicação com chaves, para o Web Push.</li>
+<li><b>HTTPS/TLS:</b> conexão cifrada. Service worker e push <b>só funcionam em HTTPS</b>.</li>
+<li><b>React Native:</b> framework (JavaScript/TypeScript) para criar interfaces com componentes nativos; <b>Expo</b> é a ferramenta que facilita o desenvolvimento e a publicação; <b>react-native-web</b> faz o mesmo código rodar no navegador. É por isso que o ProHealth é um código só para web e celular.</li>
+<li><b>TypeScript:</b> JavaScript com <b>tipagem estática</b>; reduz erros.</li>
+<li><b>Assincronismo (async/await, Promises):</b> operações demoradas (rede) não travam a tela; o código "espera" a resposta sem bloquear.</li>
+<li><b>HTML semântico:</b> usar tags com significado (<code>header</code>, <code>nav</code>, <code>button</code>...), importante para leitores de tela.</li>
+<li><b>CSS3, Flexbox:</b> estilo e layout flexível. <b>Design responsivo:</b> a interface se adapta ao tamanho da tela (celular ao computador), conceito de Marcotte (2010).</li>
+<li><b>Cliente-servidor:</b> o cliente (navegador) pede, o servidor responde. <b>REST/RESTful (Fielding, 2000):</b> estilo de API baseado em recursos, URLs e verbos HTTP (GET, POST, PATCH, DELETE); o Supabase expõe o banco assim (PostgREST).</li>
+<li><b>API:</b> interface pela qual programas conversam. <b>JSON:</b> formato de dados em texto.</li>
+<li><b>Supabase:</b> plataforma "backend como serviço" de código aberto sobre <b>PostgreSQL</b>: oferece <b>Auth</b> (login), <b>banco com RLS</b>, <b>Realtime</b>, <b>Edge Functions</b> e armazenamento.</li>
+<li><b>PostgreSQL:</b> banco de dados relacional de código aberto.</li>
+<li><b>Supabase Auth / JWT:</b> autenticação; o login devolve um <b>JWT</b> (token assinado) que o cliente envia a cada requisição; o banco o usa para saber <i>quem</i> é o usuário (<code>auth.uid()</code>).</li>
+<li><b>Chave <code>anon</code> × <code>service_role</code>:</b> a <code>anon</code> é pública e roda sob as regras do RLS; a <code>service_role</code> ignora o RLS e <b>jamais</b> pode ir ao cliente (RNF14). A função <code>process-alerts</code> roda no servidor com a <code>service_role</code>.</li>
+<li><b>RLS (Row Level Security):</b> recurso do PostgreSQL que aplica regras <b>linha a linha</b>: mesmo que alguém chame a API direto, o banco só devolve as linhas que a política permite. Exemplo do projeto: o familiar só lê medições de quem tem linha em <code>care_links</code>.</li>
+<li><b>Trigger (gatilho):</b> função que o banco executa automaticamente quando ocorre um evento (INSERT numa medição → compara com metas → cria alerta).</li>
+<li><b>Realtime:</b> o banco "empurra" mudanças ao cliente por <b>WebSocket</b>; o painel atualiza sem recarregar.</li>
+<li><b>Edge Function:</b> código (Deno/TypeScript) que roda no servidor da Supabase, perto do usuário; aqui, <code>process-alerts</code>.</li>
+<li><b>pg_cron:</b> extensão do PostgreSQL que agenda tarefas (estilo cron). Aqui roda a cada 5 minutos (<code><i>/5 </i> <i> </i> *</code>).</li>
+<li><b>Idempotência:</b> executar a operação 1 vez ou N vezes dá o <b>mesmo resultado</b>. O alerta de atraso tem <b>chave única</b> (ex.: <code>medicao_atrasada:glicemia:2026-11-05:08:00</code>), então rodar o agendador duas vezes não cria dois alertas.</li>
+<li><b>UUID:</b> identificador único universal. <b>PK/FK:</b> chave primária / estrangeira. <b>UNIQUE:</b> valor não pode repetir. <b>CHECK:</b> restrição de valores. <b>ON DELETE CASCADE:</b> apagar o "pai" apaga os "filhos".</li>
+<li><b>timestamptz:</b> data/hora <b>com fuso horário</b>.</li>
+<li><b>Migração:</b> arquivo versionado que altera a estrutura do banco; permite reproduzir o esquema (RNF28).</li>
+<li><b>GitHub Pages:</b> hospedagem do site estático; a cada envio para a branch <code>main</code>, o site é atualizado.</li>
+<li><b>Dado fictício / contas de teste:</b> dados inventados, usados para não expor pessoas reais.</li>
+</ul>
+<h3>Segurança, privacidade e ética</h3>
+<ul>
+<li><b>LGPD (Lei 13.709/2018):</b> lei geral de proteção de dados pessoais. <b>Dado pessoal sensível:</b> inclui <b>dados de saúde</b>; exige <b>consentimento específico e destacado</b>. <b>Direitos do titular</b> (art. 18): acesso, correção, <b>exclusão</b> etc. No sistema: aceite de termos e botão de excluir conta (cascata).</li>
+<li><b>Minimização:</b> expor só o necessário; as notificações <b>não devem mostrar valores clínicos</b> detalhados (RF32, RNF16).</li>
+<li><b>Controle de acesso por vínculo:</b> só quem o paciente autorizou (via código) enxerga os dados.</li>
+<li><b>Senha em hash:</b> o Supabase não guarda a senha em texto claro (RNF12).</li>
+</ul>
+<h3>Usabilidade e acessibilidade</h3>
+<ul>
+<li><b>WCAG 2.2 (W3C, 2024):</b> diretrizes de acessibilidade web. Valores que você cita: <b>contraste ≥ 4,5:1</b> (3:1 para texto grande); <b>zoom até 200%</b> sem perder conteúdo; <b>alvo de toque ≥ 24×24 px CSS</b> (critério 2.5.8); <b>navegação por teclado</b> com foco visível; <b>cor não pode ser o único meio</b> de informação.</li>
+<li><b>Projeto Centrado no Ser Humano (ISO 9241-210):</b> projetar com base nas pessoas que vão usar, com iterações e avaliação.</li>
+<li><b>MOLD-US (Wildenbos et al., 2018):</b> modelo das barreiras do envelhecimento que afetam o uso de apps de saúde (visão, cognição, motricidade, motivação).</li>
+<li><b>Usabilidade:</b> facilidade de aprender e usar. <b>Acessibilidade:</b> uso por pessoas com diferentes capacidades.</li>
+</ul>
+<h3>Engenharia de Software</h3>
+<ul>
+<li><b>Requisito:</b> descrição do serviço que o sistema oferece ou da restrição em que opera (Sommerville).</li>
+<li><b>RF (funcional):</b> o que o sistema <b>faz</b>. <b>RNF (não funcional):</b> <b>como</b> ele se comporta (segurança, usabilidade, desempenho, portabilidade). <b>Regra de negócio (RN):</b> regra do domínio que o sistema deve respeitar (ex.: vínculo único).</li>
+<li><b>Elicitação:</b> levantar/descobrir requisitos (entrevistas, documentos, observação).</li>
+<li><b>MoSCoW:</b> priorização (Must, Should, Could, Won't). No projeto, 3 níveis: <b>E</b>ssencial, <b>I</b>mportante, <b>D</b>esejável.</li>
+<li><b>ISO/IEC 25010:</b> modelo de <b>qualidade de produto de software</b> (adequação funcional, desempenho, compatibilidade, usabilidade, confiabilidade, segurança, manutenibilidade, portabilidade). Usamos para organizar os RNF.</li>
+<li><b>ISO/IEC/IEEE 29148:</b> processo e boas práticas de <b>engenharia de requisitos</b> (requisito claro, verificável, rastreável).</li>
+<li><b>SWEBOK v4.0:</b> guia do conjunto de conhecimentos da engenharia de software (IEEE).</li>
+<li><b>Rastreabilidade:</b> vínculo entre casos de uso e requisitos (e testes).</li>
+<li><b>Ator:</b> papel externo que interage com o sistema (pessoa ou sistema). <b>Caso de uso:</b> objetivo do ator com o sistema. <b>Include:</b> obrigatório. <b>Extend:</b> opcional. <b>Generalização:</b> herança entre atores/casos.</li>
+<li><b>UML:</b> linguagem de modelagem. <b>Diagrama de classes:</b> estrutura (classes, atributos, métodos, relações). <b>DER:</b> modelo do banco. <b>Diagrama de fluxo (atividades):</b> sequência de passos e decisões, com raias (swimlanes).</li>
+<li><b>Prototipação:</b> construir versões iniciais para explorar e validar ideias.</li>
+<li><b>Desenvolvimento incremental:</b> o sistema é construído em partes funcionais entregues em sequência; cada incremento é testado e refinado (Sommerville).</li>
+<li><b>Arquitetura em camadas:</b> interface, regras e persistência separadas (RNF26).</li>
+<li><b>Teste funcional / de segurança / de usabilidade / inspeção:</b> verificar comportamento, acesso indevido, e experiência/conformidade com critérios.</li>
+<li><b>Pesquisa aplicada, exploratória, descritiva:</b> aplicada = resolve problema prático; exploratória = aproxima-se do problema; descritiva = descreve características/resultados.</li>
+</ul>
+<hr>
+<h2>4. Perguntas que a banca pode fazer, com respostas</h2>
+<h3>Sobre o problema e o escopo</h3>
+<p><b>1. Qual o problema que vocês resolvem?</b></p>
+<p>Registros de glicemia e pressão de idosos ficam dispersos (caderno, WhatsApp). O ProHealth centraliza, organiza e compartilha com cuidadores autorizados, com alertas e relatório.</p>
+<p><b>2. Por que idosos? Eles usam celular?</b></p>
+<p>Prevalência alta de diabetes e hipertensão (Vigitel) e população idosa crescente (IBGE). O desenho foi pensado para essa barreira: botões e letras grandes, poucos passos, PIN de 4 números, linguagem simples (MOLD-US). Não afirmamos que a interface já foi validada com idosos: isso está previsto como etapa futura.</p>
+<p><b>3. O sistema diagnostica ou orienta conduta?</b></p>
+<p>Não. É <b>apoio informacional</b>. Os alertas descrevem o fato ("glicemia acima da meta definida"), sem diagnóstico e sem recomendar conduta (RF33). Há aviso visível dizendo que não substitui atendimento profissional (RF36).</p>
+<p><b>4. Quem define o que é "normal"?</b></p>
+<p>O familiar define as metas conforme orientação médica. Os valores iniciais (70 a 140; 90 a 140; 60 a 90) são parâmetros do software, não metas clínicas universais (RN10).</p>
+<p><b>5. Qual a diferença para mySugr, SmartBP etc.?</b></p>
+<p>Esses apps (citados nas referências) são centrados no próprio usuário. O ProHealth acrescenta o <b>vínculo autorizado paciente-cuidador</b>, o painel em tempo real, o alerta de <b>medição esquecida</b> e o controle de acesso no banco, tudo em interface simples para idosos. É um protótipo acadêmico, não concorre com produto comercial.</p>
+<p><b>6. Qual a contribuição acadêmica?</b></p>
+<p>Aplicar Engenharia de Software (requisitos rastreáveis, modelagem, desenvolvimento incremental, verificação planejada) a um caso de saúde digital sensível, com acessibilidade e privacidade como requisitos de primeira classe.</p>
+<h3>Sobre tecnologia</h3>
+<p><b>7. Por que web/PWA e não app nativo?</b></p>
+<p>Um único código para computador e celular, sem loja de aplicativos (sem aprovação, sem custo de publicação, atualização imediata), acesso por URL, instalação opcional. Limitações que declaramos: push no iOS exige o app adicionado à tela inicial (iOS 16.4+), suporte varia por navegador e o uso offline é restrito.</p>
+<p><b>8. Vocês usaram React Native mas falam em PWA. Não é contraditório?</b></p>
+<p>O código é React Native/Expo, que exportamos para web com <i>react-native-web</i>; isso nos dá um código só. O conceito PWA descreve o <b>modelo de entrega</b> (URL, instalável, sem loja, push pelo padrão da web). No estado atual, o protótipo roda no navegador; <b>manifest, service worker e Web Push</b> são a camada PWA que está modelada e prevista como evolução (ver aviso 0.3). Assuma isso com naturalidade.</p>
+<p><b>9. Por que Supabase?</b></p>
+<p>Entrega, num serviço só, autenticação, PostgreSQL, RLS, Realtime e funções, o que acelera um TCC e dá segurança no servidor. É código aberto sobre PostgreSQL (portabilidade). Risco: dependência do fornecedor; mitigamos com migrações versionadas no Git.</p>
+<p><b>10. Como o painel atualiza sozinho?</b></p>
+<p><b>Supabase Realtime</b> (WebSocket): o front assina as inserções em <code>glucose_logs</code>, <code>blood_pressure_logs</code> e <code>alertas</code> do paciente; ao chegar um INSERT, recarrega os dados.</p>
+<p><b>11. Como funciona o alerta de medição atrasada?</b></p>
+<p>O <code>pg_cron</code> chama a Edge Function <code>process-alerts</code> a cada 5 minutos. Ela lê os horários de cada paciente (fuso de São Paulo), e se passaram 60 minutos do horário sem nenhuma medição daquele tipo (conta medições feitas desde 1 h antes do horário), insere o alerta com <b>chave única</b> (idempotente, via <code>upsert</code> com <code>ignoreDuplicates</code>).</p>
+<p><b>12. Como evitam alertas duplicados?</b></p>
+<p>Coluna <code>chave</code> com restrição UNIQUE (ex.: <code>medicao_atrasada:glicemia:data:horario</code>) e <code>ON CONFLICT</code>; rodar a função duas vezes gera um único alerta (RF29/RNF19, teste CT05).</p>
+<p><b>13. O que acontece sem internet?</b></p>
+<p>O registro depende de conexão com o servidor. Por serem dados de saúde, a proposta é guardar em cache <b>só os arquivos da interface</b>, e não as medições, para nunca mostrar dado desatualizado como atual.</p>
+<p><b>14. O sistema escala? E o desempenho?</b></p>
+<p>Para o escopo do TCC (protótipo), sim: PostgreSQL gerenciado, índices (ex.: <code>alertas</code> por paciente e data) e consultas por período. Metas de desempenho (telas em até 3 s; alerta em poucos segundos) são <b>valores-alvo</b> a medir; só os reportaremos depois da medição (RNF21/22).</p>
+<p><b>15. Por que o relatório é gerado no cliente?</b></p>
+<p>Usa <code>expo-print</code> para gerar um documento HTML/PDF no dispositivo, só com o paciente e o período escolhidos; evita enviar dados a terceiros.</p>
+<p><b>16. Como funciona o fuso horário?</b></p>
+<p><code>measured_at</code> é <code>timestamptz</code> (corrigimos uma migração porque antes gravava em UTC sem fuso e a hora aparecia errada em 3 h). A função de atrasos trabalha em America/Sao_Paulo.</p>
+<h3>Sobre segurança e privacidade</h3>
+<p><b>17. Como garantem que o cuidador só vê os pacientes dele?</b></p>
+<p>Com <b>RLS no PostgreSQL</b>: a política usa <code>is_caregiver_of(paciente)</code>, que checa se existe linha em <code>care_links</code> entre o usuário logado e o paciente. Vale para a interface <b>e</b> para chamadas diretas à API (teste CT07). Esconder botão não bastaria (RNF10).</p>
+<p><b>18. O código de vínculo é seguro?</b></p>
+<p>É um código de 6 caracteres, único, gerado no servidor; o vínculo é criado por uma função que valida o papel (só conta "familiar" vincula) e rejeita código inexistente e vínculo duplicado. O paciente pode encerrar o vínculo. É um mecanismo de autorização simples; limitações: quem souber o código pode se vincular, por isso o paciente deve compartilhá-lo só com quem confia. Possível evolução: expiração do código e aprovação do vínculo pelo paciente.</p>
+<p><b>19. PIN de 4 dígitos não é fraco?</b></p>
+<p>É um <b>compromisso consciente com a usabilidade</b> do idoso. O Supabase exige senha de 6+ caracteres; completamos o PIN com sufixo fixo. A proteção depende do <b>limite de tentativas</b> do Supabase Auth e da <b>sessão persistente</b>; há também o modo "senha" para quem preferir. Reconhecemos que é um ponto a reforçar em versão futura.</p>
+<p><b>20. Como cumprem a LGPD?</b></p>
+<p>Reconhecemos dados de saúde como <b>sensíveis</b>; há <b>aceite de termos e privacidade</b> no cadastro (RF02), <b>finalidade</b> declarada, <b>minimização</b> (notificações sem valores clínicos), <b>exclusão de conta</b> com remoção em cascata (art. 18) e acesso restrito por RLS. Nos testes, <b>apenas dados fictícios</b>. Não alegamos conformidade jurídica plena: o trabalho aplica os princípios no nível do protótipo.</p>
+<p><b>21. Onde ficam as chaves/segredos?</b></p>
+<p>A chave pública (<code>anon</code>) vai no cliente por desenho (protegida pelo RLS). A <code>service_role</code> e tokens ficam só no servidor (Edge Function/ambiente), nunca no repositório nem no cliente (RNF14).</p>
+<p><b>22. E se a notificação mostrar dado sensível na tela bloqueada?</b></p>
+<p>Por isso as mensagens externas devem <b>minimizar informação clínica</b> (RNF16); detalhes ficam dentro do painel autenticado.</p>
+<h3>Sobre método e validação</h3>
+<p><b>23. Como levantaram os requisitos?</b></p>
+<p>Análise documental (diagramas, literatura) e discussão da equipe. <b>Não houve elicitação direta</b> com idosos/cuidadores; os requisitos são inferidos e serão validados na avaliação com usuários.</p>
+<p><b>24. Já testaram? Com quem?</b></p>
+<p>Defina como está no dia. Resposta segura: "Os casos de teste (CT01 a CT14) estão definidos, cobrindo validação de formulários, limites, idempotência dos alertas, RLS por interface e API, relatório e acessibilidade. A execução é manual, com contas fictícias, registrando versão, entrada, resultado esperado, observado e evidência. [Informe aqui quais já executou.]"</p>
+<p><b>25. Por que não testaram com idosos de verdade?</b></p>
+<p>Por escopo e prazo, e por tratar dados de saúde: nesta etapa usamos dados fictícios e inspeção por critérios (WCAG 2.2). A avaliação com usuários reais é trabalho futuro e exigiria cuidados éticos adicionais.</p>
+<p><b>26. Qual a diferença entre RF e RNF? Deem exemplos.</b></p>
+<p>RF = o que faz (RF27: gerar alerta fora da meta). RNF = como se comporta (RNF10: RLS no servidor). Ver slide 18.</p>
+<p><b>27. O que é rastreabilidade e por que importa?</b></p>
+<p>Ligar casos de uso → requisitos (→ testes). Permite saber que nada ficou sem implementação e o impacto de uma mudança.</p>
+<p><b>28. Por que desenvolvimento incremental?</b></p>
+<p>Dá para entregar valor cedo, testar e ajustar com baixo risco: acesso e perfil → medições → vínculos → lembretes, alertas e relatórios. Cada módulo depende do anterior.</p>
+<p><b>29. Que tipo de pesquisa é?</b></p>
+<p>Aplicada (gera uma solução prática), exploratória e descritiva (explora o problema e descreve os resultados/indicadores).</p>
+<h3>Limitações e trabalhos futuros (diga antes que perguntem)</h3>
+<ul>
+<li><b>Limitações:</b> PWA completo (manifest, service worker, Web Push) ainda por implementar; SMS não integrado; sem validação com idosos; PIN de 4 dígitos; código de vínculo sem expiração; dependência de internet; é apoio informacional, não dispositivo médico (não integra glicosímetro/aferidor: a entrada é manual).</li>
+<li><b>Trabalhos futuros:</b> concluir o PWA (instalação e Web Push); validação com usuários e profissionais; integração com dispositivos de medição; expiração/aprovação do código de vínculo; SMS; exportar para prontuário; notificações com mais controle (silenciar, horários); avaliação de eficácia clínica.</li>
+</ul>
+<h3>Se travar numa pergunta</h3>
+<ul>
+<li>"Essa é uma limitação que reconhecemos e está prevista como trabalho futuro."</li>
+<li>"Nosso foco foi X; Y ficou fora do escopo desta etapa."</li>
+<li>Nunca invente número ou resultado. Prefira: "isso será medido; ainda não temos o resultado".</li>
+</ul>
+<hr>
+<h2>5. Roteiro de tempo e demonstração</h2>
+<table><tr><th>Bloco</th><th>Slides</th><th>Tempo</th></tr><tr><td>Abertura, problema e justificativa</td><td>1 a 3</td><td>≈ 2 min</td></tr><tr><td>Fundamentação e objetivos</td><td>4 a 6</td><td>≈ 3 min</td></tr><tr><td>Tecnologias, segurança e método</td><td>7 e 8</td><td>≈ 3 min</td></tr><tr><td>Modelagem (diagramas)</td><td>9 a 14</td><td>≈ 6 min</td></tr><tr><td>Telas do sistema (ou demo ao vivo)</td><td>15 a 17</td><td>≈ 2 min</td></tr><tr><td>Requisitos e verificação</td><td>18 e 19</td><td>≈ 4 min</td></tr><tr><td>Fechamento e referências</td><td>20 e 21</td><td>≈ 0,5 min</td></tr></table>
+<p>Se o tempo for curto (ex.: 10 min), <b>funda</b> os slides 9 e 10 e os 13 e 14 em um comentário só e priorize 7, 12, 14, 18 e 19.</p>
+<p><b>Demonstração ao vivo (opcional, 2 min):</b> abra <a href="https://allankennedys.github.io/ProHealth/">https://allankennedys.github.io/ProHealth/</a> , entre com uma conta de <b>paciente fictícia</b>, registre uma glicemia <b>fora da faixa</b> (ex.: 180) e, em outra janela com a conta do <b>familiar</b>, mostre o alerta aparecendo no painel sem recarregar. Tenha as contas prontas, a internet testada e um plano B com os prints (slides 15 a 17).</p>
+<p><b>Antes da banca (checklist):</b></p>
+<ul>
+<li>☐ Apagar as anotações do outro projeto (slides 8 a 14, 18 e 19) e a frase de "reabilitação" (slide 3).</li>
+<li>☐ Conferir os números do slide 4 nas fontes (56%, 31,4%, 60,2%).</li>
+<li>☐ Decidir e ensaiar como falar de PWA/Web Push (seção 0.3).</li>
+<li>☐ Executar ao menos alguns casos de teste (CT01, CT03, CT05, CT07) e guardar evidência.</li>
+<li>☐ Ensaiar o tempo em voz alta; decorar os números: 36 RF, 28 RNF, 10 RN, 60 min / 5 min, 70 a 140, 90 a 140, 60 a 90.</li>
+</ul></body></html>

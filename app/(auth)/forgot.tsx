@@ -1,4 +1,4 @@
-import { supabase } from "@/supabase";
+import { useRepos } from "@/lib/di";
 import { notify } from "@/lib/ui";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -11,6 +11,7 @@ import {
 } from "react-native";
 
 export default function ForgotPassword() {
+  const { auth } = useRepos();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -22,14 +23,11 @@ export default function ForgotPassword() {
     }
 
     setLoading(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: 'prohealth://reset-password', 
-    });
+    const r = await auth.recuperarSenha(email.trim(), "prohealth://reset-password");
 
     setLoading(false);
 
-    if (error) {
-      console.error("Erro ao enviar e-mail:", error);
+    if (r.erro) {
       notify("Erro", "Não foi possível enviar o e-mail. Verifique o endereço e tente novamente.");
     } else {
       setSent(true);
@@ -44,7 +42,7 @@ export default function ForgotPassword() {
           Enviamos um link para redefinir sua senha para: {"\n"}
           <Text style={{ fontWeight: "bold" }}>{email}</Text>
         </Text>
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={styles.button}
           onPress={() => router.replace("/(auth)/login")}
         >
@@ -64,13 +62,14 @@ export default function ForgotPassword() {
       <TextInput
         style={styles.input}
         placeholder="seu@email.com"
+        accessibilityLabel="E-mail"
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
         autoCapitalize="none"
       />
 
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="button"
         style={[styles.button, { opacity: loading ? 0.7 : 1 }]}
         onPress={handleSendResetEmail}
         disabled={loading}
@@ -80,7 +79,7 @@ export default function ForgotPassword() {
         </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => router.back()}>
+      <TouchableOpacity accessibilityRole="button" onPress={() => router.back()}>
         <Text style={styles.link}>Voltar para o login</Text>
       </TouchableOpacity>
     </View>

@@ -1,93 +1,116 @@
 import TimeField from "@/components/TimeField";
+import type { Medicamento } from "@/lib/data/contratos";
+import { validarMedicamento } from "@/lib/domain/medicao";
 import { isValidTime } from "@/lib/health";
+import { emitRemindersChanged } from "@/lib/reminders";
 import { s } from "@/lib/styles";
 import { confirmAction, notify } from "@/lib/ui";
-import { emitRemindersChanged } from "@/lib/reminders";
-import { supabase } from "@/supabase";
+import { useMedicamentos } from "@/lib/viewmodels/medicamentos";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
-type Lembrete = { id: string; horario: string };
-type Med = { id: string; nome: string; dosagem: string | null; lembretes: Lembrete[] };
-
-/** Cadastro e lista de medicamentos + horários de um paciente. Usado pelo idoso (próprio id) e pelo familiar. */
 export default function MedicamentosManager({ patientId, big = false }: { patientId: string; big?: boolean }) {
-  const [meds, setMeds] = useState<Med[]>([]);
-  const [loading, setLoading] = useState(true);
+  const vm = useMedicamentos(patientId);
   const [nome, setNome] = useState("");
   const [dosagem, setDosagem] = useState("");
   const [horario, setHorario] = useState("");
   const [saving, setSaving] = useState(false);
   const [addingFor, setAddingFor] = useState<string | null>(null);
   const [newTime, setNewTime] = useState("");
+  const [editando, setEditando] = useState<string | null>(null);
+  const [editNome, setEditNome] = useState("");
+  const [editDosagem, setEditDosagem] = useState("");
   const fs = big ? 20 : 16;
 
-  const load = useCallback(async () => {
-    const { data, error } = await supabase
-      .from("medicamentos").select("id, nome, dosagem, lembretes(id, horario)")
-      .eq("usuario", patientId).order("created_at", { ascending: true });
-    if (error) notify("Erro", "Não foi possível carregar os medicamentos.");
-    setMeds(((data as any[]) ?? []).map((m) => ({ ...m, lembretes: (m.lembretes ?? []).sort((a: Lembrete, b: Lembrete) => a.horario.localeCompare(b.horario)) })));
-    setLoading(false);
-  }, [patientId]);
-
-  useEffect(() => { setLoading(true); load(); }, [load]);
-  useEffect(() => { if (!loading) emitRemindersChanged(); }, [meds, loading]);
+  useEffect(() => { if (!vm.loading) emitRemindersChanged(); }, [vm.itens, vm.loading]);
 
   async function add() {
-    if (!nome.trim()) return notify("Falta o nome do remédio");
-    if (!isValidTime(horario)) return notify("Horário inválido", "Use o formato HH:MM, por exemplo 08:00.");
+    const invalido = validarMedicamento(nome, horario, isValidTime);
+    if (invalido) return notify("Confira os dados", invalido);
     setSaving(true);
-    const { data: med, error } = await supabase
-      .from("medicamentos").insert([{ nome: nome.trim(), dosagem: dosagem.trim() || null, usuario: patientId }])
-      .select("id").single();
-    if (error || !med) { setSaving(false); return notify("Erro", error?.message ?? "Não foi possível cadastrar."); }
-    const { error: e2 } = await supabase.from("lembretes").insert([{ medicamento_id: med.id, horario }]);
+    const erro = await vm.criar(nome.trim(), dosagem.trim() || null, horario);
     setSaving(false);
-    if (e2) return notify("Erro", e2.message);
+    if (erro) return notify("Erro", erro);
     setNome(""); setDosagem(""); setHorario("");
-    load();
   }
 
   async function addTime(medId: string) {
     if (!isValidTime(newTime)) return notify("Horário inválido", "Use HH:MM, por exemplo 14:30.");
-    const { error } = await supabase.from("lembretes").insert([{ medicamento_id: medId, horario: newTime }]);
-    if (error) return notify("Erro", error.message);
+    const erro = await vm.adicionarHorario(medId, newTime);
+    if (erro) return notify("Erro", erro);
     setAddingFor(null); setNewTime("");
-    load();
   }
 
   async function removeTime(id: string) {
-    await supabase.from("lembretes").delete().eq("id", id);
-    load();
+    const erro = await vm.removerHorario(id);
+    if (erro) notify("Erro", erro);
   }
 
-  async function removeMed(m: Med) {
+  async function removeMed(m: Medicamento) {
     if (!(await confirmAction("Excluir remédio", `Excluir ${m.nome} e seus horários?`, "Excluir"))) return;
-    await supabase.from("lembretes").delete().eq("medicamento_id", m.id);
-    await supabase.from("medicamentos").delete().eq("id", m.id);
-    load();
+    const erro = await vm.excluir(m.id);
+    if (erro) notify("Erro", erro);
   }
+
+  function comecarEdicao(m: Medicamento) {
+    setEditando(m.id);
+    setEditNome(m.nome);
+    setEditDosagem(m.dosagem ?? "");
+  }
+
+  async function salvarEdicao(id: string) {
+    if (!editNome.trim()) return notify("Confira os dados", "Falta o nome do remédio");
+    const erro = await vm.editar(id, editNome.trim(), editDosagem.trim() || null);
+    if (erro) return notify("Erro", erro);
+    setEditando(null);
+  }
+
+  const meds = vm.itens;
+  const loading = vm.loading;
 
   return (
     <ScrollView contentContainerStyle={[s.content, { padding: 0 }]}>
       {loading && <ActivityIndicator size="large" color="#1FB9C9" />}
-      {!loading && meds.length === 0 && <Text style={{ fontSize: fs, color: "#666" }}>Nenhum remédio cadastrado.</Text>}
+      {!loading && vm.erro && (
+        <View style={[s.card, { backgroundColor: "#FDE8E8" }]}>
+          <Text style={{ color: "#B00020", fontSize: fs }}>{vm.erro}</Text>
+          <Pressable accessibilityRole="button" style={{ minHeight: 48, justifyContent: "center" }} onPress={vm.carregar}>
+            <Text style={{ color: "#0B6E7F", fontWeight: "700", fontSize: fs }}>Tentar novamente</Text>
+          </Pressable>
+        </View>
+      )}
+      {!loading && !vm.erro && meds.length === 0 && <Text style={{ fontSize: fs, color: "#555" }}>Nenhum remédio cadastrado.</Text>}
 
       {meds.map((m) => (
         <View key={m.id} style={s.card}>
           <View style={s.rowBetween}>
-            <Text style={{ fontSize: fs + 4, fontWeight: "800", flex: 1 }}>
-              {m.nome}{m.dosagem ? <Text style={{ fontWeight: "400" }}>  {m.dosagem}</Text> : null}
-            </Text>
-            <Pressable onPress={() => removeMed(m)} accessibilityLabel={`Excluir ${m.nome}`}>
-              <MaterialCommunityIcons name="trash-can-outline" size={30} color="#D63031" />
-            </Pressable>
+            {editando === m.id ? (
+              <View style={{ flex: 1, gap: 8 }}>
+                <TextInput style={[s.input, { fontSize: fs }]} value={editNome} onChangeText={setEditNome} accessibilityLabel="Nome do remédio" />
+                <TextInput style={[s.input, { fontSize: fs }]} value={editDosagem} onChangeText={setEditDosagem} accessibilityLabel="Dosagem" />
+                <View style={s.row}>
+                  <Pressable accessibilityRole="button" onPress={() => salvarEdicao(m.id)} style={[s.chip, s.chipActive, { minHeight: 44, justifyContent: "center" }]}><Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Salvar</Text></Pressable>
+                  <Pressable accessibilityRole="button" onPress={() => setEditando(null)} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ fontSize: fs }}>Cancelar</Text></Pressable>
+                </View>
+              </View>
+            ) : (
+              <>
+                <Text style={{ fontSize: fs + 4, fontWeight: "800", flex: 1 }}>
+                  {m.nome}{m.dosagem ? <Text style={{ fontWeight: "400" }}>  {m.dosagem}</Text> : null}
+                </Text>
+                <Pressable accessibilityRole="button" onPress={() => comecarEdicao(m)} accessibilityLabel={`Editar ${m.nome}`} style={{ minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" }}>
+                  <MaterialCommunityIcons name="pencil-outline" size={28} color="#0B6E7F" />
+                </Pressable>
+                <Pressable accessibilityRole="button" onPress={() => removeMed(m)} accessibilityLabel={`Excluir ${m.nome}`} style={{ minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" }}>
+                  <MaterialCommunityIcons name="trash-can-outline" size={30} color="#B00020" />
+                </Pressable>
+              </>
+            )}
           </View>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
             {m.lembretes.map((l) => (
-              <Pressable key={l.id} onPress={() => removeTime(l.id)} style={[s.chip, { flexDirection: "row", gap: 6, alignItems: "center", backgroundColor: "#E7F7FF" }]}>
+              <Pressable accessibilityRole="button" key={l.id} onPress={() => removeTime(l.id)} style={[s.chip, { flexDirection: "row", gap: 6, alignItems: "center", backgroundColor: "#E7F7FF" }]}>
                 <MaterialCommunityIcons name="alarm" size={fs + 2} color="#17A7C5" />
                 <Text style={{ fontSize: fs + 2, fontWeight: "700" }}>{String(l.horario).slice(0, 5)}</Text>
                 <MaterialCommunityIcons name="close" size={16} color="#888" />
@@ -96,11 +119,11 @@ export default function MedicamentosManager({ patientId, big = false }: { patien
             {addingFor === m.id ? (
               <View style={s.row}>
                 <TimeField value={newTime} onChange={setNewTime} />
-                <Pressable onPress={() => addTime(m.id)} style={[s.chip, s.chipActive]}><Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Salvar</Text></Pressable>
-                <Pressable onPress={() => setAddingFor(null)}><MaterialCommunityIcons name="close" size={24} color="#888" /></Pressable>
+                <Pressable accessibilityRole="button" onPress={() => addTime(m.id)} style={[s.chip, s.chipActive]}><Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Salvar</Text></Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel="Cancelar" onPress={() => setAddingFor(null)}><MaterialCommunityIcons name="close" size={24} color="#888" /></Pressable>
               </View>
             ) : (
-              <Pressable onPress={() => { setAddingFor(m.id); setNewTime(""); }} style={[s.chip, { backgroundColor: "#fff", borderWidth: 1, borderColor: "#1FB9C9" }]}>
+              <Pressable accessibilityRole="button" onPress={() => { setAddingFor(m.id); setNewTime(""); }} style={[s.chip, { backgroundColor: "#fff", borderWidth: 1, borderColor: "#1FB9C9" }]}>
                 <Text style={{ color: "#1FB9C9", fontWeight: "700", fontSize: fs }}>+ horário</Text>
               </Pressable>
             )}
@@ -111,12 +134,12 @@ export default function MedicamentosManager({ patientId, big = false }: { patien
       <View style={s.card}>
         <Text style={s.h2}>Cadastrar remédio</Text>
         <Text style={s.label}>Nome</Text>
-        <TextInput style={[s.input, { fontSize: fs }]} value={nome} onChangeText={setNome} placeholder="Ex.: Losartana" />
+        <TextInput style={[s.input, { fontSize: fs }]} value={nome} onChangeText={setNome} placeholder="Ex.: Losartana" accessibilityLabel="Nome do remédio" />
         <Text style={s.label}>Dosagem</Text>
-        <TextInput style={[s.input, { fontSize: fs }]} value={dosagem} onChangeText={setDosagem} placeholder="Ex.: 50 mg" />
+        <TextInput style={[s.input, { fontSize: fs }]} value={dosagem} onChangeText={setDosagem} placeholder="Ex.: 50 mg" accessibilityLabel="Dosagem" />
         <Text style={s.label}>Horário</Text>
         <TimeField value={horario} onChange={setHorario} />
-        <Pressable style={[s.button, { marginTop: 12 }]} onPress={add} disabled={saving}>
+        <Pressable accessibilityRole="button" style={[s.button, { marginTop: 12 }]} onPress={add} disabled={saving}>
           <Text style={s.buttonText}>{saving ? "Salvando..." : "Cadastrar"}</Text>
         </Pressable>
       </View>

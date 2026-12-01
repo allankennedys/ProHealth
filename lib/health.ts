@@ -1,4 +1,4 @@
-export type Role = "idoso" | "familiar";
+export type Role = "idoso" | "familiar" | "admin";
 
 export type Profile = {
   id: string;
@@ -18,6 +18,9 @@ export type Profile = {
   horarios_glicemia: string[];
   horarios_pressao: string[];
   codigo_vinculo: string | null;
+  role_confirmed: boolean;
+  aceitou_termos?: boolean;
+  aceitou_uso_ia?: boolean;
 };
 
 export type GlucoseContext = "jejum" | "pos_refeicao" | "antes_dormir";
@@ -76,7 +79,9 @@ export function pressureStatus(sys: number, dia: number, l: Limits = DEFAULT_LIM
 
 export function ageFrom(birth: string | null): number | null {
   if (!birth) return null;
-  const b = new Date(birth);
+  // "YYYY-MM-DD" puro é lido como UTC pelo Date; no Brasil isso recuaria um dia. Monta a data no fuso local.
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(birth);
+  const b = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(birth);
   if (isNaN(b.getTime())) return null;
   const now = new Date();
   let age = now.getFullYear() - b.getFullYear();

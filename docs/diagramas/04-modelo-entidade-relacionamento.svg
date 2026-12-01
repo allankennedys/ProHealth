@@ -1,0 +1,471 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="1330" viewBox="0 0 1580 1330" font-family='Arial, "Liberation Sans", "DejaVu Sans", Helvetica, sans-serif'>
+<title>Modelo entidade-relacionamento — ProHealth</title>
+<defs>
+<marker id="open" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><polyline points="1,0.8 11,5 1,9.2" fill="none" stroke="#1a1a1a" stroke-width="1.4"/></marker>
+<marker id="filled" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><polygon points="0,0 11,5 0,10" fill="#1a1a1a"/></marker>
+<marker id="tri" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><polygon points="1,1 15,7 1,13" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" stroke-linejoin="round"/></marker>
+<marker id="dia" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><polygon points="1,6 11,1 21,6 11,11" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"/></marker>
+<marker id="diah" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><polygon points="1,6 11,1 21,6 11,11" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1580" height="1330" fill="#ffffff"/>
+<rect x="40" y="40" width="340" height="96" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="7 4"/>
+<rect x="40" y="40" width="340" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="7 4"/>
+<text x="210.0" y="60.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">auth.users</text>
+<text x="49" y="85.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="92" y="85.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="340" y="85.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="371" y="85.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="40" y1="92" x2="380" y2="92" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="92" y="107.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">email</text>
+<text x="340" y="107.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="40" y1="114" x2="380" y2="114" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="92" y="129.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">(demais colunas do Supabase Auth)</text>
+<text x="340" y="129.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555"></text>
+<rect x="560" y="40" width="380" height="562" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="560" y="40" width="380" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="750.0" y="60.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">profiles</text>
+<text x="569" y="85.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK, FK</text>
+<text x="612" y="85.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="900" y="85.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="931" y="85.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="92" x2="940" y2="92" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="107.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">full_name</text>
+<text x="900" y="107.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="560" y1="114" x2="940" y2="114" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="129.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">birth_date</text>
+<text x="900" y="129.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">date</text>
+<line x1="560" y1="136" x2="940" y2="136" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="151.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">role</text>
+<text x="900" y="151.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="931" y="151.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="158" x2="940" y2="158" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="173.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">role_confirmed</text>
+<text x="900" y="173.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">boolean</text>
+<text x="931" y="173.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="180" x2="940" y2="180" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="195.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">phone</text>
+<text x="900" y="195.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="560" y1="202" x2="940" y2="202" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="569" y="217.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">UQ</text>
+<text x="612" y="217.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">codigo_vinculo</text>
+<text x="900" y="217.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="560" y1="224" x2="940" y2="224" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="239.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">emergency_name</text>
+<text x="900" y="239.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="560" y1="246" x2="940" y2="246" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="261.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">emergency_phone</text>
+<text x="900" y="261.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="560" y1="268" x2="940" y2="268" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="283.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">emergency_email</text>
+<text x="900" y="283.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="560" y1="290" x2="940" y2="290" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="305.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">glucose_min</text>
+<text x="900" y="305.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="931" y="305.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="312" x2="940" y2="312" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="327.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">glucose_max</text>
+<text x="900" y="327.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="931" y="327.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="334" x2="940" y2="334" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="349.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">sys_min</text>
+<text x="900" y="349.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="931" y="349.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="356" x2="940" y2="356" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="371.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">sys_max</text>
+<text x="900" y="371.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="931" y="371.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="378" x2="940" y2="378" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="393.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">dia_min</text>
+<text x="900" y="393.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="931" y="393.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="400" x2="940" y2="400" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="415.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">dia_max</text>
+<text x="900" y="415.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="931" y="415.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="422" x2="940" y2="422" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="437.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">horarios_glicemia</text>
+<text x="900" y="437.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text[]</text>
+<text x="931" y="437.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="444" x2="940" y2="444" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="459.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">horarios_pressao</text>
+<text x="900" y="459.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text[]</text>
+<text x="931" y="459.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="466" x2="940" y2="466" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="481.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">aceitou_termos</text>
+<text x="900" y="481.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">boolean</text>
+<text x="931" y="481.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="488" x2="940" y2="488" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="503.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">aceitou_uso_ia</text>
+<text x="900" y="503.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">boolean</text>
+<text x="931" y="503.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="510" x2="940" y2="510" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="525.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">created_at</text>
+<text x="900" y="525.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamp</text>
+<line x1="560" y1="532" x2="940" y2="532" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="547.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">updated_at</text>
+<text x="900" y="547.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamp</text>
+<line x1="560" y1="554" x2="940" y2="554" stroke="#1a1a1a" stroke-width="1.0"/>
+<text x="569" y="572" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">CHECK (role IN ('idoso', 'familiar', 'admin'))</text>
+<text x="569" y="592" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">Metas de saúde = colunas *_min / *_max</text>
+<rect x="1160" y="40" width="380" height="146" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1160" y="40" width="380" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1350.0" y="60.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">care_links</text>
+<text x="1169" y="85.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="1212" y="85.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="1500" y="85.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="1531" y="85.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="92" x2="1540" y2="92" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1169" y="107.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="1212" y="107.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">familiar_id</text>
+<text x="1500" y="107.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="1531" y="107.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="114" x2="1540" y2="114" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1169" y="129.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="1212" y="129.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">idoso_id</text>
+<text x="1500" y="129.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="1531" y="129.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="136" x2="1540" y2="136" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="151.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">created_at</text>
+<text x="1500" y="151.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<text x="1531" y="151.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="158" x2="1540" y2="158" stroke="#1a1a1a" stroke-width="1.0"/>
+<text x="1169" y="176" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">UNIQUE (familiar_id, idoso_id)</text>
+<rect x="1160" y="215" width="380" height="190" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1160" y="215" width="380" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1350.0" y="235.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">glucose_logs</text>
+<text x="1169" y="260.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="1212" y="260.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="1500" y="260.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">bigint</text>
+<text x="1531" y="260.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="267" x2="1540" y2="267" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1169" y="282.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="1212" y="282.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">user_id</text>
+<text x="1500" y="282.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<line x1="1160" y1="289" x2="1540" y2="289" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="304.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">glucose_mgdl</text>
+<text x="1500" y="304.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="1531" y="304.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="311" x2="1540" y2="311" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="326.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">context</text>
+<text x="1500" y="326.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="1160" y1="333" x2="1540" y2="333" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="348.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">measured_at</text>
+<text x="1500" y="348.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<line x1="1160" y1="355" x2="1540" y2="355" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="370.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">created_at</text>
+<text x="1500" y="370.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<text x="1531" y="370.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="377" x2="1540" y2="377" stroke="#1a1a1a" stroke-width="1.0"/>
+<text x="1169" y="395" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">CHECK (context IN ('jejum','pos_refeicao','antes_dormir'))</text>
+<rect x="1160" y="435" width="380" height="162" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1160" y="435" width="380" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1350.0" y="455.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">blood_pressure_logs</text>
+<text x="1169" y="480.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="1212" y="480.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="1500" y="480.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">bigint</text>
+<text x="1531" y="480.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="487" x2="1540" y2="487" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1169" y="502.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="1212" y="502.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">user_id</text>
+<text x="1500" y="502.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<line x1="1160" y1="509" x2="1540" y2="509" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="524.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">systolic</text>
+<text x="1500" y="524.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="1531" y="524.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="531" x2="1540" y2="531" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="546.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">diastolic</text>
+<text x="1500" y="546.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">numeric</text>
+<text x="1531" y="546.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="553" x2="1540" y2="553" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="568.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">measured_at</text>
+<text x="1500" y="568.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<line x1="1160" y1="575" x2="1540" y2="575" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="590.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">created_at</text>
+<text x="1500" y="590.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<text x="1531" y="590.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<rect x="1160" y="627" width="380" height="342" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1160" y="627" width="380" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1350.0" y="647.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">alertas</text>
+<text x="1169" y="672.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="1212" y="672.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="1500" y="672.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="1531" y="672.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="679" x2="1540" y2="679" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1169" y="694.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="1212" y="694.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">paciente_id</text>
+<text x="1500" y="694.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="1531" y="694.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="701" x2="1540" y2="701" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="716.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">tipo</text>
+<text x="1500" y="716.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="1531" y="716.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="723" x2="1540" y2="723" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="738.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">mensagem</text>
+<text x="1500" y="738.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="1531" y="738.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="745" x2="1540" y2="745" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1169" y="760.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">UQ</text>
+<text x="1212" y="760.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">chave</text>
+<text x="1500" y="760.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="1160" y1="767" x2="1540" y2="767" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="782.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">estado</text>
+<text x="1500" y="782.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="1531" y="782.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="789" x2="1540" y2="789" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="804.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">lido</text>
+<text x="1500" y="804.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">boolean</text>
+<text x="1531" y="804.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="811" x2="1540" y2="811" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="826.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">visto_em</text>
+<text x="1500" y="826.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<line x1="1160" y1="833" x2="1540" y2="833" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="848.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">resolvido_em</text>
+<text x="1500" y="848.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<line x1="1160" y1="855" x2="1540" y2="855" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="870.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">resolvido_por</text>
+<text x="1500" y="870.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<line x1="1160" y1="877" x2="1540" y2="877" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="892.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">enviado_push</text>
+<text x="1500" y="892.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">boolean</text>
+<text x="1531" y="892.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="899" x2="1540" y2="899" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="914.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">created_at</text>
+<text x="1500" y="914.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<text x="1531" y="914.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="921" x2="1540" y2="921" stroke="#1a1a1a" stroke-width="1.0"/>
+<text x="1169" y="939" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">CHECK (estado IN ('pendente','visto','resolvido'))</text>
+<text x="1169" y="959" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">pendente → visto → resolvido (sem reabrir)</text>
+<rect x="40" y="230" width="340" height="140" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="40" y="230" width="340" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="210.0" y="250.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">medicamentos</text>
+<text x="49" y="275.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="92" y="275.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="340" y="275.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="371" y="275.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="40" y1="282" x2="380" y2="282" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="49" y="297.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="92" y="297.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">usuario</text>
+<text x="340" y="297.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<line x1="40" y1="304" x2="380" y2="304" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="92" y="319.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">nome</text>
+<text x="340" y="319.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="371" y="319.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="40" y1="326" x2="380" y2="326" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="92" y="341.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">dosagem</text>
+<text x="340" y="341.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="40" y1="348" x2="380" y2="348" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="92" y="363.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">created_at</text>
+<text x="340" y="363.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamp</text>
+<rect x="40" y="440" width="340" height="140" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="40" y="440" width="340" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="210.0" y="460.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">lembretes</text>
+<text x="49" y="485.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="92" y="485.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="340" y="485.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="371" y="485.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="40" y1="492" x2="380" y2="492" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="49" y="507.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="92" y="507.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">medicamento_id</text>
+<text x="340" y="507.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<line x1="40" y1="514" x2="380" y2="514" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="92" y="529.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">horario</text>
+<text x="340" y="529.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">time</text>
+<text x="371" y="529.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="40" y1="536" x2="380" y2="536" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="92" y="551.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">repetir</text>
+<text x="340" y="551.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">boolean</text>
+<line x1="40" y1="558" x2="380" y2="558" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="92" y="573.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">criado_em</text>
+<text x="340" y="573.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamp</text>
+<rect x="560" y="672" width="380" height="184" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="560" y="672" width="380" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="750.0" y="692.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">push_subscriptions</text>
+<text x="569" y="717.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="612" y="717.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="900" y="717.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="931" y="717.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="724" x2="940" y2="724" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="569" y="739.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="612" y="739.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">user_id</text>
+<text x="900" y="739.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="931" y="739.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="746" x2="940" y2="746" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="569" y="761.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">UQ</text>
+<text x="612" y="761.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">endpoint</text>
+<text x="900" y="761.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="931" y="761.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="768" x2="940" y2="768" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="783.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">p256dh</text>
+<text x="900" y="783.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="931" y="783.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="790" x2="940" y2="790" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="805.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">auth</text>
+<text x="900" y="805.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="931" y="805.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="812" x2="940" y2="812" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="827.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">user_agent</text>
+<text x="900" y="827.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="560" y1="834" x2="940" y2="834" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="849.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">created_at</text>
+<text x="900" y="849.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<text x="931" y="849.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="750" y1="602" x2="750" y2="672" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="743" y1="613" x2="757" y2="613" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="743" y1="619" x2="757" y2="619" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="750" y1="657" x2="758" y2="672" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="750" y1="657" x2="742" y2="672" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="750" y1="657" x2="750" y2="672" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="750" cy="649" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="757.8" y="629.5" width="64.5" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="790" y="641.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">recebe em</text>
+<line x1="380" y1="81.0" x2="560" y2="81.0" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="391" y1="88.0" x2="391" y2="74.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="397" y1="88.0" x2="397" y2="74.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="549" y1="74.0" x2="549" y2="88.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="543" y1="74.0" x2="543" y2="88.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="450.8" y="61.5" width="38.5" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="470" y="73.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">1 : 1</text>
+<line x1="940" y1="103.0" x2="1160" y2="103.0" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="951" y1="110.0" x2="951" y2="96.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="957" y1="110.0" x2="957" y2="96.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1145" y1="103.0" x2="1160" y2="95.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="103.0" x2="1160" y2="111.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="103.0" x2="1160" y2="103.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="1137" cy="103.0" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="1004.8" y="83.5" width="90.5" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="1050" y="95.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">é familiar em</text>
+<line x1="940" y1="125.0" x2="1160" y2="125.0" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="951" y1="132.0" x2="951" y2="118.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="957" y1="132.0" x2="957" y2="118.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1145" y1="125.0" x2="1160" y2="117.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="125.0" x2="1160" y2="133.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="125.0" x2="1160" y2="125.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="1137" cy="125.0" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="1004.8" y="133.5" width="90.5" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="1050" y="145.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">é paciente em</text>
+<line x1="940" y1="278.0" x2="1160" y2="278.0" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="951" y1="285.0" x2="951" y2="271.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="961" cy="278.0" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="278.0" x2="1160" y2="270.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="278.0" x2="1160" y2="286.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="278.0" x2="1160" y2="278.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="1137" cy="278.0" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="1021.0" y="258.5" width="58.0" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="1050" y="270.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">registra</text>
+<line x1="940" y1="498.0" x2="1160" y2="498.0" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="951" y1="505.0" x2="951" y2="491.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="961" cy="498.0" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="498.0" x2="1160" y2="490.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="498.0" x2="1160" y2="506.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="498.0" x2="1160" y2="498.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="1137" cy="498.0" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="1021.0" y="478.5" width="58.0" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="1050" y="490.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">registra</text>
+<polyline points="940,572 1050,572 1050,690.0 1160,690.0" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="951" y1="579" x2="951" y2="565" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="957" y1="579" x2="957" y2="565" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1145" y1="690.0" x2="1160" y2="682.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="690.0" x2="1160" y2="698.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="1145" y1="690.0" x2="1160" y2="690.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="1137" cy="690.0" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="1079.0" y="670.5" width="32.0" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="1095" y="682.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">gera</text>
+<line x1="210" y1="136" x2="210" y2="230" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="203" y1="147" x2="217" y2="147" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="210" cy="157" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="210" y1="215" x2="218" y2="230" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="210" y1="215" x2="202" y2="230" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="210" y1="215" x2="210" y2="230" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="210" cy="207" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="225.5" y="175.5" width="45.0" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="248" y="187.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">possui</text>
+<line x1="210" y1="370" x2="210" y2="440" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="203" y1="381" x2="217" y2="381" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="210" cy="391" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="210" y1="425" x2="218" y2="440" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="210" y1="425" x2="202" y2="440" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="210" y1="425" x2="210" y2="440" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="210" cy="417" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="225.5" y="397.5" width="45.0" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="248" y="409.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">agenda</text>
+<rect x="560" y="916" width="380" height="210" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="560" y="916" width="380" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="750.0" y="936.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">consentimentos</text>
+<text x="569" y="961.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="612" y="961.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="900" y="961.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="931" y="961.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="968" x2="940" y2="968" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="569" y="983.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">FK</text>
+<text x="612" y="983.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">usuario_id</text>
+<text x="900" y="983.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<text x="931" y="983.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="990" x2="940" y2="990" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="1005.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">tipo</text>
+<text x="900" y="1005.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="931" y="1005.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="1012" x2="940" y2="1012" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="1027.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">versao</text>
+<text x="900" y="1027.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="931" y="1027.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="1034" x2="940" y2="1034" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="1049.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">aceito</text>
+<text x="900" y="1049.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">boolean</text>
+<text x="931" y="1049.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="1056" x2="940" y2="1056" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="612" y="1071.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">registrado_em</text>
+<text x="900" y="1071.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<text x="931" y="1071.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="560" y1="1078" x2="940" y2="1078" stroke="#1a1a1a" stroke-width="1.0"/>
+<text x="569" y="1096" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">CHECK (tipo IN ('termos_uso','uso_ia'))</text>
+<text x="569" y="1116" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">somente INSERT (via RPC); hora do servidor</text>
+<polyline points="560,979.0 22,979.0 22,103.0 40,103.0" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="545" y1="979.0" x2="560" y2="971.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="545" y1="979.0" x2="560" y2="987.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="545" y1="979.0" x2="560" y2="979.0" stroke="#1a1a1a" stroke-width="1.4"/>
+<circle cx="537" cy="979.0" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+<line x1="29" y1="96.0" x2="29" y2="110.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="23" y1="96.0" x2="23" y2="110.0" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="271.0" y="959.5" width="58.0" height="15.5" fill="#fff" opacity="0.92"/>
+<text x="300" y="971.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#1a1a1a">consente</text>
+<rect x="1160" y="1029" width="380" height="232" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="1160" y="1029" width="380" height="30" rx="0" fill="#e9edf1" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1350.0" y="1049.5" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1a1a1a">audit_log</text>
+<text x="1169" y="1074.5" font-size="11" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">PK</text>
+<text x="1212" y="1074.5" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">id</text>
+<text x="1500" y="1074.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">bigint</text>
+<text x="1531" y="1074.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="1081" x2="1540" y2="1081" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="1096.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">ocorrido_em</text>
+<text x="1500" y="1096.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">timestamptz</text>
+<text x="1531" y="1096.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="1103" x2="1540" y2="1103" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="1118.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">usuario_id</text>
+<text x="1500" y="1118.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">uuid</text>
+<line x1="1160" y1="1125" x2="1540" y2="1125" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="1140.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">acao</text>
+<text x="1500" y="1140.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="1531" y="1140.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="1147" x2="1540" y2="1147" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="1162.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">entidade</text>
+<text x="1500" y="1162.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<text x="1531" y="1162.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="1169" x2="1540" y2="1169" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="1184.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">entidade_id</text>
+<text x="1500" y="1184.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">text</text>
+<line x1="1160" y1="1191" x2="1540" y2="1191" stroke="#c9c9c9" stroke-width="0.5"/>
+<text x="1212" y="1206.5" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">detalhes</text>
+<text x="1500" y="1206.5" font-size="12.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">jsonb</text>
+<text x="1531" y="1206.5" font-size="11" text-anchor="end" font-weight="bold" font-style="normal" fill="#555">NN</text>
+<line x1="1160" y1="1213" x2="1540" y2="1213" stroke="#1a1a1a" stroke-width="1.0"/>
+<text x="1169" y="1231" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">sem FK; UPDATE/DELETE/TRUNCATE bloqueados</text>
+<text x="1169" y="1251" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#333">login · cadastro · alteração · remoção · estado</text>
+<rect x="40" y="1100" width="500" height="168" rx="0" fill="#f6f7f9" stroke="#9a9a9a" stroke-width="1"/>
+<text x="54" y="1124" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#1a1a1a">Legenda</text>
+<text x="54" y="1148" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">PK chave primária · FK chave estrangeira · UQ valor único · NN não nulo</text>
+<text x="54" y="1170" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">Todas as chaves estrangeiras usam ON DELETE CASCADE.</text>
+<text x="54" y="1192" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">Notação pé-de-galinha: | um e somente um · O| zero ou um</text>
+<text x="54" y="1212" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">· O&lt; zero ou muitos.</text>
+<text x="54" y="1236" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">auth.users pertence ao Supabase Auth (esquema auth), fora do</text>
+<text x="54" y="1256" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1a1a1a">esquema public.</text>
+</svg>

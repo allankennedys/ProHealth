@@ -1,0 +1,170 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Requisitos</title><style>
+body{font-family:Arial;font-size:12pt;max-width:17cm;margin:20px auto;line-height:1.5}
+p{text-align:justify;text-indent:1.25cm;margin:0}h2,h3{font-size:12pt;font-weight:bold;margin:12pt 0 6pt}
+table{border-collapse:collapse;width:100%;margin:0 auto}td,th{border:1px solid #000;padding:3px 5px;font-size:10pt;vertical-align:top;line-height:1.2}
+th{background:#d9d9d9}.cap,.fonte{font-size:10pt;text-align:center;text-indent:0;margin:8pt 0 3pt}.fonte{margin:3pt 0 12pt}</style></head><body>
+<h2>3.3.1 Fundamentação e método de elicitação</h2>
+<p>Requisitos são descrições dos serviços que o sistema deve oferecer e das restrições sob as quais deve operar (SOMMERVILLE, 2018). Seguindo essa classificação, dividem-se em <b>requisitos funcionais (RF)</b>, que descrevem o que o sistema faz em resposta a entradas e situações específicas, e <b>requisitos não funcionais (RNF)</b>, que descrevem propriedades e restrições do sistema como um todo, como segurança, usabilidade e desempenho. Os RNF foram organizados segundo as características de qualidade da ISO/IEC 25010 (ISO/IEC, 2011), e a redação de cada requisito busca ser verificável, não ambígua e rastreável, conforme as boas práticas da ISO/IEC/IEEE 29148 (ISO/IEC/IEEE, 2018).</p>
+<p>Os requisitos foram levantados por <b>análise documental</b> dos diagramas de casos de uso, de classes, do modelo entidade-relacionamento e dos fluxos de acesso e de monitoramento, e por discussão interna da equipe, complementadas pela literatura apresentada na seção 2. Não houve elicitação direta com idosos ou cuidadores nesta etapa; portanto, os requisitos representam necessidades inferidas, a serem validadas na avaliação com usuários (seção 3.6).</p>
+<p><b>Atores.</b> <i>Paciente</i> (pessoa idosa que registra as próprias medições); <i>Familiar/Cuidador</i> (acompanha pacientes que o autorizaram por meio de vínculo); <i>Agendador</i> (rotina pg_cron que verifica medições atrasadas); <i>Serviço de notificações</i> (serviço externo de entrega de avisos).</p>
+<p><b>Prioridade</b> (MoSCoW): <b>E</b> = essencial; <b>I</b> = importante; <b>D</b> = desejável.</p>
+<h2>3.3.2 Requisitos funcionais</h2>
+<h3>Acesso e conta</h3>
+<p class="cap">Quadro 1 – Requisitos funcionais – Acesso e conta</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:7%">Prior.</th><th style="width:13%">UC</th></tr>
+<tr><td>RF01</td><td>O sistema deve permitir o cadastro de conta informando nome completo, e-mail, senha e perfil (paciente ou familiar/cuidador).</td><td>E</td><td>UC01</td></tr>
+<tr><td>RF02</td><td>O sistema deve exigir, no cadastro, o aceite dos termos de uso e da política de privacidade, registrando o aceite no perfil do usuário. O aceite do uso de recursos de IA, quando existir, deve ser solicitado separadamente.</td><td>E</td><td>UC07</td></tr>
+<tr><td>RF03</td><td>O sistema deve autenticar o usuário por e-mail e senha e manter a sessão ativa até o encerramento voluntário ou a expiração.</td><td>E</td><td>UC02</td></tr>
+<tr><td>RF04</td><td>O sistema deve permitir a recuperação de acesso por link de redefinição de senha enviado ao e-mail cadastrado.</td><td>E</td><td>UC03</td></tr>
+<tr><td>RF05</td><td>O sistema deve permitir ao usuário editar seus dados de perfil (nome, data de nascimento, telefone).</td><td>I</td><td>UC04</td></tr>
+<tr><td>RF06</td><td>O sistema deve permitir ao usuário excluir a própria conta, removendo também os dados associados a ela.</td><td>I</td><td>UC05</td></tr>
+<tr><td>RF07</td><td>O sistema deve direcionar o usuário, após o login, à área correspondente ao seu perfil (paciente ou familiar/cuidador), impedindo o acesso às funções do outro perfil.</td><td>E</td><td>UC02</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Vínculo de cuidado</h3>
+<p class="cap">Quadro 2 – Requisitos funcionais – Vínculo de cuidado</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:7%">Prior.</th><th style="width:13%">UC</th></tr>
+<tr><td>RF08</td><td>O sistema deve gerar, para cada paciente, um código de vínculo único e permitir que ele o consulte.</td><td>E</td><td>UC13</td></tr>
+<tr><td>RF09</td><td>O sistema deve permitir que o familiar/cuidador se vincule a um paciente informando o código de vínculo, rejeitando códigos inexistentes e vínculos duplicados.</td><td>E</td><td>UC14</td></tr>
+<tr><td>RF10</td><td>O sistema deve permitir que um familiar/cuidador acompanhe vários pacientes e que um paciente tenha vários vínculos.</td><td>E</td><td>UC14, UC15</td></tr>
+<tr><td>RF11</td><td>O sistema deve permitir ao familiar/cuidador selecionar o paciente acompanhado e exibir, em todas as telas de consulta, a identificação do paciente selecionado.</td><td>E</td><td>UC15</td></tr>
+<tr><td>RF12</td><td>O sistema deve permitir que o paciente consulte quem está vinculado a ele e encerre um vínculo. O familiar/cuidador também deve poder desfazer seu próprio vínculo.</td><td>E</td><td>UC05, UC13</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Medições</h3>
+<p class="cap">Quadro 3 – Requisitos funcionais – Medições</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:7%">Prior.</th><th style="width:13%">UC</th></tr>
+<tr><td>RF13</td><td>O sistema deve permitir ao paciente registrar uma glicemia informando valor (mg/dL), contexto (jejum, pós-refeição ou antes de dormir), data e hora.</td><td>E</td><td>UC08</td></tr>
+<tr><td>RF14</td><td>O sistema deve permitir ao paciente registrar a pressão arterial informando sistólica e diastólica (mmHg), data e hora, preservando os dois valores no mesmo registro.</td><td>E</td><td>UC09</td></tr>
+<tr><td>RF15</td><td>O sistema deve validar os dados da medição (campos obrigatórios, valores numéricos positivos, faixas fisiologicamente plausíveis) e indicar o erro de forma clara, sem salvar o registro inválido.</td><td>E</td><td>UC08, UC09</td></tr>
+<tr><td>RF16</td><td>O sistema deve confirmar visualmente o salvamento da medição e associá-la sempre ao paciente titular.</td><td>E</td><td>UC08, UC09</td></tr>
+<tr><td>RF17</td><td>O sistema deve exibir o histórico de medições em ordem cronológica, com filtro por tipo e por período.</td><td>E</td><td>UC10</td></tr>
+<tr><td>RF18</td><td>O sistema deve exibir a evolução das medições em gráficos, acompanhados de alternativa textual com datas e valores.</td><td>I</td><td>UC10</td></tr>
+<tr><td>RF19</td><td>O sistema deve permitir ao familiar/cuidador consultar o painel e o histórico do paciente selecionado, somente para leitura das medições.</td><td>E</td><td>UC16</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Medicamentos e lembretes</h3>
+<p class="cap">Quadro 4 – Requisitos funcionais – Medicamentos e lembretes</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:7%">Prior.</th><th style="width:13%">UC</th></tr>
+<tr><td>RF20</td><td>O sistema deve permitir cadastrar, editar e excluir medicamentos (nome e dosagem) de um paciente.</td><td>I</td><td>UC06</td></tr>
+<tr><td>RF21</td><td>O sistema deve permitir associar a cada medicamento um ou mais horários de lembrete, com opção de repetição.</td><td>I</td><td>UC06</td></tr>
+<tr><td>RF22</td><td>O sistema deve permitir ao paciente definir os horários em que costuma medir glicemia e pressão arterial, usados para lembretes e para a detecção de medição atrasada.</td><td>E</td><td>UC11</td></tr>
+<tr><td>RF23</td><td>O sistema deve exibir lembretes de medição e de medicamento nos horários configurados.</td><td>I</td><td>UC11</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Metas de saúde</h3>
+<p class="cap">Quadro 5 – Requisitos funcionais – Metas de saúde</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:7%">Prior.</th><th style="width:13%">UC</th></tr>
+<tr><td>RF24</td><td>O sistema deve armazenar, por paciente, metas individualizadas: glicemia mínima e máxima, pressão sistólica mínima e máxima e pressão diastólica mínima e máxima.</td><td>E</td><td>UC17</td></tr>
+<tr><td>RF25</td><td>O sistema deve permitir ao familiar/cuidador vinculado definir e alterar as metas do paciente, e ao paciente consultá-las.</td><td>E</td><td>UC17</td></tr>
+<tr><td>RF26</td><td>O sistema deve iniciar cada paciente com metas padrão configuráveis (glicemia 70–140 mg/dL; sistólica 90–140 mmHg; diastólica 60–90 mmHg), apresentadas como parâmetros iniciais do software e não como metas clínicas universais.</td><td>E</td><td>UC17</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Alertas e notificações</h3>
+<p class="cap">Quadro 6 – Requisitos funcionais – Alertas e notificações</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:7%">Prior.</th><th style="width:13%">UC</th></tr>
+<tr><td>RF27</td><td>O sistema deve gerar automaticamente um alerta quando uma medição registrada estiver fora das metas do paciente. Na pressão arterial, basta que um dos componentes (sistólica ou diastólica) saia da faixa.</td><td>E</td><td>UC21</td></tr>
+<tr><td>RF28</td><td>O sistema deve gerar um alerta de medição atrasada quando decorrerem 60 minutos após um horário de medição configurado sem registro correspondente, verificando essa condição a cada 5 minutos.</td><td>E</td><td>UC22</td></tr>
+<tr><td>RF29</td><td>O sistema deve evitar alertas duplicados para a mesma ocorrência, mesmo se a rotina de verificação for executada mais de uma vez.</td><td>E</td><td>UC22</td></tr>
+<tr><td>RF30</td><td>O sistema deve exibir ao familiar/cuidador, no painel e em tempo real, os alertas dos pacientes vinculados, com tipo, mensagem e data.</td><td>E</td><td>UC19</td></tr>
+<tr><td>RF31</td><td>O sistema deve permitir marcar alertas como lidos, preservando o histórico de alertas.</td><td>I</td><td>UC20</td></tr>
+<tr><td>RF32</td><td>O sistema deve enviar notificação aos familiares/cuidadores vinculados quando um alerta for gerado, registrando se o envio foi realizado, sem inferir recebimento ou leitura. As notificações não devem expor valores clínicos detalhados.</td><td>I</td><td>UC23</td></tr>
+<tr><td>RF33</td><td>O sistema deve redigir os alertas como informação sobre o fato observado (ex.: &quot;glicemia acima da meta definida&quot;), sem conclusão diagnóstica e sem orientar conduta clínica.</td><td>E</td><td>UC21</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Relatórios e emergência</h3>
+<p class="cap">Quadro 7 – Requisitos funcionais – Relatórios e emergência</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:7%">Prior.</th><th style="width:13%">UC</th></tr>
+<tr><td>RF34</td><td>O sistema deve gerar relatório em PDF das medições do paciente selecionado para um período escolhido, contendo identificação do paciente, valores, contexto, datas e metas vigentes.</td><td>I</td><td>UC18</td></tr>
+<tr><td>RF35</td><td>O sistema deve permitir ao paciente cadastrar um contato de emergência (nome, telefone, e-mail) e acioná-lo, por meio de ligação ou mensagem, a partir da interface.</td><td>I</td><td>UC12</td></tr>
+<tr><td>RF36</td><td>O sistema deve exibir, de forma visível, aviso de que é apoio informacional e não substitui diagnóstico, prescrição ou atendimento profissional.</td><td>E</td><td>UC07</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h2>3.3.3 Regras de negócio</h2>
+<p class="cap">Quadro 8 – Regras de negócio</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Regra</th></tr>
+<tr><td>RN01</td><td>O perfil de uma conta é <i>paciente</i> ou <i>familiar/cuidador</i>, e é definido no cadastro.</td></tr>
+<tr><td>RN02</td><td>Cada medição pertence a um único paciente titular, e só o próprio titular pode criá-la.</td></tr>
+<tr><td>RN03</td><td>O vínculo entre familiar/cuidador e paciente é único para cada par (não pode se repetir).</td></tr>
+<tr><td>RN04</td><td>O familiar/cuidador só acessa dados de pacientes com vínculo existente; o acesso cessa com o encerramento do vínculo.</td></tr>
+<tr><td>RN05</td><td>Um alerta pertence ao paciente que originou a medição ou o atraso e só é visível aos seus vinculados.</td></tr>
+<tr><td>RN06</td><td>Uma medição de glicemia está fora da meta quando o valor é menor que o mínimo ou maior que o máximo do paciente.</td></tr>
+<tr><td>RN07</td><td>Uma medição de pressão está fora da meta quando sistólica <b>ou</b> diastólica excede os limites do paciente.</td></tr>
+<tr><td>RN08</td><td>Há atraso quando passam 60 minutos de um horário configurado sem medição do tipo correspondente no mesmo dia.</td></tr>
+<tr><td>RN09</td><td>A exclusão de uma conta remove em cascata seus perfis, vínculos, medições, medicamentos, lembretes e alertas.</td></tr>
+<tr><td>RN10</td><td>Os limites padrão (RF26) são parâmetros iniciais do software; metas terapêuticas devem ser definidas conforme orientação profissional (ALMEIDA-PITITTO et al., 2026; BRANDÃO et al., 2025).</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h2>3.3.4 Requisitos não funcionais</h2>
+<h3>Usabilidade e acessibilidade (ISO/IEC 25010: usabilidade)</h3>
+<p class="cap">Quadro 9 – Requisitos não funcionais – Usabilidade e acessibilidade (ISO/IEC 25010: usabilidade)</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:22%">Verificação</th></tr>
+<tr><td>RNF01</td><td>Texto com contraste mínimo de 4,5:1 (3:1 para texto grande), conforme WCAG 2.2 (W3C, 2024).</td><td>Ferramenta de contraste + inspeção</td></tr>
+<tr><td>RNF02</td><td>Interface utilizável com ampliação de texto até 200% sem perda de conteúdo ou função.</td><td>Teste manual</td></tr>
+<tr><td>RNF03</td><td>Todas as funções devem ser operáveis por teclado, com foco visível.</td><td>Teste manual</td></tr>
+<tr><td>RNF04</td><td>Alvos de toque/clique de no mínimo 24×24 px CSS (WCAG 2.2, critério 2.5.8), recomendando-se tamanho maior nas ações principais.</td><td>Inspeção</td></tr>
+<tr><td>RNF05</td><td>Campos com rótulo explícito, unidade visível e mensagens de erro que indiquem como corrigir.</td><td>Inspeção</td></tr>
+<tr><td>RNF06</td><td>O significado dos alertas não pode depender só de cor; deve haver texto ou ícone associado.</td><td>Inspeção</td></tr>
+<tr><td>RNF07</td><td>Registrar uma medição deve ser possível em poucos passos a partir da tela inicial, e o paciente selecionado deve estar sempre identificado.</td><td>Observação de tarefas</td></tr>
+<tr><td>RNF08</td><td>Linguagem simples, sem jargão clínico nas telas voltadas ao paciente.</td><td>Revisão</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Segurança e privacidade (ISO/IEC 25010: segurança)</h3>
+<p class="cap">Quadro 10 – Requisitos não funcionais – Segurança e privacidade (ISO/IEC 25010: segurança)</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:22%">Verificação</th></tr>
+<tr><td>RNF09</td><td>Os dados de saúde são dados pessoais sensíveis, tratados conforme a LGPD (BRASIL, 2018), com consentimento específico e destacado para a finalidade.</td><td>Revisão documental</td></tr>
+<tr><td>RNF10</td><td>O controle de acesso deve ser aplicado no servidor (políticas de segurança em nível de linha, RLS, no PostgreSQL), e não apenas ocultando botões. Deve cobrir leitura, escrita e exportação (SUPABASE, [s.d.]).</td><td>Testes com contas distintas</td></tr>
+<tr><td>RNF11</td><td>Um usuário só lê/altera os próprios dados; o familiar/cuidador só lê os dados de pacientes vinculados.</td><td>Testes com contas distintas</td></tr>
+<tr><td>RNF12</td><td>As senhas não devem ser armazenadas em texto claro; a autenticação é delegada ao Supabase Auth.</td><td>Revisão de arquitetura</td></tr>
+<tr><td>RNF13</td><td>Toda comunicação cliente–servidor deve usar HTTPS/TLS.</td><td>Inspeção</td></tr>
+<tr><td>RNF14</td><td>Chaves secretas (service role, tokens) não podem estar no código cliente nem no repositório.</td><td>Revisão de código</td></tr>
+<tr><td>RNF15</td><td>O titular deve poder excluir a conta e seus dados (direito do titular, LGPD art. 18).</td><td>Teste funcional</td></tr>
+<tr><td>RNF16</td><td>Notificações e relatórios devem minimizar informações clínicas expostas fora da aplicação.</td><td>Revisão</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Confiabilidade e integridade (ISO/IEC 25010: confiabilidade)</h3>
+<p class="cap">Quadro 11 – Requisitos não funcionais – Confiabilidade e integridade (ISO/IEC 25010: confiabilidade)</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:22%">Verificação</th></tr>
+<tr><td>RNF17</td><td>A unidade, o valor e o horário da medição devem permanecer associados e persistidos juntos; data/hora com fuso horário.</td><td>Teste de dados</td></tr>
+<tr><td>RNF18</td><td>Restrições de integridade no banco: chaves estrangeiras, unicidade de código de vínculo, de par de vínculo e de chave de alerta, e CHECK para contextos e perfis.</td><td>Revisão do esquema</td></tr>
+<tr><td>RNF19</td><td>A rotina de alertas deve ser idempotente: executar duas vezes não gera alertas repetidos.</td><td>Teste repetido</td></tr>
+<tr><td>RNF20</td><td>Falhas no envio de notificação não podem impedir o registro da medição nem a criação do alerta no painel.</td><td>Teste de falha</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Desempenho (ISO/IEC 25010: eficiência de desempenho)</h3>
+<p class="cap">Quadro 12 – Requisitos não funcionais – Desempenho (ISO/IEC 25010: eficiência de desempenho)</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:22%">Verificação</th></tr>
+<tr><td>RNF21</td><td>As telas principais devem carregar em até 3 s em conexão banda larga comum (valor-alvo a ser medido; resultados só serão relatados após execução).</td><td>Medição</td></tr>
+<tr><td>RNF22</td><td>Um novo alerta deve aparecer no painel do familiar/cuidador com a tela aberta em poucos segundos (tempo real), e a verificação de atraso deve rodar a cada 5 minutos.</td><td>Medição</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Compatibilidade e portabilidade</h3>
+<p class="cap">Quadro 13 – Requisitos não funcionais – Compatibilidade e portabilidade</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:22%">Verificação</th></tr>
+<tr><td>RNF23</td><td>O sistema deve funcionar nas versões atuais de Chrome, Firefox, Edge e Safari.</td><td>Testes em navegadores</td></tr>
+<tr><td>RNF24</td><td>A interface deve ser responsiva, de celular a computador, sem rolagem horizontal.</td><td>Testes em tamanhos de tela</td></tr>
+<tr><td>RNF25</td><td>Não é requisito instalar aplicativo; o acesso é por navegador, via URL.</td><td>—</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h3>Manutenibilidade e arquitetura</h3>
+<p class="cap">Quadro 14 – Requisitos não funcionais – Manutenibilidade e arquitetura</p><table>
+<tr><th style="width:8%">ID</th><th style="width:auto">Requisito</th><th style="width:22%">Verificação</th></tr>
+<tr><td>RNF26</td><td>Arquitetura em camadas: interface, regras de alerta/autorização e persistência separadas (Supabase: Auth, PostgreSQL, Realtime, funções e pg_cron).</td><td>Revisão de arquitetura</td></tr>
+<tr><td>RNF27</td><td>Metas e horários devem ser dados configuráveis, sem valores fixos no código.</td><td>Revisão de código</td></tr>
+<tr><td>RNF28</td><td>Esquema do banco versionado em migrações, e código em repositório Git.</td><td>Inspeção do repositório</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+<h2>3.3.5 Rastreabilidade (casos de uso → requisitos)</h2>
+<p class="cap">Quadro 15 – Rastreabilidade entre casos de uso e requisitos</p><table>
+<tr><th style="width:35%">Caso de uso</th><th style="width:auto">Requisitos</th></tr>
+<tr><td>UC01 Cadastrar conta</td><td>RF01, RF02, RF07</td></tr>
+<tr><td>UC02 Autenticar-se</td><td>RF03, RF07</td></tr>
+<tr><td>UC03 Recuperar acesso</td><td>RF04</td></tr>
+<tr><td>UC04 Editar perfil</td><td>RF05</td></tr>
+<tr><td>UC05 Configurar privacidade</td><td>RF06, RF12</td></tr>
+<tr><td>UC06 Gerenciar remédios e lembretes</td><td>RF20, RF21</td></tr>
+<tr><td>UC07 Aceitar termos</td><td>RF02, RF36</td></tr>
+<tr><td>UC08 Registrar glicemia</td><td>RF13, RF15, RF16</td></tr>
+<tr><td>UC09 Registrar pressão arterial</td><td>RF14, RF15, RF16</td></tr>
+<tr><td>UC10 Consultar histórico e gráficos</td><td>RF17, RF18</td></tr>
+<tr><td>UC11 Receber lembretes</td><td>RF22, RF23</td></tr>
+<tr><td>UC12 Acionar contato de emergência</td><td>RF35</td></tr>
+<tr><td>UC13 Consultar código de vínculo</td><td>RF08, RF12</td></tr>
+<tr><td>UC14 Vincular paciente por código</td><td>RF09, RF10</td></tr>
+<tr><td>UC15 Selecionar paciente acompanhado</td><td>RF10, RF11</td></tr>
+<tr><td>UC16 Acompanhar painel do paciente</td><td>RF19</td></tr>
+<tr><td>UC17 Definir metas de saúde</td><td>RF24, RF25, RF26</td></tr>
+<tr><td>UC18 Gerar relatório em PDF</td><td>RF34</td></tr>
+<tr><td>UC19 Visualizar alertas</td><td>RF30</td></tr>
+<tr><td>UC20 Marcar alerta como lido</td><td>RF31</td></tr>
+<tr><td>UC21 Gerar alerta</td><td>RF27, RF33</td></tr>
+<tr><td>UC22 Detectar medição atrasada</td><td>RF28, RF29</td></tr>
+<tr><td>UC23 Enviar notificação</td><td>RF32</td></tr>
+</table><p class="fonte">Fonte: Elaborado pelos autores (2026).</p>
+</body></html>

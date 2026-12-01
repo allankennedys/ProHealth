@@ -10,7 +10,9 @@ export default function FamiliarLayout() {
   if (profile?.role === "idoso") return <Redirect href="/(idoso)" />;
 
   const icon = (name: keyof typeof MaterialCommunityIcons.glyphMap) =>
-    ({ color }: { color: string }) => <MaterialCommunityIcons name={name} size={26} color={color} />;
+    function TabIcon({ color }: { color: string }) {
+      return <MaterialCommunityIcons name={name} size={26} color={color} />;
+    };
 
   return (
     <PatientsProvider>

@@ -1,31 +1,19 @@
 import TermosdeUso from "@/components/TermosdeUso";
+import { dataBrParaIso, mascaraData } from "@/lib/domain/medicao";
 import { isValidPin, pinToPassword, type Role } from "@/lib/health";
 import { s } from "@/lib/styles";
 import { notify } from "@/lib/ui";
-import { supabase } from "@/supabase";
+import { useRepos } from "@/lib/di";
 import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
 
-const maskDate = (t: string) => {
-  const d = t.replace(/\D/g, "").slice(0, 8);
-  if (d.length > 4) return `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}`;
-  if (d.length > 2) return `${d.slice(0, 2)}/${d.slice(2)}`;
-  return d;
-};
-const toIso = (br: string) => {
-  const m = br.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if (!m) return null;
-  const iso = `${m[3]}-${m[2]}-${m[1]}`;
-  const d = new Date(iso);
-  return isNaN(d.getTime()) || d > new Date() ? null : iso;
-};
-
 export default function Register() {
+  const { auth } = useRepos();
   const [role, setRole] = useState<Role>("idoso");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [secret, setSecret] = useState(""); // PIN (idoso) ou senha (familiar)
+  const [secret, setSecret] = useState("");
   const [secret2, setSecret2] = useState("");
   const [birth, setBirth] = useState("");
   const [phone, setPhone] = useState("");
@@ -49,39 +37,33 @@ export default function Register() {
       return setErrorMsg("A senha deve ter pelo menos 6 caracteres.");
     }
     if (secret !== secret2) return setErrorMsg(isIdoso ? "Os PINs não conferem." : "As senhas não conferem.");
-    const birthIso = birth ? toIso(birth) : null;
+    const birthIso = birth ? dataBrParaIso(birth) : null;
     if (birth && !birthIso) return setErrorMsg("Data de nascimento inválida (use DD/MM/AAAA).");
     if (!accepted) return setErrorMsg("É necessário aceitar os Termos de Uso.");
 
     setLoading(true);
-    const { data, error } = await supabase.auth.signUp({
+    const r = await auth.cadastrar({
       email: email.trim(),
-      password: isIdoso ? pinToPassword(secret) : secret,
-      options: { data: { full_name: fullName.trim(), role } },
+      senha: isIdoso ? pinToPassword(secret) : secret,
+      nome: fullName.trim(),
+      role,
+      nascimento: birthIso,
+      telefone: phone.trim() || null,
+      emergenciaNome: isIdoso ? emName.trim() || null : null,
+      emergenciaTelefone: isIdoso ? emPhone.trim() || null : null,
+      emergenciaEmail: isIdoso ? emEmail.trim() || null : null,
     });
 
-    if (error || !data.user) {
+    if (r.erro) {
       setLoading(false);
-      return setErrorMsg(error?.message ?? "Erro ao criar usuário.");
+      return setErrorMsg(r.erro);
     }
-    if (!data.session) {
-      // projeto com confirmação de e-mail ligada
+    if (r.precisaConfirmar) {
       setLoading(false);
       notify("Conta criada!", "Confirme seu e-mail e depois faça login.");
       return router.replace("/(auth)/login");
     }
-
-    const { error: profileError } = await supabase.from("profiles").update({
-      birth_date: birthIso,
-      phone: phone.trim() || null,
-      ...(isIdoso && {
-        emergency_name: emName.trim() || null,
-        emergency_phone: emPhone.trim() || null,
-        emergency_email: emEmail.trim() || null,
-      }),
-    }).eq("id", data.user.id);
     setLoading(false);
-    if (profileError) console.warn("perfil:", profileError.message);
 
     router.replace("/");
   }
@@ -94,7 +76,7 @@ export default function Register() {
         <Text style={s.label}>Quem vai usar?</Text>
         <View style={{ flexDirection: "row", gap: 10 }}>
           {(["idoso", "familiar"] as const).map((r) => (
-            <Pressable key={r} onPress={() => { setRole(r); setSecret(""); setSecret2(""); }}
+            <Pressable accessibilityRole="button" key={r} onPress={() => { setRole(r); setSecret(""); setSecret2(""); }}
               style={[s.chip, { flex: 1, alignItems: "center", paddingVertical: 14 }, role === r && s.chipActive]}>
               <Text style={{ color: role === r ? "#fff" : "#333", fontWeight: "700", fontSize: 16 }}>
                 {r === "idoso" ? "Eu sou o paciente" : "Sou familiar / cuidador"}
@@ -129,7 +111,7 @@ export default function Register() {
         {isIdoso && (
           <>
             <Text style={s.label}>Data de nascimento</Text>
-            <TextInput style={s.input} value={birth} onChangeText={(t) => setBirth(maskDate(t))} keyboardType="number-pad" placeholder="DD/MM/AAAA" maxLength={10} />
+            <TextInput style={s.input} value={birth} onChangeText={(t) => setBirth(mascaraData(t))} keyboardType="number-pad" placeholder="DD/MM/AAAA" maxLength={10} />
 
             <Text style={[s.h2, { marginTop: 18 }]}>Contato de emergência</Text>
             <Text style={s.muted}>Você pode preencher depois, no seu perfil.</Text>
@@ -158,10 +140,10 @@ export default function Register() {
 
         {errorMsg !== "" && <Text style={{ color: "#D63031", fontSize: 16 }}>{errorMsg}</Text>}
 
-        <Pressable style={[s.button, { marginTop: 14, paddingVertical: 18 }]} disabled={loading} onPress={handleRegister}>
+        <Pressable accessibilityRole="button" style={[s.button, { marginTop: 14, paddingVertical: 18 }]} disabled={loading} onPress={handleRegister}>
           <Text style={s.buttonText}>{loading ? "Criando..." : "Criar conta"}</Text>
         </Pressable>
-        <Pressable onPress={() => router.replace("/(auth)/login")}>
+        <Pressable accessibilityRole="button" onPress={() => router.replace("/(auth)/login")}>
           <Text style={{ color: "#1FB9C9", textAlign: "center", marginTop: 14, fontSize: 16 }}>Já tenho conta</Text>
         </Pressable>
       </View>

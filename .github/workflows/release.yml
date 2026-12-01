@@ -1,0 +1,35 @@
+name: Release Android
+
+# Dispara ao criar uma tag de versão (ex.: v1.0.0). Gera o APK de teste no EAS
+# e anexa o link na Release do GitHub. Requer o segredo EXPO_TOKEN no repositório.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --ci
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Build APK assinado (credenciais gerenciadas pelo EAS)
+        run: eas build --platform android --profile apk-teste --non-interactive --wait --json > build.json
+      - name: Baixa o APK e publica na Release
+        run: |
+          URL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('build.json'))[0].artifacts.buildUrl)")
+          curl -L "$URL" -o prohealth-${GITHUB_REF_NAME}.apk
+          gh release create "$GITHUB_REF_NAME" prohealth-${GITHUB_REF_NAME}.apk --generate-notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

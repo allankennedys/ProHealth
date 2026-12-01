@@ -3,7 +3,7 @@ import { isValidPin, isValidTime, pinToPassword } from "@/lib/health";
 import { useSession } from "@/lib/session";
 import { s } from "@/lib/styles";
 import { confirmAction, notify } from "@/lib/ui";
-import { supabase } from "@/supabase";
+import { useRepos } from "@/lib/di";
 import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
@@ -11,6 +11,7 @@ import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 /** Perfil do usuário logado (idoso ou familiar). */
 export default function ProfileScreen() {
   const { profile, session, refreshProfile, signOut } = useSession();
+  const { perfis, auth } = useRepos();
   const isIdoso = profile?.role === "idoso";
   const [name, setName] = useState(profile?.full_name ?? "");
   const [phone, setPhone] = useState(profile?.phone ?? "");
@@ -34,26 +35,31 @@ export default function ProfileScreen() {
 
   async function save() {
     setSaving(true);
-    const { error } = await supabase.from("profiles").update({
-      full_name: name.trim() || null,
-      phone: phone.trim() || null,
-      ...(isIdoso && {
-        emergency_name: emName.trim() || null,
-        emergency_phone: emPhone.trim() || null,
-        emergency_email: emEmail.trim() || null,
-        horarios_glicemia: hGli,
-        horarios_pressao: hPa,
-      }),
-    }).eq("id", profile!.id);
+    let falha: string | null = null;
+    try {
+      await perfis.atualizar(profile!.id, {
+        full_name: name.trim() || null,
+        phone: phone.trim() || null,
+        ...(isIdoso && {
+          emergency_name: emName.trim() || null,
+          emergency_phone: emPhone.trim() || null,
+          emergency_email: emEmail.trim() || null,
+          horarios_glicemia: hGli,
+          horarios_pressao: hPa,
+        }),
+      });
+    } catch (e) {
+      falha = e instanceof Error ? e.message : "Não foi possível salvar.";
+    }
 
-    if (!error && isIdoso && pin) {
+    if (!falha && isIdoso && pin) {
       if (!isValidPin(pin)) { setSaving(false); return notify("PIN inválido", "O PIN deve ter 4 números."); }
-      const { error: e2 } = await supabase.auth.updateUser({ password: pinToPassword(pin) });
-      if (e2) { setSaving(false); return notify("Erro ao trocar o PIN", e2.message); }
+      const r = await auth.trocarSenha(pinToPassword(pin));
+      if (r.erro) { setSaving(false); return notify("Erro ao trocar o PIN", r.erro); }
       setPin("");
     }
     setSaving(false);
-    if (error) return notify("Erro", error.message);
+    if (falha) return notify("Erro", falha);
     await refreshProfile();
     notify("Salvo!", "Seus dados foram atualizados.");
   }
@@ -65,11 +71,20 @@ export default function ProfileScreen() {
     }
   }
 
+  async function deleteAccount() {
+    if (!(await confirmAction("Excluir conta", "Isso apaga sua conta e TODOS os seus dados (medições, remédios, alertas, vínculos). Não é possível desfazer.", "Excluir"))) return;
+    const r = await auth.excluirConta();
+    if (r.erro) return notify("Erro", r.erro);
+    await signOut();
+    notify("Conta excluída", "Seus dados foram apagados.");
+    router.replace("/(auth)/login");
+  }
+
   const fs = isIdoso ? 18 : 16;
   const times = (list: string[], set: (v: string[]) => void) => (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
       {list.map((t) => (
-        <Pressable key={t} onPress={() => set(list.filter((x) => x !== t))} style={[s.chip, { backgroundColor: "#E7F7FF" }]}>
+        <Pressable accessibilityRole="button" key={t} onPress={() => set(list.filter((x) => x !== t))} style={[s.chip, { backgroundColor: "#E7F7FF" }]}>
           <Text style={{ fontSize: fs, fontWeight: "700" }}>{t}  ✕</Text>
         </Pressable>
       ))}
@@ -86,7 +101,7 @@ export default function ProfileScreen() {
         <View style={[s.card, { backgroundColor: "#E7F7FF" }]}>
           <Text style={s.h2}>Código para o seu familiar</Text>
           <Text style={s.muted}>Passe este código para quem vai acompanhar você. Ele digita no app dele para se vincular.</Text>
-          <Text selectable style={{ fontSize: 40, fontWeight: "800", letterSpacing: 6, color: "#17A7C5" }}>{profile.codigo_vinculo ?? "—"}</Text>
+          <Text selectable style={{ fontSize: 40, fontWeight: "800", letterSpacing: 6, color: "#17A7C5" }}>{profile.codigo_vinculo ?? "-"}</Text>
         </View>
       )}
 
@@ -119,7 +134,7 @@ export default function ProfileScreen() {
             {times(hGli, setHGli)}
             <View style={s.row}>
               <TimeField value={newGli} onChange={setNewGli} />
-              <Pressable style={[s.chip, s.chipActive]} onPress={() => addTime(hGli, setHGli, newGli, () => setNewGli(""))}>
+              <Pressable accessibilityRole="button" style={[s.chip, s.chipActive]} onPress={() => addTime(hGli, setHGli, newGli, () => setNewGli(""))}>
                 <Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Adicionar</Text>
               </Pressable>
             </View>
@@ -130,7 +145,7 @@ export default function ProfileScreen() {
             {times(hPa, setHPa)}
             <View style={s.row}>
               <TimeField value={newPa} onChange={setNewPa} />
-              <Pressable style={[s.chip, s.chipActive]} onPress={() => addTime(hPa, setHPa, newPa, () => setNewPa(""))}>
+              <Pressable accessibilityRole="button" style={[s.chip, s.chipActive]} onPress={() => addTime(hPa, setHPa, newPa, () => setNewPa(""))}>
                 <Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Adicionar</Text>
               </Pressable>
             </View>
@@ -144,14 +159,17 @@ export default function ProfileScreen() {
         </>
       )}
 
-      <Pressable style={[s.button, { paddingVertical: 18 }]} onPress={save} disabled={saving}>
+      <Pressable accessibilityRole="button" style={[s.button, { paddingVertical: 18 }]} onPress={save} disabled={saving}>
         <Text style={[s.buttonText, { fontSize: 20 }]}>{saving ? "Salvando..." : "Salvar alterações"}</Text>
       </Pressable>
-      <Pressable style={s.buttonGhost} onPress={() => router.push("/privacy")}>
+      <Pressable accessibilityRole="button" style={s.buttonGhost} onPress={() => router.push("/privacy")}>
         <Text style={s.buttonGhostText}>Privacidade</Text>
       </Pressable>
-      <Pressable style={[s.button, { backgroundColor: "#D63031" }]} onPress={logout}>
+      <Pressable accessibilityRole="button" style={[s.button, { backgroundColor: "#D63031" }]} onPress={logout}>
         <Text style={s.buttonText}>Sair</Text>
+      </Pressable>
+      <Pressable accessibilityRole="button" style={s.buttonGhost} onPress={deleteAccount}>
+        <Text style={[s.buttonGhostText, { color: "#D63031" }]}>Excluir minha conta e dados</Text>
       </Pressable>
     </ScrollView>
   );

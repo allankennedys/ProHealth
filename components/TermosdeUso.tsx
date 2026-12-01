@@ -10,9 +10,9 @@ export default function SimpleTermsPopup({ visible, onClose }: { visible: boolea
       onRequestClose={onClose}
       
     >
-      <Pressable style={styles.overlay} onPress={onClose}>
+      <Pressable accessibilityRole="button" style={styles.overlay} onPress={onClose}>
         
-        <Pressable style={styles.modal} onPress={(e) => e.stopPropagation()}>
+        <Pressable accessibilityRole="button" style={styles.modal} onPress={(e) => e.stopPropagation()}>
           <ScrollView
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.scrollContent}

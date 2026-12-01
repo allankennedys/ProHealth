@@ -1,6 +1,7 @@
 import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
 import { Platform } from "react-native";
+import { trace } from "./monitoring";
 import {
   ageFrom, CONTEXT_LABEL, fmtDateTime, glucoseStatus, pressureStatus,
   type GlucoseLog, type PressureLog, type Profile, type Status,
@@ -29,7 +30,7 @@ export function buildReportHtml(p: Profile, glucose: GlucoseLog[], pressure: Pre
 
   const gRows = [...g].reverse().map((x) => {
     const s = glucoseStatus(x.glucose_mgdl, p);
-    return `<tr><td>${fmtDateTime(x.measured_at)}</td><td>${x.glucose_mgdl} mg/dL</td><td>${x.context ? CONTEXT_LABEL[x.context] : "—"}</td><td style="color:${COLOR[s]};font-weight:700">${LABEL[s]}</td></tr>`;
+    return `<tr><td>${fmtDateTime(x.measured_at)}</td><td>${x.glucose_mgdl} mg/dL</td><td>${x.context ? CONTEXT_LABEL[x.context] : "-"}</td><td style="color:${COLOR[s]};font-weight:700">${LABEL[s]}</td></tr>`;
   }).join("");
   const bRows = [...bp].reverse().map((x) => {
     const s = pressureStatus(x.systolic, x.diastolic, p);
@@ -44,22 +45,22 @@ export function buildReportHtml(p: Profile, glucose: GlucoseLog[], pressure: Pre
  th{background:#f0f6f8} .grid{display:flex;gap:24px;flex-wrap:wrap} .box{background:#f6f8fa;border-radius:8px;padding:10px 14px}
  .muted{color:#666} @media print{body{margin:12px}}
 </style></head><body>
-<h1>Relatório de Saúde — ProHealth</h1>
+<h1>Relatório de Saúde ProHealth</h1>
 <div class="muted">Gerado em ${new Date().toLocaleString("pt-BR")} • últimos ${days} dias</div>
 
 <h2>Paciente</h2>
 <div class="grid">
- <div><b>Nome:</b> ${esc(p.full_name ?? "—")}</div>
- <div><b>Idade:</b> ${age ?? "—"}</div>
- <div><b>Contato de emergência:</b> ${esc(p.emergency_name ?? "—")} ${esc(p.emergency_phone ?? "")} ${esc(p.emergency_email ?? "")}</div>
+ <div><b>Nome:</b> ${esc(p.full_name ?? "-")}</div>
+ <div><b>Idade:</b> ${age ?? "-"}</div>
+ <div><b>Contato de emergência:</b> ${esc(p.emergency_name ?? "-")} ${esc(p.emergency_phone ?? "")} ${esc(p.emergency_email ?? "")}</div>
 </div>
-<p class="muted">Faixas definidas: glicemia ${p.glucose_min}–${p.glucose_max} mg/dL • pressão sistólica ${p.sys_min}–${p.sys_max} / diastólica ${p.dia_min}–${p.dia_max} mmHg</p>
+<p class="muted">Faixas definidas: glicemia ${p.glucose_min}-${p.glucose_max} mg/dL • pressão sistólica ${p.sys_min}-${p.sys_max} / diastólica ${p.dia_min}-${p.dia_max} mmHg</p>
 
 <h2>Glicemia</h2>
 <div class="grid">
  <div class="box"><b>${g.length}</b><br>medições</div>
- <div class="box"><b>${avg(gVals) ?? "—"}</b><br>média mg/dL</div>
- <div class="box"><b>${gVals.length ? Math.min(...gVals) : "—"} / ${gVals.length ? Math.max(...gVals) : "—"}</b><br>mín / máx</div>
+ <div class="box"><b>${avg(gVals) ?? "-"}</b><br>média mg/dL</div>
+ <div class="box"><b>${gVals.length ? Math.min(...gVals) : "-"} / ${gVals.length ? Math.max(...gVals) : "-"}</b><br>mín / máx</div>
  <div class="box"><b>${gOut}</b><br>fora da faixa</div>
 </div>
 <p>${sparkline(gVals, "#D63031")}</p>
@@ -68,7 +69,7 @@ export function buildReportHtml(p: Profile, glucose: GlucoseLog[], pressure: Pre
 <h2>Pressão arterial</h2>
 <div class="grid">
  <div class="box"><b>${bp.length}</b><br>medições</div>
- <div class="box"><b>${avg(bp.map((x) => x.systolic)) ?? "—"}/${avg(bp.map((x) => x.diastolic)) ?? "—"}</b><br>média mmHg</div>
+ <div class="box"><b>${avg(bp.map((x) => x.systolic)) ?? "-"}/${avg(bp.map((x) => x.diastolic)) ?? "-"}</b><br>média mmHg</div>
  <div class="box"><b>${bOut}</b><br>fora da faixa</div>
 </div>
 <p>${sparkline(bp.map((x) => x.systolic), "#FF4D4D")} ${sparkline(bp.map((x) => x.diastolic), "#1FB9C9")}</p>
@@ -90,7 +91,7 @@ export async function exportReport(html: string) {
     setTimeout(() => w.print(), 400);
     return;
   }
-  const { uri } = await Print.printToFileAsync({ html });
+  const { uri } = await trace("gerar_relatorio_pdf", "pdf.render", () => Print.printToFileAsync({ html }));
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri, { mimeType: "application/pdf", dialogTitle: "Relatório ProHealth" });
   }

@@ -1,6 +1,6 @@
 import PatientPicker from "@/components/PatientPicker";
 import TrendChart from "@/components/TrendChart";
-import { usePatientLogs } from "@/lib/data";
+import { useMedicoes } from "@/lib/viewmodels/medicoes";
 import { glucoseStatus, pressureStatus } from "@/lib/health";
 import { usePatients } from "@/lib/patients";
 import { buildReportHtml, exportReport } from "@/lib/report";
@@ -14,7 +14,7 @@ const avg = (a: number[]) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0)
 export default function Relatorio() {
   const { patient } = usePatients();
   const [days, setDays] = useState(30);
-  const { glucose, pressure, loading } = usePatientLogs(patient?.id, days);
+  const { glucose, pressure, loading } = useMedicoes(patient?.id, days);
   const [busy, setBusy] = useState(false);
 
   async function exportPdf() {
@@ -42,7 +42,7 @@ export default function Relatorio() {
         <>
           <View style={{ flexDirection: "row", gap: 8 }}>
             {[7, 30, 90].map((d) => (
-              <Pressable key={d} onPress={() => setDays(d)} style={[s.chip, days === d && s.chipActive]}>
+              <Pressable accessibilityRole="button" key={d} onPress={() => setDays(d)} style={[s.chip, days === d && s.chipActive]}>
                 <Text style={{ color: days === d ? "#fff" : "#333", fontWeight: "700" }}>{d} dias</Text>
               </Pressable>
             ))}
@@ -52,21 +52,21 @@ export default function Relatorio() {
             <>
               <View style={s.card}>
                 <Text style={s.h2}>Glicemia</Text>
-                <Text style={s.muted}>{glucose.length} medições • média {avg(glucose.map((x) => x.glucose_mgdl)) ?? "—"} mg/dL • {gOut} fora da faixa</Text>
+                <Text style={s.muted}>{glucose.length} medições • média {avg(glucose.map((x) => x.glucose_mgdl)) ?? "-"} mg/dL • {gOut} fora da faixa</Text>
                 <TrendChart series={[{ values: chrono(glucose).map((x) => x.glucose_mgdl), color: "#D63031" }]} min={patient.glucose_min} max={patient.glucose_max} />
               </View>
               <View style={s.card}>
                 <Text style={s.h2}>Pressão arterial</Text>
-                <Text style={s.muted}>{pressure.length} medições • média {avg(pressure.map((x) => x.systolic)) ?? "—"}/{avg(pressure.map((x) => x.diastolic)) ?? "—"} mmHg • {bOut} fora da faixa</Text>
+                <Text style={s.muted}>{pressure.length} medições • média {avg(pressure.map((x) => x.systolic)) ?? "-"}/{avg(pressure.map((x) => x.diastolic)) ?? "-"} mmHg • {bOut} fora da faixa</Text>
                 <TrendChart series={[
                   { values: chrono(pressure).map((x) => x.systolic), color: "#D63031" },
                   { values: chrono(pressure).map((x) => x.diastolic), color: "#1FB9C9" },
                 ]} min={patient.dia_min} max={patient.sys_max} />
               </View>
-              <Pressable style={[s.button, { paddingVertical: 18 }]} onPress={exportPdf} disabled={busy}>
+              <Pressable accessibilityRole="button" style={[s.button, { paddingVertical: 18 }]} onPress={exportPdf} disabled={busy}>
                 <Text style={s.buttonText}>{busy ? "Gerando..." : "Exportar PDF para o médico"}</Text>
               </Pressable>
-              <Text style={s.muted}>No computador abre a janela de impressão — escolha "Salvar como PDF".</Text>
+              <Text style={s.muted}>No computador abre a janela de impressão: escolha &quot;Salvar como PDF&quot;.</Text>
             </>
           )}
         </>
