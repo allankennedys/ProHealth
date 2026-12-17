@@ -5,7 +5,8 @@ import { s } from "@/lib/styles";
 import { notify } from "@/lib/ui";
 import { Redirect, useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, Switch, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import Interruptor from "@/components/Interruptor";
 
 export default function AceitarTermos() {
   const { profile, refreshProfile, signOut } = useSession();
@@ -47,7 +48,7 @@ export default function AceitarTermos() {
       </Pressable>
       <View style={[s.rowBetween, { minHeight: 48 }]}>
         <Text style={{ flex: 1, fontSize: 16 }}>Li e aceito os Termos de Uso</Text>
-        <Switch accessibilityLabel="Li e aceito os Termos de Uso" value={aceito} onValueChange={setAceito} />
+        <Interruptor accessibilityLabel="Li e aceito os Termos de Uso" value={aceito} onValueChange={setAceito} />
       </View>
       <Pressable accessibilityRole="button" disabled={busy} style={s.button} onPress={confirmar}>
         <Text style={s.buttonText}>{busy ? "Salvando..." : "Continuar"}</Text>

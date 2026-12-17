@@ -2,14 +2,17 @@ import AvisoDeRede from "@/components/AvisoDeRede";
 import { RepositoriosProvider } from "@/lib/di";
 import { initMonitoring, wrapRoot } from "@/lib/monitoring";
 import { SessionProvider } from "@/lib/session";
+import { registrarServiceWorker } from "@/lib/reminders";
 import { useSincronizacao } from "@/lib/sincronizacao";
 import { Stack } from "expo-router";
+import { useEffect } from "react";
 import { View } from "react-native";
 
 initMonitoring();
 
 function Casca() {
   useSincronizacao();
+  useEffect(() => { registrarServiceWorker(); }, []);
   return (
     <View style={{ flex: 1 }}>
       <AvisoDeRede />
@@ -22,7 +25,6 @@ function Casca() {
         <Stack.Screen name="privacy" options={{ presentation: "modal" }} />
         <Stack.Screen name="escolher-perfil" />
         <Stack.Screen name="aceitar-termos" />
-        <Stack.Screen name="admin" />
       </Stack>
     </View>
   );

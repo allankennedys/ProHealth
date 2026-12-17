@@ -24,8 +24,20 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Confere as variáveis (sem elas o site abre em branco)
+        run: test -n "$URL" && test -n "$CHAVE" && test -n "$VAPID"
+        env:
+          URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+          CHAVE: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+          VAPID: ${{ vars.EXPO_PUBLIC_VAPID_PUBLIC_KEY }}
       - run: npx expo export --platform web
-      - run: cp dist/index.html dist/404.html
+        env:
+          # Ficam no GitHub (Settings > Secrets and variables > Actions), fora do repositório.
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+          EXPO_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.EXPO_PUBLIC_VAPID_PUBLIC_KEY }}
+      - name: Lista de arquivos do service worker e 404.html
+        run: node scripts/gerar-precache.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

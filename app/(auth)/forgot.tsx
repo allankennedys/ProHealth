@@ -61,7 +61,7 @@ export default function ForgotPassword() {
 
       <TextInput
         style={styles.input}
-        placeholder="seu@email.com"
+        placeholder="seu@email.com" placeholderTextColor="#666"
         accessibilityLabel="E-mail"
         value={email}
         onChangeText={setEmail}
@@ -79,7 +79,7 @@ export default function ForgotPassword() {
         </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity accessibilityRole="button" onPress={() => router.back()}>
+      <TouchableOpacity accessibilityRole="button" onPress={() => router.back()} style={{ minHeight: 48, justifyContent: "center" }}>
         <Text style={styles.link}>Voltar para o login</Text>
       </TouchableOpacity>
     </View>
@@ -112,10 +112,11 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 6,
     fontSize: 16,
+    minHeight: 48,
     marginBottom: 20,
   },
   button: {
-    backgroundColor: "#1FB9C9",
+    backgroundColor: "#0B7285",
     padding: 16,
     borderRadius: 30,
     alignItems: "center",
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   link: {
-    color: "#1FB9C9",
+    color: "#0B7285",
     textAlign: "center",
     marginTop: 20,
     fontSize: 15,

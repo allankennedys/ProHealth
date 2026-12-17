@@ -52,7 +52,6 @@ export interface PerfilRepositorio {
   pacientesDoFamiliar(familiarId: string): Promise<Profile[]>;
   vincularPaciente(codigo: string): Promise<string>;
   definirPerfil(role: "idoso" | "familiar"): Promise<void>;
-  salvarTokenPush(uid: string, token: string): Promise<void>;
 }
 
 export type DadosCadastro = {
@@ -90,11 +89,12 @@ export interface ConsentimentoRepositorio {
   registrarEvento(nome: string): Promise<void>;
 }
 
-export type UsuarioAdmin = { id: string; nome: string | null; email: string; role: string; criado_em: string };
+/** Inscrição Web Push de um navegador. A mesma pessoa pode ter uma no celular e outra no computador. */
+export type InscricaoPush = { endpoint: string; p256dh: string; auth: string; navegador: string };
 
-export interface AdminRepositorio {
-  listarUsuarios(limite: number, deslocamento: number): Promise<UsuarioAdmin[]>;
-  definirPerfil(usuarioId: string, role: string): Promise<void>;
+export interface NotificacaoRepositorio {
+  salvar(inscricao: InscricaoPush): Promise<void>;
+  remover(endpoint: string): Promise<void>;
 }
 
 export type Repositorios = {
@@ -104,5 +104,5 @@ export type Repositorios = {
   perfis: PerfilRepositorio;
   auth: AutenticacaoServico;
   consentimentos: ConsentimentoRepositorio;
-  admin: AdminRepositorio;
+  notificacoes: NotificacaoRepositorio;
 };

@@ -33,12 +33,12 @@ export default function Pressao() {
     return (
       <View style={[s.screen, { justifyContent: "center", padding: 28, gap: 20, backgroundColor: STATUS_BG[st] }]}>
         <MaterialCommunityIcons name="check-circle" size={110} color={STATUS_COLOR[st]} style={{ alignSelf: "center" }} />
-        <Text style={{ fontSize: 32, fontWeight: "800", textAlign: "center" }}>{pendente ? "Registro guardado no aparelho" : "Registro salvo com sucesso! Parabéns!"}</Text>
+        <Text style={{ fontSize: 32, fontWeight: "800", textAlign: "center" }}>{pendente ? "Registro guardado no aparelho" : "Registro salvo com sucesso."}</Text>
         <Text style={{ fontSize: 26, textAlign: "center", color: STATUS_COLOR[st], fontWeight: "800" }}>
-          {done.sys}/{done.dia} mmHg, {st === "ok" ? "dentro do normal" : "fora do normal. Seu familiar será avisado."}
+          {done.sys}/{done.dia} mmHg, {st === "ok" ? "dentro da faixa definida" : "fora da faixa definida. Seu familiar será avisado."}
         </Text>
         {pendente && <Text style={{ fontSize: 18, textAlign: "center" }}>Sem internet agora. O registro será enviado quando a conexão voltar.</Text>}
-        <BigButton label="Voltar" bg="#1FB9C9" onPress={() => router.back()} />
+        <BigButton label="Voltar" bg="#0B7285" onPress={() => router.back()} />
       </View>
     );
   }
@@ -49,7 +49,7 @@ export default function Pressao() {
       <Text style={{ fontSize: 16, color: "#666" }}>{hint}</Text>
       <TextInput
         value={v} onChangeText={(t) => set(t.replace(/\D/g, "").slice(0, 3))}
-        keyboardType="number-pad" placeholder={ph} placeholderTextColor="#bbb" maxLength={3}
+        keyboardType="number-pad" placeholder={ph} placeholderTextColor="#666" maxLength={3}
         style={{ fontSize: 64, fontWeight: "800", textAlign: "center", width: "100%" }}
         accessibilityLabel={`${label} em mmHg`}
       />
@@ -62,7 +62,7 @@ export default function Pressao() {
       <Text style={{ fontSize: 32, fontWeight: "800" }}>Pressão arterial</Text>
       {field("Sistólica", "o número MAIOR", sys, setSys, "120")}
       {field("Diastólica", "o número MENOR", dia, setDia, "80")}
-      <BigButton icon="content-save" label={saving ? "Salvando..." : "Salvar"} bg="#2E9E5B" disabled={saving} onPress={save} />
+      <BigButton icon="content-save" label={saving ? "Salvando..." : "Salvar"} bg="#1B6B3A" disabled={saving} onPress={save} />
       <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} style={{ padding: 18 }}>
         <Text style={{ fontSize: 20, textAlign: "center", color: "#666" }}>Cancelar</Text>
       </Pressable>

@@ -47,7 +47,9 @@ Jest com `jest-expo`. Cobrem a classificação de glicemia/pressão, validação
 `npx expo install --check` alinha as versões ao SDK. Para subir de SDK: `npx expo install expo@latest --fix`, depois rodar lint, tipos e testes. Dependências principais: `expo`, `react-native`, `expo-router`, `@supabase/supabase-js` (backend), `@sentry/react-native` (falhas), `jest-expo` (testes).
 
 ## Deploy web
-Push na `main` publica no GitHub Pages (`deploy-web.yml`).
+Push na `main` publica no GitHub Pages (`deploy-web.yml`). O repositório precisa das variáveis `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_VAPID_PUBLIC_KEY` e do segredo `EXPO_PUBLIC_SUPABASE_ANON_KEY`; sem elas o deploy para.
+
+PWA: `public/manifest.webmanifest`, `public/sw.js` (cache da interface e push) e `scripts/gerar-precache.js` (lista e versão do cache). Trocar a chave VAPID invalida as inscrições: cada familiar precisa ativar de novo.
 
 ## Login com Google e verificação de e-mail (configuração no painel)
 O código do app está pronto (`lib/google-auth.ts`, `app/(auth)/login.tsx`); falta configurar o serviço:

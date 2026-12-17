@@ -4,6 +4,9 @@ alter table public.consentimentos drop constraint if exists consentimentos_tipo_
 alter table public.consentimentos add constraint consentimentos_tipo_check
   check (tipo in ('termos_uso', 'uso_ia', 'diagnostico'));
 
+-- O gatilho do antigo recurso de IA (criado antes das migrations) depende da coluna e sai junto com ela.
+drop trigger if exists trigger_delete_relatorios_on_ia_optout on public.profiles;
+drop function if exists public.delete_relatorios_on_ia_optout();
 alter table public.profiles drop column if exists aceitou_uso_ia;
 
 create or replace function public.registrar_consentimento(p_tipo text, p_aceito boolean, p_versao text default '1.0')

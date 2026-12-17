@@ -44,7 +44,6 @@ insert into auth.users (id, email, raw_user_meta_data) values
  ('00000000-0000-0000-0000-000000000004', 'g@t', '{"full_name":"Familiar G","role":"familiar"}'),
  ('00000000-0000-0000-0000-000000000005', 'adm@t', '{"full_name":"Admin","role":"admin"}'),
  ('00000000-0000-0000-0000-000000000006', 'goo@t', '{"name":"Via Google"}');
-update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-000000000005';
 insert into public.care_links (familiar_id, idoso_id) values ('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000001');
 insert into public.glucose_logs (user_id, glucose_mgdl) values ('00000000-0000-0000-0000-000000000001', 100), ('00000000-0000-0000-0000-000000000002', 100);
 insert into public.glucose_logs (user_id, glucose_mgdl) values ('00000000-0000-0000-0000-000000000001', 300);
@@ -66,8 +65,6 @@ select t.nega($$update public.profiles set codigo_vinculo = 'AAAAAA' where id = 
 select t.nega($$update public.profiles set glucose_min = 200, glucose_max = 100 where id = auth.uid()$$, 'profiles_metas_validas', 'validação: meta mínima > máxima é recusada');
 select t.nega($$insert into public.profiles (id, role) values (gen_random_uuid(), 'admin')$$, 'permission denied', 'profiles: cliente NÃO insere perfil direto');
 select t.linhas($$update public.profiles set full_name = 'x' where id = '00000000-0000-0000-0000-000000000002'$$, 0, 'profiles: idoso NÃO edita o perfil de outro idoso');
-select t.nega($$select public.admin_listar_usuarios()$$, 'Acesso restrito', 'admin: idoso NÃO lista usuários');
-select t.nega($$select public.admin_definir_role('00000000-0000-0000-0000-000000000002', 'admin')$$, 'Acesso restrito', 'admin: idoso NÃO promove ninguém');
 select t.nega($$select public.definir_perfil('familiar')$$, 'já foi definido', 'perfil: quem já definiu NÃO redefine');
 select t.nega($$select public.definir_perfil('admin')$$, 'Perfil inválido', 'perfil: admin não é escolhível');
 
@@ -117,7 +114,6 @@ select t.linhas($$select 1 from public.medicamentos where nome = ''$$, 0, 'trans
 select t.ok($$select public.excluir_medicamento((select id from public.medicamentos where nome = 'Metformina'))$$, 'medicamentos: exclusão atômica');
 select t.linhas($$select 1 from public.lembretes l join public.medicamentos m on m.id = l.medicamento_id where m.nome = 'Metformina'$$, 0, 'medicamentos: lembretes saem junto');
 select t.nega($$insert into public.care_links (familiar_id, idoso_id) values (auth.uid(), '00000000-0000-0000-0000-000000000002')$$, 'permission denied', 'care_links: NÃO vincula direto (só pelo código)');
-select t.nega($$select public.admin_listar_usuarios()$$, 'Acesso restrito', 'admin: familiar NÃO lista usuários');
 select t.linhas($$select 1 from public.audit_log where usuario_id is distinct from auth.uid()$$, 0, 'audit_log: familiar só vê a própria trilha');
 select t.logout();
 
@@ -127,16 +123,30 @@ select t.linhas($$select 1 from public.profiles where id = auth.uid() and role =
 select t.nega($$select public.definir_perfil('idoso')$$, 'já foi definido', 'perfil: 2ª troca negada');
 select t.logout();
 
-select t.login('00000000-0000-0000-0000-000000000005');
-select t.linhas($$select 1 from public.admin_listar_usuarios(100, 0)$$, 6, 'admin: lista todos os usuários');
-select t.linhas($$select 1 from public.admin_listar_usuarios(2, 0)$$, 2, 'admin: paginação respeita o limite');
-select t.ok($$select public.admin_definir_role('00000000-0000-0000-0000-000000000004', 'idoso')$$, 'admin: altera papel de outro usuário');
-select t.nega($$select public.admin_definir_role(auth.uid(), 'idoso')$$, 'não pode alterar o próprio', 'admin: NÃO rebaixa a si mesmo');
-select t.nega($$select public.admin_definir_role('00000000-0000-0000-0000-000000000004', 'superuser')$$, 'Perfil inválido', 'admin: papel inválido recusado');
-select t.linhas($$update public.profiles set role = 'idoso' where id = '00000000-0000-0000-0000-000000000003'$$, 0, 'admin: troca de role só pela RPC (UPDATE direto não afeta nada)');
-select t.linhas($$select 1 from public.glucose_logs$$, 0, 'admin: NÃO lê dados de saúde (menor privilégio)');
-select t.ok($$select 1 from public.audit_log$$, 'auditoria: admin lê');
-select t.linhas($$select 1 from public.audit_log where acao = 'alteracao' and entidade = 'profiles' and usuario_id = auth.uid() and detalhes ->> 'role_para' = 'idoso'$$, 1, 'auditoria: mudança de papel registrada');
+
+-- papel de administrador removido
+select t.nega($$update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-000000000005'$$, 'profiles_role_check', 'perfil: papel admin não existe mais (nem para superusuário)');
+select t.linhas($$select 1 from pg_proc where pronamespace = 'public'::regnamespace and proname in ('is_admin', 'admin_listar_usuarios', 'admin_definir_role')$$, 0, 'perfil: funções de administrador removidas');
+
+-- Web Push
+select t.login('00000000-0000-0000-0000-000000000003');
+select t.ok($$select public.salvar_inscricao_push('https://push.exemplo/1', 'chave', 'segredo', 'Chrome')$$, 'push: familiar ativa no navegador');
+select t.ok($$select public.salvar_inscricao_push('https://push.exemplo/1', 'chave2', 'segredo', 'Chrome')$$, 'push: ativar de novo não duplica');
+select t.linhas($$select 1 from public.push_subscriptions where p256dh = 'chave2'$$, 1, 'push: familiar vê a própria inscrição');
+select t.nega($$select public.salvar_inscricao_push('http://inseguro', 'c', 's')$$, 'push_subscriptions_endpoint_check', 'push: endpoint sem https recusado');
+select t.nega($$insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values (auth.uid(), 'https://x', 'c', 's')$$, 'permission denied', 'push: NÃO grava direto na tabela');
+select t.logout();
+select t.login('00000000-0000-0000-0000-000000000004');
+select t.linhas($$select 1 from public.push_subscriptions$$, 0, 'push: outro usuário NÃO vê a inscrição');
+select t.linhas($$delete from public.push_subscriptions$$, 0, 'push: outro usuário NÃO remove a inscrição');
+select t.ok($$select public.salvar_inscricao_push('https://push.exemplo/1', 'chave3', 'segredo', 'Chrome')$$, 'push: outra conta no mesmo navegador assume a inscrição');
+select t.linhas($$select 1 from public.push_subscriptions$$, 1, 'push: inscrição agora é da conta nova');
+select t.logout();
+select t.login('00000000-0000-0000-0000-000000000003');
+select t.linhas($$select 1 from public.push_subscriptions$$, 0, 'push: conta anterior deixa de receber naquele navegador');
+select t.logout();
+select t.login('00000000-0000-0000-0000-000000000004');
+select t.linhas($$delete from public.push_subscriptions where endpoint = 'https://push.exemplo/1'$$, 1, 'push: dono desativa neste aparelho');
 select t.logout();
 
 select t.linhas($$select 1 from public.audit_log where acao = 'mudanca_estado' and detalhes ->> 'para' = 'resolvido'$$, 1, 'auditoria: mudança de estado do alerta registrada');
@@ -184,7 +194,7 @@ select t.nega($$select 1 from public.alertas$$, 'permission denied', 'anon: sem 
 select t.nega($$select public.excluir_minha_conta()$$, 'permission denied', 'anon: NÃO exclui conta');
 reset role;
 
-insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values ('00000000-0000-0000-0000-000000000001', 'e1', 'k', 'a');
+insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values ('00000000-0000-0000-0000-000000000001', 'https://push.exemplo/a', 'k', 'a');
 select t.login('00000000-0000-0000-0000-000000000001');
 select t.ok($$select public.excluir_minha_conta()$$, 'conta: idoso A exclui a própria conta');
 select t.logout();

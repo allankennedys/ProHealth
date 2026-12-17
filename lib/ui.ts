@@ -21,9 +21,18 @@ export function confirmAction(title: string, message: string, confirmLabel = "Co
   });
 }
 
+/**
+ * O rótulo da aba cabe na largura de cada aba? Com fonte do sistema ampliada (fontScale) ou zoom da página
+ * (a largura em pixels diminui), um rótulo como "Histórico" passa a ser cortado. Nesses casos a aba mostra só
+ * o ícone e o leitor de tela continua lendo o nome. Estimativa: 0,58 em por caractere, mais 8 px de folga.
+ */
+export function rotuloCabeNaAba(larguraTela: number, abas: number, fontScale: number, maiorRotulo: number, fontSize: number): boolean {
+  return larguraTela / abas >= maiorRotulo * fontSize * 0.58 * fontScale + 8;
+}
+
 export const COLORS = {
-  primary: "#1FB9C9",
-  primaryDark: "#17A7C5",
+  primary: "#0B7285",
+  primaryDark: "#0B6577",
   bg: "#F4F8FA",
   text: "#222",
   muted: "#666",

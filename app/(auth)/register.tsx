@@ -1,4 +1,5 @@
 import TermosdeUso from "@/components/TermosdeUso";
+import CampoSenha from "@/components/CampoSenha";
 import { dataBrParaIso, mascaraData } from "@/lib/domain/medicao";
 import { isValidPin, pinToPassword, type Role } from "@/lib/health";
 import { s } from "@/lib/styles";
@@ -6,7 +7,8 @@ import { notify } from "@/lib/ui";
 import { useRepos } from "@/lib/di";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import Interruptor from "@/components/Interruptor";
 
 export default function Register() {
   const { auth } = useRepos();
@@ -76,7 +78,7 @@ export default function Register() {
         <Text style={s.label}>Quem vai usar?</Text>
         <View style={{ flexDirection: "row", gap: 10 }}>
           {(["idoso", "familiar"] as const).map((r) => (
-            <Pressable accessibilityRole="button" key={r} onPress={() => { setRole(r); setSecret(""); setSecret2(""); }}
+            <Pressable accessibilityRole="button" accessibilityState={{ selected: role === r }} key={r} onPress={() => { setRole(r); setSecret(""); setSecret2(""); }}
               style={[s.chip, { flex: 1, alignItems: "center", paddingVertical: 14 }, role === r && s.chipActive]}>
               <Text style={{ color: role === r ? "#fff" : "#333", fontWeight: "700", fontSize: 16 }}>
                 {r === "idoso" ? "Eu sou o paciente" : "Sou familiar / cuidador"}
@@ -86,23 +88,27 @@ export default function Register() {
         </View>
 
         <Text style={s.label}>Nome completo</Text>
-        <TextInput style={s.input} value={fullName} onChangeText={setFullName} />
+        <TextInput accessibilityLabel="Nome completo" style={s.input} value={fullName} onChangeText={setFullName} />
 
         <Text style={s.label}>E-mail</Text>
-        <TextInput style={s.input} keyboardType="email-address" autoCapitalize="none" value={email} onChangeText={setEmail} />
+        <TextInput accessibilityLabel="E-mail" style={s.input} keyboardType="email-address" autoCapitalize="none" value={email} onChangeText={setEmail} />
 
         <Text style={s.label}>{isIdoso ? "Crie um PIN de 4 números" : "Senha (mín. 6 caracteres)"}</Text>
-        <TextInput
+        <CampoSenha
+          tipo={isIdoso ? "pin" : "senha"}
+          accessibilityLabel={isIdoso ? "PIN de 4 números" : "Senha"}
           style={[s.input, isIdoso && { fontSize: 28, letterSpacing: 14, textAlign: "center" }]}
-          value={secret} secureTextEntry
+          value={secret}
           keyboardType={isIdoso ? "number-pad" : "default"}
           maxLength={isIdoso ? 4 : undefined}
           onChangeText={(t) => setSecret(isIdoso ? t.replace(/\D/g, "") : t)}
         />
         <Text style={s.label}>{isIdoso ? "Repita o PIN" : "Repita a senha"}</Text>
-        <TextInput
+        <CampoSenha
+          tipo={isIdoso ? "pin" : "senha"}
+          accessibilityLabel={isIdoso ? "Repita o PIN" : "Repita a senha"}
           style={[s.input, isIdoso && { fontSize: 28, letterSpacing: 14, textAlign: "center" }]}
-          value={secret2} secureTextEntry
+          value={secret2}
           keyboardType={isIdoso ? "number-pad" : "default"}
           maxLength={isIdoso ? 4 : undefined}
           onChangeText={(t) => setSecret2(isIdoso ? t.replace(/\D/g, "") : t)}
@@ -111,40 +117,40 @@ export default function Register() {
         {isIdoso && (
           <>
             <Text style={s.label}>Data de nascimento</Text>
-            <TextInput style={s.input} value={birth} onChangeText={(t) => setBirth(mascaraData(t))} keyboardType="number-pad" placeholder="DD/MM/AAAA" maxLength={10} />
+            <TextInput accessibilityLabel="Data de nascimento" style={s.input} value={birth} onChangeText={(t) => setBirth(mascaraData(t))} keyboardType="number-pad" placeholder="DD/MM/AAAA" placeholderTextColor="#666" maxLength={10} />
 
             <Text style={[s.h2, { marginTop: 18 }]}>Contato de emergência</Text>
             <Text style={s.muted}>Você pode preencher depois, no seu perfil.</Text>
             <Text style={s.label}>Nome do familiar</Text>
-            <TextInput style={s.input} value={emName} onChangeText={setEmName} />
+            <TextInput accessibilityLabel="Nome do contato de emergência" style={s.input} value={emName} onChangeText={setEmName} />
             <Text style={s.label}>Telefone</Text>
-            <TextInput style={s.input} value={emPhone} onChangeText={setEmPhone} keyboardType="phone-pad" />
+            <TextInput accessibilityLabel="Telefone do contato de emergência" style={s.input} value={emPhone} onChangeText={setEmPhone} keyboardType="phone-pad" />
             <Text style={s.label}>E-mail</Text>
-            <TextInput style={s.input} value={emEmail} onChangeText={setEmEmail} keyboardType="email-address" autoCapitalize="none" />
+            <TextInput accessibilityLabel="E-mail do contato de emergência" style={s.input} value={emEmail} onChangeText={setEmEmail} keyboardType="email-address" autoCapitalize="none" />
           </>
         )}
         {!isIdoso && (
           <>
             <Text style={s.label}>Telefone (para receber alertas)</Text>
-            <TextInput style={s.input} value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
+            <TextInput accessibilityLabel="Telefone para receber alertas" style={s.input} value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
           </>
         )}
 
         <View style={[s.rowBetween, { marginTop: 18 }]}>
           <Text style={{ flex: 1, fontSize: 15 }}>
             Li e aceito os{" "}
-            <Text onPress={() => setShowTerms(true)} style={{ color: "#1FB9C9", fontWeight: "700" }}>Termos de Uso</Text>
+            <Text onPress={() => setShowTerms(true)} style={{ color: "#0B7285", fontWeight: "700" }}>Termos de Uso</Text>
           </Text>
-          <Switch value={accepted} onValueChange={setAccepted} />
+          <Interruptor accessibilityLabel="Aceito os Termos de Uso" value={accepted} onValueChange={setAccepted} />
         </View>
 
-        {errorMsg !== "" && <Text style={{ color: "#D63031", fontSize: 16 }}>{errorMsg}</Text>}
+        {errorMsg !== "" && <Text style={{ color: "#A91E1F", fontSize: 16 }}>{errorMsg}</Text>}
 
         <Pressable accessibilityRole="button" style={[s.button, { marginTop: 14, paddingVertical: 18 }]} disabled={loading} onPress={handleRegister}>
           <Text style={s.buttonText}>{loading ? "Criando..." : "Criar conta"}</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => router.replace("/(auth)/login")}>
-          <Text style={{ color: "#1FB9C9", textAlign: "center", marginTop: 14, fontSize: 16 }}>Já tenho conta</Text>
+        <Pressable accessibilityRole="button" onPress={() => router.replace("/(auth)/login")} style={s.link}>
+          <Text style={{ color: "#0B7285", textAlign: "center", marginTop: 14, fontSize: 16 }}>Já tenho conta</Text>
         </Pressable>
       </View>
       <TermosdeUso visible={showTerms} onClose={() => setShowTerms(false)} />

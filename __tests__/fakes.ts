@@ -31,7 +31,6 @@ export function criarRepositoriosFalsos(parcial: Partial<Repositorios> = {}): Re
       pacientesDoFamiliar: async () => [],
       vincularPaciente: async () => "",
       definirPerfil: async () => undefined,
-      salvarTokenPush: async () => undefined,
     },
     auth: {
       sessaoAtual: async () => null,
@@ -50,9 +49,9 @@ export function criarRepositoriosFalsos(parcial: Partial<Repositorios> = {}): Re
       vigente: async () => ({ aceito: false, registradoEm: null }),
       registrarEvento: async () => undefined,
     },
-    admin: {
-      listarUsuarios: async () => [],
-      definirPerfil: async () => undefined,
+    notificacoes: {
+      salvar: async () => undefined,
+      remover: async () => undefined,
     },
   };
   return { ...base, ...parcial };

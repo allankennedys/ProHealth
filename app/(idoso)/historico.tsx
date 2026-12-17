@@ -15,7 +15,7 @@ function Row({ title, detail, when, status }: { title: string; detail: string; w
       <View style={{ flex: 1 }}>
         <Text style={{ fontSize: 26, fontWeight: "800" }}>{title}</Text>
         <Text style={{ fontSize: 16, color: "#555" }}>{detail}</Text>
-        <Text style={{ fontSize: 14, color: "#777" }}>{fmtDateTime(when)}</Text>
+        <Text style={{ fontSize: 14, color: "#666" }}>{fmtDateTime(when)}</Text>
       </View>
       <Text style={{ fontSize: 18, fontWeight: "800", color: STATUS_COLOR[status] }}>{STATUS_LABEL[status]}</Text>
     </View>
@@ -35,19 +35,19 @@ export default function Historico() {
       <Text style={{ fontSize: 30, fontWeight: "800" }}>Meu histórico</Text>
       <View style={{ flexDirection: "row", gap: 10 }}>
         {(["glicemia", "pressao"] as const).map((t) => (
-          <Pressable accessibilityRole="button" key={t} onPress={() => setTab(t)} style={[s.chip, { flex: 1, alignItems: "center", paddingVertical: 16 }, tab === t && s.chipActive]}>
+          <Pressable accessibilityRole="button" accessibilityState={{ selected: tab === t }} key={t} onPress={() => setTab(t)} style={[s.chip, { flex: 1, alignItems: "center", paddingVertical: 16 }, tab === t && s.chipActive]}>
             <Text style={{ fontSize: 20, fontWeight: "800", color: tab === t ? "#fff" : "#333" }}>{t === "glicemia" ? "Glicemia" : "Pressão"}</Text>
           </Pressable>
         ))}
       </View>
 
-      {loading && <ActivityIndicator size="large" color="#1FB9C9" />}
+      {loading && <ActivityIndicator size="large" color="#0B7285" />}
 
       {!loading && tab === "glicemia" && (
         <>
           <View style={s.card}>
-            <Text style={s.muted}>Últimos 30 dias, faixa verde = normal</Text>
-            <TrendChart series={[{ values: chrono(glucose).map((x) => x.glucose_mgdl), color: "#D63031" }]}
+            <Text style={s.muted}>Últimos 30 dias, faixa verde = faixa definida</Text>
+            <TrendChart series={[{ values: chrono(glucose).map((x) => x.glucose_mgdl), color: "#A91E1F" }]}
               min={profile!.glucose_min} max={profile!.glucose_max} />
           </View>
           {glucose.length === 0 && <Text style={{ fontSize: 18, color: "#666" }}>Nenhum registro ainda.</Text>}
@@ -63,8 +63,8 @@ export default function Historico() {
           <View style={s.card}>
             <Text style={s.muted}>Vermelho = sistólica • Azul = diastólica</Text>
             <TrendChart series={[
-              { values: chrono(pressure).map((x) => x.systolic), color: "#D63031" },
-              { values: chrono(pressure).map((x) => x.diastolic), color: "#1FB9C9" },
+              { values: chrono(pressure).map((x) => x.systolic), color: "#A91E1F" },
+              { values: chrono(pressure).map((x) => x.diastolic), color: "#0B7285" },
             ]} min={profile!.dia_min} max={profile!.sys_max} />
           </View>
           {pressure.length === 0 && <Text style={{ fontSize: 18, color: "#666" }}>Nenhum registro ainda.</Text>}

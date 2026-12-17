@@ -1,7 +1,7 @@
 import { useRepos } from "@/lib/di";
 import { useSession } from "@/lib/session";
 import {
-  onRemindersChanged, playBeep, requestWebNotificationPermission, showWebNotification, syncNativeReminders, type Reminder,
+  onRemindersChanged, playBeep, showWebNotification, syncNativeReminders, type Reminder,
 } from "@/lib/reminders";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
@@ -45,7 +45,6 @@ export default function ReminderWatcher() {
 
   useEffect(() => {
     if (Platform.OS !== "web") return;
-    requestWebNotificationPermission();
     const tick = () => {
       const now = new Date();
       const day = now.toDateString();
@@ -89,7 +88,7 @@ const styles = StyleSheet.create({
   box: { backgroundColor: "white", borderRadius: 24, padding: 28, alignItems: "center", gap: 12 },
   title: { fontSize: 28, fontWeight: "800", textAlign: "center", color: "#222" },
   body: { fontSize: 22, textAlign: "center", color: "#444" },
-  time: { fontSize: 34, fontWeight: "800", color: "#1FB9C9" },
-  button: { backgroundColor: "#1FB9C9", paddingVertical: 20, paddingHorizontal: 40, borderRadius: 40, marginTop: 8, alignSelf: "stretch" },
+  time: { fontSize: 34, fontWeight: "800", color: "#0B7285" },
+  button: { backgroundColor: "#0B7285", paddingVertical: 20, paddingHorizontal: 40, borderRadius: 40, marginTop: 8, alignSelf: "stretch" },
   buttonText: { color: "white", fontSize: 24, fontWeight: "800", textAlign: "center" },
 });

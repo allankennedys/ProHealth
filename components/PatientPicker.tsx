@@ -30,7 +30,7 @@ export default function PatientPicker({ showLink = true }: { showLink?: boolean 
       {patients.length > 1 && (
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {patients.map((p) => (
-            <Pressable accessibilityRole="button" key={p.id} onPress={() => selectPatient(p.id)} style={[s.chip, patient?.id === p.id && s.chipActive]}>
+            <Pressable accessibilityRole="button" accessibilityState={{ selected: patient?.id === p.id }} key={p.id} onPress={() => selectPatient(p.id)} style={[s.chip, patient?.id === p.id && s.chipActive]}>
               <Text style={{ color: patient?.id === p.id ? "#fff" : "#333", fontWeight: "700" }}>{p.full_name ?? "Paciente"}</Text>
             </Pressable>
           ))}
@@ -40,9 +40,9 @@ export default function PatientPicker({ showLink = true }: { showLink?: boolean 
         <View style={s.card}>
           <Text style={s.h2}>{patients.length ? "Vincular outro paciente" : "Vincule um paciente"}</Text>
           <Text style={s.muted}>Peça o código de 6 caracteres que aparece na aba &quot;Eu&quot; do app do paciente.</Text>
-          <View style={s.row}>
-            <TextInput style={[s.input, { flex: 1, minWidth: 0, letterSpacing: 4, fontWeight: "700" }]} value={code} autoCapitalize="characters"
-              onChangeText={(t) => setCode(t.toUpperCase())} maxLength={6} placeholder="ABC123" />
+          <View style={[s.row, { flexWrap: "wrap" }]}>
+            <TextInput accessibilityLabel="Código de vínculo do paciente, 6 caracteres" style={[s.input, { flex: 1, minWidth: 130, letterSpacing: 4, fontWeight: "700" }]} value={code} autoCapitalize="characters"
+              onChangeText={(t) => setCode(t.toUpperCase())} maxLength={6} placeholder="ABC123" placeholderTextColor="#666" />
             <Pressable accessibilityRole="button" style={[s.button, { paddingHorizontal: 22 }]} onPress={link} disabled={busy}>
               <Text style={s.buttonText}>{busy ? "..." : "Vincular"}</Text>
             </Pressable>

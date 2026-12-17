@@ -1,6 +1,6 @@
 # ProHealth
 
-App para acompanhar a saúde de pessoas idosas e deixar a família por perto. O idoso registra glicemia e pressão e é lembrado dos remédios. Quem cuida acompanha tudo de longe e é avisado quando algum valor sai do normal.
+Aplicação web progressiva (PWA) para acompanhar a saúde de pessoas idosas e deixar a família por perto. O idoso registra glicemia e pressão e é lembrado dos remédios. Quem cuida acompanha tudo de longe e é avisado quando algum valor sai do normal.
 
 Versão web: https://allankennedys.github.io/ProHealth/
 
@@ -28,8 +28,10 @@ Existem dois tipos de conta.
 
 ## Celular e navegador
 
-- No celular (Android e iOS) os lembretes tocam mesmo com o app fechado.
-- No navegador os lembretes só tocam com a aba aberta.
+- Abre por um endereço, sem loja, e pode ser instalado na tela inicial. No iPhone: Compartilhar, depois "Adicionar à Tela de Início".
+- A interface abre mesmo sem internet. O service worker guarda só os arquivos da interface, nunca dados de saúde.
+- O familiar pode ativar notificações em "Eu" e recebe os alertas com o app fechado (Web Push). A entrega depende do navegador e da permissão; o painel continua sendo o canal principal.
+- Os lembretes do idoso tocam com o app aberto.
 - O botão de ligar funciona no celular. No computador ele copia o número.
 
 ## Rodando o projeto
@@ -46,8 +48,10 @@ Aperte `w` para abrir no navegador, ou leia o QR code com o app Expo Go no celul
 Para gerar a versão web:
 
 ```bash
-npx expo export --platform web
+npm run build:web
 ```
+
+O comando exporta o site para `dist` e preenche a lista de arquivos do service worker. As variáveis necessárias estão em `.env.example`.
 
 A cada alteração enviada para a branch `main`, o site é atualizado sozinho pelo GitHub.
 

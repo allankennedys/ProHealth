@@ -36,3 +36,15 @@ export function validarTransicao(de: EstadoAlerta, para: EstadoAlerta): string |
 export function contarPendentes(alertas: Alerta[]): number {
   return alertas.filter((a) => a.estado === "pendente").length;
 }
+
+/** Texto da notificação do aparelho. Pode aparecer na tela bloqueada, então não leva nome nem valores. */
+export function textoNotificacao(tipo: string): string {
+  return tipo === "medicao_atrasada"
+    ? "Uma medição está atrasada. Toque para ver no painel."
+    : "Uma medição ficou fora da meta definida. Toque para ver no painel.";
+}
+
+/** Alertas pendentes que ainda não estavam na lista anterior (para avisar o familiar só uma vez). */
+export function alertasNovos(conhecidos: ReadonlySet<string>, alertas: Alerta[]): Alerta[] {
+  return alertas.filter((a) => a.estado === "pendente" && !conhecidos.has(a.id));
+}

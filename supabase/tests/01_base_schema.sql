@@ -27,12 +27,6 @@ create table if not exists public.lembretes (
   medicamento_id uuid references public.medicamentos (id) on delete cascade,
   horario time not null, repetir boolean default true, criado_em timestamp default now()
 );
-create table if not exists public.push_subscriptions (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users (id) on delete cascade,
-  endpoint text unique not null, p256dh text not null, auth text not null,
-  user_agent text, created_at timestamptz not null default now()
-);
 alter table public.profiles enable row level security;
 alter table public.glucose_logs enable row level security;
 alter table public.blood_pressure_logs enable row level security;

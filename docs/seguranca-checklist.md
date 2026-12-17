@@ -20,7 +20,7 @@ Legenda: ✅ atende | ⚠️ parcial | ❌ pendente. Itens ❌/⚠️ são lacun
 ## Acessibilidade (Seção 6)
 | Item | Status | Observação |
 |---|---|---|
-| Leitor de tela | ⚠️ | `accessibilityRole` em todos os botões; rótulos nos botões só com ícone. Testar no TalkBack |
-| Texto ampliado | ⚠️ | Não há `allowFontScaling={false}`; testar com fonte do sistema a 200% |
-| Contraste | ❌ | Medir (WCAG 4,5:1), p.ex. texto branco sobre `#1FB9C9` e amarelo `#E0A100` |
-| Área de toque ≥ 48 dp | ⚠️ | Botões do idoso são grandes; revisar chips e ícones de fechar |
+| Leitor de tela | ✅ | Todo campo tem `accessibilityLabel`; botões e abas com papel (`button`, `tab`, `switch`) e estado (`selected`, `checked`). Verificado nas 15 telas da versão web: nenhum elemento interativo sem nome. Teste: `__tests__/acessibilidade.test.tsx` |
+| Texto ampliado | ✅ | Sem `allowFontScaling={false}`. Zoom de 200% nas 15 telas da versão web: nenhum texto cortado e nenhuma rolagem lateral. Linhas quebram em telas estreitas (`flexWrap`) e as abas mostram só o ícone quando o nome não cabe (`rotuloCabeNaAba` em `lib/ui.ts`) |
+| Contraste | ✅ | Cores refeitas para WCAG 2.2: botão e links `#0B7285` (5,6:1 com branco), status `#1B6B3A` / `#7A5600` / `#A91E1F` (≥ 5,8:1 no fundo do cartão). Menor razão de texto no app: 4,7:1 (`#666` sobre `#E9E9E9`) |
+| Área de toque ≥ 48 dp | ✅ | `minHeight: 48` em chips, campos e links; ícones com 48×48; `components/Interruptor.tsx` no lugar do `Switch` (40×20 na web). Medido nas 15 telas: nenhum alvo abaixo de 48 px |

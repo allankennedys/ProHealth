@@ -8,8 +8,8 @@ import {
 } from "./health";
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
-const COLOR: Record<Status, string> = { ok: "#2E9E5B", atencao: "#B88700", alerta: "#D63031" };
-const LABEL: Record<Status, string> = { ok: "Normal", atencao: "Atenção", alerta: "Fora da faixa" };
+const COLOR: Record<Status, string> = { ok: "#1B6B3A", atencao: "#7A5600", alerta: "#A91E1F" };
+const LABEL: Record<Status, string> = { ok: "Na faixa", atencao: "Atenção", alerta: "Fora da faixa" };
 
 const avg = (a: number[]) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null);
 
@@ -40,7 +40,7 @@ export function buildReportHtml(p: Profile, glucose: GlucoseLog[], pressure: Pre
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório ProHealth</title>
 <style>
  body{font-family:Arial,Helvetica,sans-serif;color:#222;margin:32px;font-size:13px}
- h1{color:#17A7C5;margin:0 0 4px} h2{border-bottom:2px solid #1FB9C9;padding-bottom:4px;margin-top:28px}
+ h1{color:#0B6577;margin:0 0 4px} h2{border-bottom:2px solid #0B7285;padding-bottom:4px;margin-top:28px}
  table{border-collapse:collapse;width:100%} th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}
  th{background:#f0f6f8} .grid{display:flex;gap:24px;flex-wrap:wrap} .box{background:#f6f8fa;border-radius:8px;padding:10px 14px}
  .muted{color:#666} @media print{body{margin:12px}}
@@ -63,7 +63,7 @@ export function buildReportHtml(p: Profile, glucose: GlucoseLog[], pressure: Pre
  <div class="box"><b>${gVals.length ? Math.min(...gVals) : "-"} / ${gVals.length ? Math.max(...gVals) : "-"}</b><br>mín / máx</div>
  <div class="box"><b>${gOut}</b><br>fora da faixa</div>
 </div>
-<p>${sparkline(gVals, "#D63031")}</p>
+<p>${sparkline(gVals, "#A91E1F")}</p>
 <table><tr><th>Data/hora</th><th>Valor</th><th>Contexto</th><th>Situação</th></tr>${gRows || '<tr><td colspan="4">Sem registros no período</td></tr>'}</table>
 
 <h2>Pressão arterial</h2>
@@ -72,7 +72,7 @@ export function buildReportHtml(p: Profile, glucose: GlucoseLog[], pressure: Pre
  <div class="box"><b>${avg(bp.map((x) => x.systolic)) ?? "-"}/${avg(bp.map((x) => x.diastolic)) ?? "-"}</b><br>média mmHg</div>
  <div class="box"><b>${bOut}</b><br>fora da faixa</div>
 </div>
-<p>${sparkline(bp.map((x) => x.systolic), "#FF4D4D")} ${sparkline(bp.map((x) => x.diastolic), "#1FB9C9")}</p>
+<p>${sparkline(bp.map((x) => x.systolic), "#FF4D4D")} ${sparkline(bp.map((x) => x.diastolic), "#0B7285")}</p>
 <table><tr><th>Data/hora</th><th>Pressão</th><th>Situação</th></tr>${bRows || '<tr><td colspan="3">Sem registros no período</td></tr>'}</table>
 
 <p class="muted" style="margin-top:28px">Este relatório é informativo e não substitui avaliação médica.</p>

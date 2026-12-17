@@ -26,5 +26,5 @@ Em "Eu" → **Privacidade** você vê e altera suas permissões. O app **não su
 | Problema | O que fazer |
 |---|---|
 | Esqueci a senha/PIN | Em "Entrar", toque em "Esqueci minha senha" e siga o e-mail |
-| Lembrete não tocou | No celular, permita notificações. No navegador, a aba precisa estar aberta |
+| Lembrete não tocou | No celular, permita notificações. No navegador ou no app instalado pela web, o ProHealth precisa estar aberto |
 | Código inválido | Confira as 6 letras com o paciente (sem espaços) |

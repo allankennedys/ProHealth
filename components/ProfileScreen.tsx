@@ -1,4 +1,7 @@
 import TimeField from "@/components/TimeField";
+import CampoSenha from "@/components/CampoSenha";
+import InstalarApp from "@/components/InstalarApp";
+import NotificacoesWeb from "@/components/NotificacoesWeb";
 import { isValidPin, isValidTime, pinToPassword } from "@/lib/health";
 import { useSession } from "@/lib/session";
 import { s } from "@/lib/styles";
@@ -84,7 +87,7 @@ export default function ProfileScreen() {
   const times = (list: string[], set: (v: string[]) => void) => (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
       {list.map((t) => (
-        <Pressable accessibilityRole="button" key={t} onPress={() => set(list.filter((x) => x !== t))} style={[s.chip, { backgroundColor: "#E7F7FF" }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Remover horário ${t}`} key={t} onPress={() => set(list.filter((x) => x !== t))} style={[s.chip, { backgroundColor: "#E7F7FF" }]}>
           <Text style={{ fontSize: fs, fontWeight: "700" }}>{t}  ✕</Text>
         </Pressable>
       ))}
@@ -101,18 +104,18 @@ export default function ProfileScreen() {
         <View style={[s.card, { backgroundColor: "#E7F7FF" }]}>
           <Text style={s.h2}>Código para o seu familiar</Text>
           <Text style={s.muted}>Passe este código para quem vai acompanhar você. Ele digita no app dele para se vincular.</Text>
-          <Text selectable style={{ fontSize: 40, fontWeight: "800", letterSpacing: 6, color: "#17A7C5" }}>{profile.codigo_vinculo ?? "-"}</Text>
+          <Text selectable style={{ fontSize: 40, fontWeight: "800", letterSpacing: 6, color: "#0B6577" }}>{profile.codigo_vinculo ?? "-"}</Text>
         </View>
       )}
 
       <View style={s.card}>
         <Text style={s.h2}>Dados pessoais</Text>
         <Text style={s.label}>Nome</Text>
-        <TextInput style={[s.input, { fontSize: fs }]} value={name} onChangeText={setName} />
+        <TextInput accessibilityLabel="Nome" style={[s.input, { fontSize: fs }]} value={name} onChangeText={setName} />
         {!isIdoso && (
           <>
             <Text style={s.label}>Telefone (alertas)</Text>
-            <TextInput style={[s.input, { fontSize: fs }]} value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
+            <TextInput accessibilityLabel="Telefone para receber alertas" style={[s.input, { fontSize: fs }]} value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
           </>
         )}
       </View>
@@ -122,18 +125,18 @@ export default function ProfileScreen() {
           <View style={s.card}>
             <Text style={s.h2}>Contato de emergência</Text>
             <Text style={s.label}>Nome</Text>
-            <TextInput style={[s.input, { fontSize: fs }]} value={emName} onChangeText={setEmName} />
+            <TextInput accessibilityLabel="Nome do contato de emergência" style={[s.input, { fontSize: fs }]} value={emName} onChangeText={setEmName} />
             <Text style={s.label}>Telefone</Text>
-            <TextInput style={[s.input, { fontSize: fs }]} value={emPhone} onChangeText={setEmPhone} keyboardType="phone-pad" />
+            <TextInput accessibilityLabel="Telefone do contato de emergência" style={[s.input, { fontSize: fs }]} value={emPhone} onChangeText={setEmPhone} keyboardType="phone-pad" />
             <Text style={s.label}>E-mail</Text>
-            <TextInput style={[s.input, { fontSize: fs }]} value={emEmail} onChangeText={setEmEmail} keyboardType="email-address" autoCapitalize="none" />
+            <TextInput accessibilityLabel="E-mail do contato de emergência" style={[s.input, { fontSize: fs }]} value={emEmail} onChangeText={setEmEmail} keyboardType="email-address" autoCapitalize="none" />
           </View>
 
           <View style={s.card}>
             <Text style={s.h2}>Horários para medir a glicemia</Text>
             {times(hGli, setHGli)}
-            <View style={s.row}>
-              <TimeField value={newGli} onChange={setNewGli} />
+            <View style={[s.row, { flexWrap: "wrap" }]}>
+              <TimeField value={newGli} onChange={setNewGli} label="Novo horário para medir a glicemia" />
               <Pressable accessibilityRole="button" style={[s.chip, s.chipActive]} onPress={() => addTime(hGli, setHGli, newGli, () => setNewGli(""))}>
                 <Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Adicionar</Text>
               </Pressable>
@@ -143,8 +146,8 @@ export default function ProfileScreen() {
           <View style={s.card}>
             <Text style={s.h2}>Horários para medir a pressão</Text>
             {times(hPa, setHPa)}
-            <View style={s.row}>
-              <TimeField value={newPa} onChange={setNewPa} />
+            <View style={[s.row, { flexWrap: "wrap" }]}>
+              <TimeField value={newPa} onChange={setNewPa} label="Novo horário para medir a pressão" />
               <Pressable accessibilityRole="button" style={[s.chip, s.chipActive]} onPress={() => addTime(hPa, setHPa, newPa, () => setNewPa(""))}>
                 <Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Adicionar</Text>
               </Pressable>
@@ -153,11 +156,14 @@ export default function ProfileScreen() {
 
           <View style={s.card}>
             <Text style={s.h2}>Trocar PIN</Text>
-            <TextInput style={[s.input, { fontSize: 24, letterSpacing: 10, textAlign: "center" }]} value={pin}
-              onChangeText={(t) => setPin(t.replace(/\D/g, "").slice(0, 4))} keyboardType="number-pad" secureTextEntry placeholder="novo PIN" maxLength={4} />
+            <CampoSenha tipo="pin" accessibilityLabel="Novo PIN de 4 números" style={[s.input, { fontSize: 24, letterSpacing: 10, textAlign: "center" }]} value={pin}
+              onChangeText={(t) => setPin(t.replace(/\D/g, "").slice(0, 4))} keyboardType="number-pad" placeholder="novo PIN" placeholderTextColor="#666" maxLength={4} />
           </View>
         </>
       )}
+
+      <NotificacoesWeb fs={fs} perfil={isIdoso ? "idoso" : "familiar"} />
+      <InstalarApp fs={fs} />
 
       <Pressable accessibilityRole="button" style={[s.button, { paddingVertical: 18 }]} onPress={save} disabled={saving}>
         <Text style={[s.buttonText, { fontSize: 20 }]}>{saving ? "Salvando..." : "Salvar alterações"}</Text>
@@ -165,11 +171,11 @@ export default function ProfileScreen() {
       <Pressable accessibilityRole="button" style={s.buttonGhost} onPress={() => router.push("/privacy")}>
         <Text style={s.buttonGhostText}>Privacidade</Text>
       </Pressable>
-      <Pressable accessibilityRole="button" style={[s.button, { backgroundColor: "#D63031" }]} onPress={logout}>
+      <Pressable accessibilityRole="button" style={[s.button, { backgroundColor: "#A91E1F" }]} onPress={logout}>
         <Text style={s.buttonText}>Sair</Text>
       </Pressable>
       <Pressable accessibilityRole="button" style={s.buttonGhost} onPress={deleteAccount}>
-        <Text style={[s.buttonGhostText, { color: "#D63031" }]}>Excluir minha conta e dados</Text>
+        <Text style={[s.buttonGhostText, { color: "#A91E1F" }]}>Excluir minha conta e dados</Text>
       </Pressable>
     </ScrollView>
   );

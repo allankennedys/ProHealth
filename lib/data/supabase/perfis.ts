@@ -33,9 +33,5 @@ export function criarPerfilRepositorio(db: SupabaseClient): PerfilRepositorio {
       const { error } = await db.rpc("definir_perfil", { p_role: role });
       if (error) throw new Error(error.message);
     },
-
-    async salvarTokenPush(uid, token) {
-      await db.from("profiles").update({ expo_push_token: token }).eq("id", uid);
-    },
   };
 }

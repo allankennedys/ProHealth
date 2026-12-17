@@ -11,8 +11,8 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
 const OPTIONS: { key: GlucoseContext; icon: keyof typeof MaterialCommunityIcons.glyphMap; color: string }[] = [
-  { key: "jejum", icon: "weather-sunny", color: "#E0A100" },
-  { key: "pos_refeicao", icon: "silverware-fork-knife", color: "#E8590C" },
+  { key: "jejum", icon: "weather-sunny", color: "#7A5600" },
+  { key: "pos_refeicao", icon: "silverware-fork-knife", color: "#B93A0A" },
   { key: "antes_dormir", icon: "weather-night", color: "#4B4BC8" },
 ];
 
@@ -40,12 +40,12 @@ export default function Glicemia() {
     return (
       <View style={[s.screen, { justifyContent: "center", padding: 28, gap: 20, backgroundColor: STATUS_BG[st] }]}>
         <MaterialCommunityIcons name="check-circle" size={110} color={STATUS_COLOR[st]} style={{ alignSelf: "center" }} />
-        <Text style={{ fontSize: 32, fontWeight: "800", textAlign: "center" }}>{pendente ? "Registro guardado no aparelho" : "Registro salvo com sucesso! Parabéns!"}</Text>
+        <Text style={{ fontSize: 32, fontWeight: "800", textAlign: "center" }}>{pendente ? "Registro guardado no aparelho" : "Registro salvo com sucesso."}</Text>
         <Text style={{ fontSize: 26, textAlign: "center", color: STATUS_COLOR[st], fontWeight: "800" }}>
-          {done} mg/dL, {st === "ok" ? "dentro do normal" : "fora do normal. Seu familiar será avisado."}
+          {done} mg/dL, {st === "ok" ? "dentro da faixa definida" : "fora da faixa definida. Seu familiar será avisado."}
         </Text>
         {pendente && <Text style={{ fontSize: 18, textAlign: "center" }}>Sem internet agora. O registro será enviado quando a conexão voltar.</Text>}
-        <BigButton label="Voltar" bg="#1FB9C9" onPress={() => router.back()} />
+        <BigButton label="Voltar" bg="#0B7285" onPress={() => router.back()} />
       </View>
     );
   }
@@ -57,7 +57,7 @@ export default function Glicemia() {
       <Text style={{ fontSize: 22, fontWeight: "700" }}>1. Quando você mediu?</Text>
       <View style={{ gap: 12 }}>
         {OPTIONS.map((o) => (
-          <BigButton key={o.key} size="md" icon={o.icon} label={CONTEXT_LABEL[o.key]}
+          <BigButton key={o.key} size="md" icon={o.icon} label={CONTEXT_LABEL[o.key]} selected={context === o.key}
             bg={context === o.key ? o.color : "#fff"} color={context === o.key ? "#fff" : "#333"}
             onPress={() => setContext(o.key)} />
         ))}
@@ -67,14 +67,14 @@ export default function Glicemia() {
       <View style={[s.card, { alignItems: "center" }]}>
         <TextInput
           value={value} onChangeText={(t) => setValue(t.replace(/[^\d.,]/g, ""))}
-          keyboardType="decimal-pad" placeholder="110" placeholderTextColor="#bbb"
+          keyboardType="decimal-pad" placeholder="110" placeholderTextColor="#666"
           style={{ fontSize: 64, fontWeight: "800", textAlign: "center", width: "100%" }}
           accessibilityLabel="Valor da glicemia em miligramas por decilitro"
         />
         <Text style={{ fontSize: 20, color: "#666" }}>mg/dL</Text>
       </View>
 
-      <BigButton icon="content-save" label={saving ? "Salvando..." : "Salvar"} bg="#2E9E5B" disabled={saving} onPress={save} />
+      <BigButton icon="content-save" label={saving ? "Salvando..." : "Salvar"} bg="#1B6B3A" disabled={saving} onPress={save} />
       <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} style={{ padding: 18 }}>
         <Text style={{ fontSize: 20, textAlign: "center", color: "#666" }}>Cancelar</Text>
       </Pressable>

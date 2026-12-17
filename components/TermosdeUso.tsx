@@ -25,8 +25,10 @@ export default function SimpleTermsPopup({ visible, onClose }: { visible: boolea
 
             <Text style={styles.textBold}>Como usamos seus dados:</Text>
             <Text style={styles.text}>
-              • Utilizamos inteligência artificial (IA) para analisar seus dados e gerar insights personalizados, como sugestões de hábitos, práticas saudáveis e consultas médicas;
-              {'\n'}• Essa análise é totalmente automatizada, mas não substitui orientação médica. Os resultados são apenas informativos e não constituem diagnóstico, tratamento ou prescrição.
+              • Seus registros de glicemia, pressão e remédios ficam guardados para montar seu histórico e os relatórios;
+              {'\n'}• Só você e os familiares que você vincular podem ver esses dados;
+              {'\n'}• O app compara as medições com as faixas definidas e avisa o familiar quando um valor fica fora delas;
+              {'\n'}• O ProHealth não usa inteligência artificial. As informações servem de apoio e não substituem diagnóstico, tratamento ou prescrição.
             </Text>
 
             <Text style={styles.textBold}>Sobre privacidade:</Text>
@@ -40,7 +42,7 @@ export default function SimpleTermsPopup({ visible, onClose }: { visible: boolea
             <Text style={styles.text}>
               Você pode, a qualquer momento:
               {'\n'}• Acessar, corrigir ou solicitar a exclusão dos seus dados;
-              {'\n'}• Revogar seu consentimento para o uso de IA ou para o tratamento de dados nas configurações do app.
+              {'\n'}• Desligar o envio de dados de uso e de falhas na tela de Privacidade.
             </Text>
 
             <Text style={styles.text}>

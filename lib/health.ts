@@ -1,4 +1,4 @@
-export type Role = "idoso" | "familiar" | "admin";
+export type Role = "idoso" | "familiar";
 
 export type Profile = {
   id: string;
@@ -20,7 +20,6 @@ export type Profile = {
   codigo_vinculo: string | null;
   role_confirmed: boolean;
   aceitou_termos?: boolean;
-  aceitou_uso_ia?: boolean;
 };
 
 export type GlucoseContext = "jejum" | "pos_refeicao" | "antes_dormir";
@@ -37,9 +36,9 @@ export type PressureLog = { id: string; systolic: number; diastolic: number; mea
 export type Status = "ok" | "atencao" | "alerta";
 
 export const STATUS_COLOR: Record<Status, string> = {
-  ok: "#2E9E5B",
-  atencao: "#E0A100",
-  alerta: "#D63031",
+  ok: "#1B6B3A",
+  atencao: "#7A5600",
+  alerta: "#A91E1F",
 };
 export const STATUS_BG: Record<Status, string> = {
   ok: "#E6F6EC",
@@ -47,7 +46,7 @@ export const STATUS_BG: Record<Status, string> = {
   alerta: "#FDE8E8",
 };
 export const STATUS_LABEL: Record<Status, string> = {
-  ok: "Normal",
+  ok: "Na faixa",
   atencao: "Atenção",
   alerta: "Fora da faixa",
 };

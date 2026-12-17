@@ -7,7 +7,8 @@ import { confirmAction, notify } from "@/lib/ui";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import Interruptor from "@/components/Interruptor";
 
 export default function PrivacyModal() {
   const { consentimentos } = useRepos();
@@ -76,7 +77,7 @@ export default function PrivacyModal() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        {loading && <ActivityIndicator size="large" color="#1FB9C9" />}
+        {loading && <ActivityIndicator size="large" color="#0B7285" />}
         {erro && <Text style={{ color: "#B00020", fontSize: 16 }}>{erro}</Text>}
 
         <Text style={styles.title}>Política de privacidade</Text>
@@ -94,13 +95,11 @@ export default function PrivacyModal() {
         </Text>
         <View style={styles.toggleSection}>
           <Text style={styles.toggleLabel}>Enviar dados de uso e de falhas</Text>
-          <Switch
+          <Interruptor
             accessibilityLabel="Enviar dados de uso e de falhas"
             value={diagnostico}
             onValueChange={alternarDiagnostico}
             disabled={updating || loading}
-            trackColor={{ false: "#999", true: "#0B6E7F" }}
-            thumbColor="#fff"
           />
         </View>
 

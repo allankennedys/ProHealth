@@ -71,7 +71,7 @@ export default function MedicamentosManager({ patientId, big = false }: { patien
 
   return (
     <ScrollView contentContainerStyle={[s.content, { padding: 0 }]}>
-      {loading && <ActivityIndicator size="large" color="#1FB9C9" />}
+      {loading && <ActivityIndicator size="large" color="#0B7285" />}
       {!loading && vm.erro && (
         <View style={[s.card, { backgroundColor: "#FDE8E8" }]}>
           <Text style={{ color: "#B00020", fontSize: fs }}>{vm.erro}</Text>
@@ -84,47 +84,49 @@ export default function MedicamentosManager({ patientId, big = false }: { patien
 
       {meds.map((m) => (
         <View key={m.id} style={s.card}>
-          <View style={s.rowBetween}>
+          <View style={[s.rowBetween, { flexWrap: "wrap" }]}>
             {editando === m.id ? (
               <View style={{ flex: 1, gap: 8 }}>
                 <TextInput style={[s.input, { fontSize: fs }]} value={editNome} onChangeText={setEditNome} accessibilityLabel="Nome do remédio" />
                 <TextInput style={[s.input, { fontSize: fs }]} value={editDosagem} onChangeText={setEditDosagem} accessibilityLabel="Dosagem" />
                 <View style={s.row}>
-                  <Pressable accessibilityRole="button" onPress={() => salvarEdicao(m.id)} style={[s.chip, s.chipActive, { minHeight: 44, justifyContent: "center" }]}><Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Salvar</Text></Pressable>
-                  <Pressable accessibilityRole="button" onPress={() => setEditando(null)} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ fontSize: fs }}>Cancelar</Text></Pressable>
+                  <Pressable accessibilityRole="button" onPress={() => salvarEdicao(m.id)} style={[s.chip, s.chipActive, { minHeight: 48, justifyContent: "center" }]}><Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Salvar</Text></Pressable>
+                  <Pressable accessibilityRole="button" onPress={() => setEditando(null)} style={{ minHeight: 48, justifyContent: "center" }}><Text style={{ fontSize: fs }}>Cancelar</Text></Pressable>
                 </View>
               </View>
             ) : (
               <>
-                <Text style={{ fontSize: fs + 4, fontWeight: "800", flex: 1 }}>
+                <Text style={{ fontSize: fs + 4, fontWeight: "800", flex: 1, minWidth: 100 }}>
                   {m.nome}{m.dosagem ? <Text style={{ fontWeight: "400" }}>  {m.dosagem}</Text> : null}
                 </Text>
-                <Pressable accessibilityRole="button" onPress={() => comecarEdicao(m)} accessibilityLabel={`Editar ${m.nome}`} style={{ minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" }}>
-                  <MaterialCommunityIcons name="pencil-outline" size={28} color="#0B6E7F" />
-                </Pressable>
-                <Pressable accessibilityRole="button" onPress={() => removeMed(m)} accessibilityLabel={`Excluir ${m.nome}`} style={{ minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" }}>
-                  <MaterialCommunityIcons name="trash-can-outline" size={30} color="#B00020" />
-                </Pressable>
+                <View style={{ flexDirection: "row" }}>
+                  <Pressable accessibilityRole="button" onPress={() => comecarEdicao(m)} accessibilityLabel={`Editar ${m.nome}`} style={{ minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" }}>
+                    <MaterialCommunityIcons name="pencil-outline" size={28} color="#0B6E7F" />
+                  </Pressable>
+                  <Pressable accessibilityRole="button" onPress={() => removeMed(m)} accessibilityLabel={`Excluir ${m.nome}`} style={{ minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" }}>
+                    <MaterialCommunityIcons name="trash-can-outline" size={30} color="#B00020" />
+                  </Pressable>
+                </View>
               </>
             )}
           </View>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
             {m.lembretes.map((l) => (
-              <Pressable accessibilityRole="button" key={l.id} onPress={() => removeTime(l.id)} style={[s.chip, { flexDirection: "row", gap: 6, alignItems: "center", backgroundColor: "#E7F7FF" }]}>
-                <MaterialCommunityIcons name="alarm" size={fs + 2} color="#17A7C5" />
+              <Pressable accessibilityRole="button" accessibilityLabel={`Remover lembrete das ${String(l.horario).slice(0, 5)}`} key={l.id} onPress={() => removeTime(l.id)} style={[s.chip, { flexDirection: "row", gap: 6, alignItems: "center", backgroundColor: "#E7F7FF" }]}>
+                <MaterialCommunityIcons name="alarm" size={fs + 2} color="#0B6577" />
                 <Text style={{ fontSize: fs + 2, fontWeight: "700" }}>{String(l.horario).slice(0, 5)}</Text>
-                <MaterialCommunityIcons name="close" size={16} color="#888" />
+                <MaterialCommunityIcons name="close" size={16} color="#666" />
               </Pressable>
             ))}
             {addingFor === m.id ? (
-              <View style={s.row}>
-                <TimeField value={newTime} onChange={setNewTime} />
+              <View style={[s.row, { flexWrap: "wrap" }]}>
+                <TimeField value={newTime} onChange={setNewTime} label={`Novo lembrete para ${m.nome}`} />
                 <Pressable accessibilityRole="button" onPress={() => addTime(m.id)} style={[s.chip, s.chipActive]}><Text style={{ color: "#fff", fontWeight: "700", fontSize: fs }}>Salvar</Text></Pressable>
-                <Pressable accessibilityRole="button" accessibilityLabel="Cancelar" onPress={() => setAddingFor(null)}><MaterialCommunityIcons name="close" size={24} color="#888" /></Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel="Cancelar" onPress={() => setAddingFor(null)} style={{ minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="close" size={24} color="#666" /></Pressable>
               </View>
             ) : (
-              <Pressable accessibilityRole="button" onPress={() => { setAddingFor(m.id); setNewTime(""); }} style={[s.chip, { backgroundColor: "#fff", borderWidth: 1, borderColor: "#1FB9C9" }]}>
-                <Text style={{ color: "#1FB9C9", fontWeight: "700", fontSize: fs }}>+ horário</Text>
+              <Pressable accessibilityRole="button" onPress={() => { setAddingFor(m.id); setNewTime(""); }} style={[s.chip, { backgroundColor: "#fff", borderWidth: 1, borderColor: "#0B7285" }]}>
+                <Text style={{ color: "#0B7285", fontWeight: "700", fontSize: fs }}>+ horário</Text>
               </Pressable>
             )}
           </View>
@@ -134,11 +136,11 @@ export default function MedicamentosManager({ patientId, big = false }: { patien
       <View style={s.card}>
         <Text style={s.h2}>Cadastrar remédio</Text>
         <Text style={s.label}>Nome</Text>
-        <TextInput style={[s.input, { fontSize: fs }]} value={nome} onChangeText={setNome} placeholder="Ex.: Losartana" accessibilityLabel="Nome do remédio" />
+        <TextInput style={[s.input, { fontSize: fs }]} value={nome} onChangeText={setNome} placeholder="Ex.: Losartana" placeholderTextColor="#666" accessibilityLabel="Nome do remédio" />
         <Text style={s.label}>Dosagem</Text>
-        <TextInput style={[s.input, { fontSize: fs }]} value={dosagem} onChangeText={setDosagem} placeholder="Ex.: 50 mg" accessibilityLabel="Dosagem" />
+        <TextInput style={[s.input, { fontSize: fs }]} value={dosagem} onChangeText={setDosagem} placeholder="Ex.: 50 mg" placeholderTextColor="#666" accessibilityLabel="Dosagem" />
         <Text style={s.label}>Horário</Text>
-        <TimeField value={horario} onChange={setHorario} />
+        <TimeField value={horario} onChange={setHorario} label="Horário do lembrete" />
         <Pressable accessibilityRole="button" style={[s.button, { marginTop: 12 }]} onPress={add} disabled={saving}>
           <Text style={s.buttonText}>{saving ? "Salvando..." : "Cadastrar"}</Text>
         </Pressable>

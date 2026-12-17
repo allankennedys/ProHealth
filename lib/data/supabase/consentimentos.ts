@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { AdminRepositorio, ConsentimentoRepositorio } from "@/lib/data/contratos";
+import type { ConsentimentoRepositorio } from "@/lib/data/contratos";
 
 export function criarConsentimentoRepositorio(db: SupabaseClient): ConsentimentoRepositorio {
   return {
@@ -18,21 +18,6 @@ export function criarConsentimentoRepositorio(db: SupabaseClient): Consentimento
 
     async registrarEvento(nome) {
       await db.rpc("registrar_evento", { p_nome: nome });
-    },
-  };
-}
-
-export function criarAdminRepositorio(db: SupabaseClient): AdminRepositorio {
-  return {
-    async listarUsuarios(limite, deslocamento) {
-      const { data, error } = await db.rpc("admin_listar_usuarios", { p_limite: limite, p_deslocamento: deslocamento });
-      if (error) throw new Error(error.message);
-      return (data as any[]) ?? [];
-    },
-
-    async definirPerfil(usuarioId, role) {
-      const { error } = await db.rpc("admin_definir_role", { p_usuario: usuarioId, p_role: role });
-      if (error) throw new Error(error.message);
     },
   };
 }

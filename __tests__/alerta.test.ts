@@ -1,4 +1,4 @@
-import { contarPendentes, proximoEstado, validarTransicao, type Alerta } from "@/lib/domain/alerta";
+import { alertasNovos, contarPendentes, proximoEstado, validarTransicao, type Alerta } from "@/lib/domain/alerta";
 
 const alerta = (estado: Alerta["estado"]): Alerta => ({ id: estado, tipo: "glicemia_alta", mensagem: "m", lido: estado !== "pendente", estado, created_at: "2026-01-01T00:00:00Z" });
 
@@ -33,5 +33,19 @@ describe("ciclo de vida do alerta", () => {
 
   it("conta somente os pendentes", () => {
     expect(contarPendentes([alerta("pendente"), alerta("visto"), alerta("pendente"), alerta("resolvido")])).toBe(2);
+  });
+});
+
+describe("alertasNovos", () => {
+  const a = (id: string, estado: Alerta["estado"] = "pendente"): Alerta =>
+    ({ id, tipo: "glicemia", mensagem: "m", lido: false, estado, created_at: "2026-12-03T00:00:00Z" });
+
+  it("devolve só os pendentes que ainda não eram conhecidos", () => {
+    const r = alertasNovos(new Set(["1"]), [a("1"), a("2"), a("3", "visto")]);
+    expect(r.map((x) => x.id)).toEqual(["2"]);
+  });
+
+  it("não repete alerta já conhecido", () => {
+    expect(alertasNovos(new Set(["1", "2"]), [a("1"), a("2")])).toEqual([]);
   });
 });

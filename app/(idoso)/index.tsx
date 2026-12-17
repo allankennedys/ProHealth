@@ -18,7 +18,7 @@ function LastReading({ title, value, unit, when, status }: { title: string; valu
       <Text style={{ fontSize: 36, fontWeight: "800", color: "#222" }}>
         {value} <Text style={{ fontSize: 18, fontWeight: "600" }}>{value === "--" ? "" : unit}</Text>
       </Text>
-      <Text style={{ fontSize: 16, color: status ? STATUS_COLOR[status] : "#888", fontWeight: "700" }}>
+      <Text style={{ fontSize: 16, color: status ? STATUS_COLOR[status] : "#666", fontWeight: "700" }}>
         {status ? STATUS_LABEL[status] : "Ainda sem registro"}
         {when ? <Text style={{ color: "#666", fontWeight: "400" }}>  •  {fmtDateTime(when)}</Text> : null}
       </Text>
@@ -38,7 +38,7 @@ export default function IdosoHome() {
 
   return (
     <ScrollView style={s.screen} contentContainerStyle={{ paddingBottom: 40 }}>
-      <LinearGradient colors={["#1EBCCF", "#17A7C5"]} style={s.header}>
+      <LinearGradient colors={["#0B7285", "#0B6577"]} style={s.header}>
         <Text style={[s.headerTitle, { fontSize: 32 }]}>Olá, {firstName}!</Text>
         <Text style={[s.headerSub, { fontSize: 18 }]}>
           {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
@@ -46,9 +46,9 @@ export default function IdosoHome() {
       </LinearGradient>
 
       <View style={s.content}>
-        <BigButton icon="water" label="Medir Glicemia" sublabel="Açúcar no sangue" bg="#D63031" onPress={() => router.push("/glicemia")} />
-        <BigButton icon="heart-pulse" label="Medir Pressão" sublabel="Pressão arterial" bg="#E8590C" onPress={() => router.push("/pressao")} />
-        <BigButton icon="pill" label="Meus Remédios" sublabel="Horários de hoje" bg="#2E7DD7" onPress={() => router.push("/(idoso)/remedios")} />
+        <BigButton icon="water" label="Medir Glicemia" sublabel="Açúcar no sangue" bg="#A91E1F" onPress={() => router.push("/glicemia")} />
+        <BigButton icon="heart-pulse" label="Medir Pressão" sublabel="Pressão arterial" bg="#B93A0A" onPress={() => router.push("/pressao")} />
+        <BigButton icon="pill" label="Meus Remédios" sublabel="Horários de hoje" bg="#2368BD" onPress={() => router.push("/(idoso)/remedios")} />
 
         <Text style={[s.h2, { fontSize: 24, marginTop: 8 }]}>Últimos registros</Text>
         <LastReading title="Glicemia" value={g ? String(g.glucose_mgdl) : "--"} unit="mg/dL" when={g?.measured_at}

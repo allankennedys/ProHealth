@@ -40,27 +40,27 @@ export default function Relatorio() {
 
       {patient && (
         <>
-          <View style={{ flexDirection: "row", gap: 8 }}>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
             {[7, 30, 90].map((d) => (
-              <Pressable accessibilityRole="button" key={d} onPress={() => setDays(d)} style={[s.chip, days === d && s.chipActive]}>
+              <Pressable accessibilityRole="button" accessibilityState={{ selected: days === d }} key={d} onPress={() => setDays(d)} style={[s.chip, days === d && s.chipActive]}>
                 <Text style={{ color: days === d ? "#fff" : "#333", fontWeight: "700" }}>{d} dias</Text>
               </Pressable>
             ))}
           </View>
 
-          {loading ? <ActivityIndicator size="large" color="#1FB9C9" /> : (
+          {loading ? <ActivityIndicator size="large" color="#0B7285" /> : (
             <>
               <View style={s.card}>
                 <Text style={s.h2}>Glicemia</Text>
                 <Text style={s.muted}>{glucose.length} medições • média {avg(glucose.map((x) => x.glucose_mgdl)) ?? "-"} mg/dL • {gOut} fora da faixa</Text>
-                <TrendChart series={[{ values: chrono(glucose).map((x) => x.glucose_mgdl), color: "#D63031" }]} min={patient.glucose_min} max={patient.glucose_max} />
+                <TrendChart series={[{ values: chrono(glucose).map((x) => x.glucose_mgdl), color: "#A91E1F" }]} min={patient.glucose_min} max={patient.glucose_max} />
               </View>
               <View style={s.card}>
                 <Text style={s.h2}>Pressão arterial</Text>
                 <Text style={s.muted}>{pressure.length} medições • média {avg(pressure.map((x) => x.systolic)) ?? "-"}/{avg(pressure.map((x) => x.diastolic)) ?? "-"} mmHg • {bOut} fora da faixa</Text>
                 <TrendChart series={[
-                  { values: chrono(pressure).map((x) => x.systolic), color: "#D63031" },
-                  { values: chrono(pressure).map((x) => x.diastolic), color: "#1FB9C9" },
+                  { values: chrono(pressure).map((x) => x.systolic), color: "#A91E1F" },
+                  { values: chrono(pressure).map((x) => x.diastolic), color: "#0B7285" },
                 ]} min={patient.dia_min} max={patient.sys_max} />
               </View>
               <Pressable accessibilityRole="button" style={[s.button, { paddingVertical: 18 }]} onPress={exportPdf} disabled={busy}>

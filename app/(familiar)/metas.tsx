@@ -59,8 +59,8 @@ export default function Metas() {
     <View style={s.card}>
       <Text style={s.h2}>{label}</Text>
       <View style={s.row}>
-        <View style={{ flex: 1 }}><Text style={s.label}>Mínimo ({unit})</Text><TextInput style={s.input} keyboardType="decimal-pad" value={f[a]} onChangeText={set(a)} /></View>
-        <View style={{ flex: 1 }}><Text style={s.label}>Máximo ({unit})</Text><TextInput style={s.input} keyboardType="decimal-pad" value={f[b]} onChangeText={set(b)} /></View>
+        <View style={{ flex: 1 }}><Text style={s.label}>Mínimo ({unit})</Text><TextInput accessibilityLabel={`${label}, mínimo em ${unit}`} style={s.input} keyboardType="decimal-pad" value={f[a]} onChangeText={set(a)} /></View>
+        <View style={{ flex: 1 }}><Text style={s.label}>Máximo ({unit})</Text><TextInput accessibilityLabel={`${label}, máximo em ${unit}`} style={s.input} keyboardType="decimal-pad" value={f[b]} onChangeText={set(b)} /></View>
       </View>
     </View>
   );
@@ -79,15 +79,15 @@ export default function Metas() {
           <View style={s.card}>
             <Text style={s.h2}>Cadastro do paciente</Text>
             <Text style={s.label}>Nome</Text>
-            <TextInput style={s.input} value={f.name} onChangeText={set("name")} />
+            <TextInput accessibilityLabel="Nome do paciente" style={s.input} value={f.name} onChangeText={set("name")} />
             <Text style={s.label}>Nascimento {ageFrom(patient.birth_date) !== null ? `(${ageFrom(patient.birth_date)} anos)` : ""}</Text>
-            <TextInput style={s.input} value={f.birth} onChangeText={(t) => set("birth")(mascaraData(t))} placeholder="DD/MM/AAAA" keyboardType="number-pad" maxLength={10} />
+            <TextInput accessibilityLabel="Data de nascimento do paciente" style={s.input} value={f.birth} onChangeText={(t) => set("birth")(mascaraData(t))} placeholder="DD/MM/AAAA" placeholderTextColor="#666" keyboardType="number-pad" maxLength={10} />
             <Text style={s.label}>Contato de emergência (nome)</Text>
-            <TextInput style={s.input} value={f.emName} onChangeText={set("emName")} />
+            <TextInput accessibilityLabel="Nome do contato de emergência" style={s.input} value={f.emName} onChangeText={set("emName")} />
             <Text style={s.label}>Telefone</Text>
-            <TextInput style={s.input} value={f.emPhone} onChangeText={set("emPhone")} keyboardType="phone-pad" />
+            <TextInput accessibilityLabel="Telefone do contato de emergência" style={s.input} value={f.emPhone} onChangeText={set("emPhone")} keyboardType="phone-pad" />
             <Text style={s.label}>E-mail</Text>
-            <TextInput style={s.input} value={f.emEmail} onChangeText={set("emEmail")} keyboardType="email-address" autoCapitalize="none" />
+            <TextInput accessibilityLabel="E-mail do contato de emergência" style={s.input} value={f.emEmail} onChangeText={set("emEmail")} keyboardType="email-address" autoCapitalize="none" />
           </View>
 
           <Pressable accessibilityRole="button" style={[s.button, { paddingVertical: 18 }]} onPress={save} disabled={saving}>
