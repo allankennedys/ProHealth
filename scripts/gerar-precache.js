@@ -1,3 +1,4 @@
+/* global __dirname */
 // Roda depois de `expo export --platform web`: escreve em dist/sw.js a lista de arquivos da interface
 // que o service worker guarda, com uma versão calculada do conteúdo, e cria o 404.html do GitHub Pages.
 const { createHash } = require("crypto");
